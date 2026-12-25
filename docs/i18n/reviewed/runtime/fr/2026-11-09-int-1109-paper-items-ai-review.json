@@ -1041,13 +1041,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops_tables_parquet_threshold",
-      "source": "Ops tables parquet threshold",
-      "source_sha256": "7d7dc281913b9f3866a25c63f64b30b356ea79d81af238ecef2aa07b4b6c0d27",
-      "translation": "Tables OPS : seuil pour parquet"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops_tie",
       "source": "Ops tie",
       "source_sha256": "3bd7b567bf306d7f465af08226e5c9705d1fd4d2bfa75017114a7dcb6fd1ac1d",
@@ -1475,13 +1468,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "annotate_sample_n",
-      "source": "Above 0, the run only picks that many objects to annotate, stratified by annotate_sample_strata, and writes their order (1 to N) into the png_list column annotate_sample so the Annotate screen can show just those crops. The label column is created empty if missing and never overwritten. Default 0.",
-      "source_sha256": "1e888989ddbfb71688d4256c02eaeeb424cf4e15f315032baeae25b927d1aee3",
-      "translation": "Au-dessus de 0, l’exécution ne choisit que ce nombre d’objets à annoter, stratifiés selon annotate_sample_strata, et écrit leur ordre (1 à N) dans la colonne annotate_sample de png_list afin que l’écran Annotate puisse n’afficher que ces découpes. La colonne d’étiquettes est créée vide si elle manque et n’est jamais écrasée. Valeur par défaut : 0."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "annotate_sample_seed",
       "source": "Seed of the annotation sample; the top-up draw uses the next seed and the final shuffle the one after. Ignored unless annotate_sample_n. Default 0.",
       "source_sha256": "97ccd3ad0ef86516016ffdfe7024860a81fd144d2092fbce1b8bf4d150a91a59",
@@ -1853,13 +1839,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_crop_masks",
-      "source": "Store each crop's mask with it (1 = the cell, 2 = its nucleus) as a second image page. Default False. Alpha.",
-      "source_sha256": "2b37acf8922e7935846afdf9c49e1eb64ae49513ea26af238b6a8bf9c8a52481",
-      "translation": "Enregistre le masque de chaque découpe avec elle (1 = la cellule, 2 = son noyau) comme seconde page d’image. Valeur par défaut : False. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_crop_per_guide",
       "source": "How many cells of each targeting guide the ph_crops phase cuts per well, chosen at random with ops_crop_seed. Empty cuts every owned, linked cell. Default None. Alpha.",
       "source_sha256": "9330aa38b38e3d0923317f18ffa6d7d75426c5d28601e76ab5a45d1e045b92db",
@@ -1871,41 +1850,6 @@
       "source": "Seed of the random choice of cells per guide (ops_crop_per_guide). The same seed picks the same cells in every run. Default 0. Alpha.",
       "source_sha256": "68063a8d8dd14e5cb0201f127eb2d61e66b96730959ce4543b32c9dac9abf413",
       "translation": "Graine du choix aléatoire des cellules par guide (ops_crop_per_guide). La même graine choisit les mêmes cellules à chaque exécution. Valeur par défaut : 0. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_crop_size",
-      "source": "Side of each crop in phenotype pixels, centred on the cell mask's centroid; pixels outside the cell are 0. Larger crops show more context and take more disk. Default 96. Alpha.",
-      "source_sha256": "638bfed43de0b2eca836afd2bafe695dc4926b23109041440db2cb523fabea74",
-      "translation": "Côté de chaque découpe en pixels de phénotype, centrée sur le centroïde du masque cellulaire ; les pixels hors de la cellule valent 0. Des découpes plus grandes montrent plus de contexte et occupent plus de disque. Valeur par défaut : 96. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_metric",
-      "source": "How two masks are scored as copies: 'overlap_fraction' divides the shared pixels by the smaller mask, so a copy cut by a field's edge still matches the whole one; 'iou' divides by their union. Default 'overlap_fraction'. Alpha.",
-      "source_sha256": "9f968ac8697e517d70e215d9bfeca5de7c3a72b93cb7d684ef4d4b83f836c004",
-      "translation": "Comment deux masques sont évalués comme copies : 'overlap_fraction' divise les pixels partagés par le plus petit masque, de sorte qu’une copie coupée par le bord d’un champ correspond toujours à la copie entière ; 'iou' divise par leur union. Valeur par défaut : 'overlap_fraction'. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_min_overlap",
-      "source": "Smallest score, in (0, 1], at which two masks of overlapping fields count as the same cell. Lower merges more neighbours into one cell; higher splits cut copies from their whole twin. Default 0.5. Alpha.",
-      "source_sha256": "6c588881d406ed6632d2b4dde21b104542387aab605ada980b6ac39f6c4f16c7",
-      "translation": "Plus petit score, dans (0, 1], auquel deux masques de champs qui se chevauchent comptent comme la même cellule. Plus bas fusionne davantage de voisins en une seule cellule ; plus haut sépare les copies coupées de leur jumelle entière. Valeur par défaut : 0.5. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_ownership",
-      "source": "Find every copy of a cell that two or more overlapping phenotype fields segmented (phase ph_ownership), by comparing the fields' cell masks through their transforms, and keep one copy per physical cell in the aggregate, merged/ and the crops. Off: outputs are identical to a run without it. Default False. Alpha.",
-      "source_sha256": "d73c105f1e899fb862257469eecb0361a17411f41eef274a5be2677ea9eef509",
-      "translation": "Trouve chaque copie d’une cellule que deux champs de phénotype chevauchants ou plus ont segmentée (phase ph_ownership), en comparant les masques cellulaires des champs via leurs transformations, et conserve une copie par cellule physique dans l’agrégat, dans merged/ et dans les découpes. Désactivé : les sorties sont identiques à celles d’une exécution sans cette option. Valeur par défaut : False. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_policy",
-      "source": "What the aggregate does with the copies: 'one_per_cell' keeps one genotyped row per physical cell, its largest copy; 'owner_only' drops every copy that is not the owner, which on Funk plate A also drops many genotyped cells whose owner was never linked; 'flag_only' writes the ownership table and changes nothing else. Default 'one_per_cell'. Alpha.",
-      "source_sha256": "a934cb3d7a8696d415284a3925a68e299ed7bb5d587c0041a02864cfa22d3002",
-      "translation": "Ce que l’agrégat fait des copies : 'one_per_cell' conserve une ligne génotypée par cellule physique, sa plus grande copie ; 'owner_only' écarte toute copie qui n’est pas la propriétaire, ce qui, sur la plaque A de Funk, écarte aussi de nombreuses cellules génotypées dont la propriétaire n’a jamais été liée ; 'flag_only' écrit la table d’appartenance et ne change rien d’autre. Valeur par défaut : 'one_per_cell'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -2014,13 +1958,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_eval_time_split",
-      "source": "Also score the references known in 2022 and the gene pairs added since: do the screen's most similar unknown pairs turn up later? Needs the time-split tables in ops_reference_dir. Default False. Alpha.",
-      "source_sha256": "85aae8d85ef27dec283bc6c849816a8beefa7550fa2a97f7ef9147745ff08ade",
-      "translation": "Évalue aussi les références connues en 2022 et les paires de gènes ajoutées depuis : les paires inconnues les plus similaires du crible apparaissent-elles plus tard ? Nécessite les tables à partition temporelle dans ops_reference_dir. Valeur par défaut : False. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_fusion_blocks",
       "source": "The blocks of a fusion profile, in order: 'meas' (the TVN measurement profile) and 'emb' (the embedding profile). Empty uses both, measurement first. Default None. Alpha.",
       "source_sha256": "3c85787ef204596e55a0e42f08bf5f02e0c4c14ba59930cd307cca4468f3c369",
@@ -2084,13 +2021,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_merged_root",
-      "source": "Folder the ph_merged phase writes merged/ (one compressed array file per phenotype field: channels, nucleus, cell and cytoplasm masks, ownership flags) and the ph_crops phase writes its crop shards to. Point it at network storage to keep the working database on local disk. Empty uses dst_root. Default None. Alpha.",
-      "source_sha256": "e8686b2198dd5a9ee93e87592b919224dc8040949537ca0f7ba0e4adda118514",
-      "translation": "Dossier dans lequel la phase ph_merged écrit merged/ (un fichier de tableau compressé par champ de phénotype : canaux, masques de noyau, de cellule et de cytoplasme, indicateurs d’appartenance) et la phase ph_crops écrit ses fragments de découpes. Pointez-le vers un stockage réseau pour garder la base de données de travail sur le disque local. Vide : dst_root est utilisé. Valeur par défaut : None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_merged_save_sbs",
       "source": "Reserved for also storing the sequencing stacks under merged/sbs; not built yet, so the phase only reports it. Default False. Alpha.",
       "source_sha256": "c317739d2264e364b766f73247fc4336000fa34f3e2286bc513f960f29838165",
@@ -2144,20 +2074,6 @@
       "source": "Measure the intensity and texture features on the CUDA card. It is faster; the values agree with the CPU measurement to float precision except skew and kurtosis, which can differ slightly. Default False. Alpha.",
       "source_sha256": "e74e248ed4f42fcce67b692b2d9b4376215e771d0dcad6dfb04c805e81e0a507",
       "translation": "Mesure les variables d’intensité et de texture sur la carte CUDA. C’est plus rapide ; les valeurs concordent avec la mesure sur CPU à la précision flottante près, sauf l’asymétrie et le kurtosis, qui peuvent différer légèrement. Valeur par défaut : False. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_channels",
-      "source": "For a plate whose phenotype channels were imaged in two acquisitions, the channels the second one contributes, comma-separated (for example AF750). They are read from the second acquisition's files and moved by the registration shift; the other channels come only from the first. Empty: one acquisition. Default None. Alpha.",
-      "source_sha256": "481f63dcecac51d4f7f152f91ebecbd0a40d454d4aac27f39fc6e45c57b508b8",
-      "translation": "Pour une plaque dont les canaux de phénotype ont été imagés en deux acquisitions, les canaux qu’apporte la seconde, séparés par des virgules (par exemple AF750). Ils sont lus dans les fichiers de la seconde acquisition et déplacés selon le décalage du recalage ; les autres canaux proviennent uniquement de la première. Vide : une seule acquisition. Valeur par défaut : None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_fallback",
-      "source": "What replaces a field's shift that lies more than 12 px from the median of the well's earlier fields (once five are registered): 'well_median' uses that median; 'none' keeps the field's own shift. Default 'well_median'. Alpha.",
-      "source_sha256": "f26ba7737f0420ac49d14b9d3d23d7102ae900b9d64b7a24f0983d85d9f48ea8",
-      "translation": "Ce qui remplace le décalage d’un champ situé à plus de 12 px de la médiane des champs antérieurs du puits (une fois cinq champs recalés) : 'well_median' utilise cette médiane ; 'none' conserve le décalage propre du champ. Valeur par défaut : 'well_median'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -2333,13 +2249,6 @@
       "source": "Try again the phenotype fields an earlier run found missing or unreadable in the source (recorded in ops_missing_fields_<well>.parquet). Off, a resumed run skips them, so a well with fields absent from a public download still finishes. Default False. Alpha.",
       "source_sha256": "965a99d26909677fbd99b5441f436030ed42c830fcbb000f28089090e2d074ce",
       "translation": "Réessaie les champs de phénotype qu’une exécution antérieure a trouvés manquants ou illisibles dans la source (consignés dans ops_missing_fields_<well>.parquet). Désactivé : une exécution reprise les ignore, de sorte qu’un puits dont des champs manquent dans un téléchargement public se termine quand même. Valeur par défaut : False. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tables_parquet_threshold",
-      "source": "Above this many owned cells in a plate, the ph_tables phase writes the wide feature columns to one Parquet file per table and well, and measurements.db keeps only the key columns; a SQLite table of tens of millions of wide rows is slow to write and to join. Default 5,000,000. Alpha.",
-      "source_sha256": "b010ce5c65ec448b5ec499def8d577974bbf1d5a0a5d07b30a685fc67b2b503c",
-      "translation": "Au-delà de ce nombre de cellules attribuées dans une plaque, la phase ph_tables écrit les colonnes larges de variables dans un fichier Parquet par table et par puits, et measurements.db ne conserve que les colonnes clés ; une table SQLite de dizaines de millions de lignes larges est lente à écrire et à joindre. Valeur par défaut : 5,000,000. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -3029,6 +2938,110 @@
       "source_sha256": "75d4bda083b57c74d1a982a4df6baa7b2bc6416dc049696d17289f83b0a1282d",
       "translation": "Ajouté à chaque poids de qualité, de sorte qu’une lecture de qualité 0 conserve un petit vote. Plus haut rapproche la pondération d’un simple comptage. Valeur par défaut : 0.05. Alpha.",
       "retired": true
+    },
+    {
+      "table": "setting_labels",
+      "key": "ops_tables_parquet_threshold",
+      "source": "Ops tables parquet threshold",
+      "source_sha256": "7d7dc281913b9f3866a25c63f64b30b356ea79d81af238ecef2aa07b4b6c0d27",
+      "translation": "Tables OPS : seuil pour parquet",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "annotate_sample_n",
+      "source": "Above 0, the run only picks that many objects to annotate, stratified by annotate_sample_strata, and writes their order (1 to N) into the png_list column annotate_sample so the Annotate screen can show just those crops. The label column is created empty if missing and never overwritten. Default 0.",
+      "source_sha256": "1e888989ddbfb71688d4256c02eaeeb424cf4e15f315032baeae25b927d1aee3",
+      "translation": "Au-dessus de 0, l’exécution ne choisit que ce nombre d’objets à annoter, stratifiés selon annotate_sample_strata, et écrit leur ordre (1 à N) dans la colonne annotate_sample de png_list afin que l’écran Annotate puisse n’afficher que ces découpes. La colonne d’étiquettes est créée vide si elle manque et n’est jamais écrasée. Valeur par défaut : 0.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_crop_masks",
+      "source": "Store each crop's mask with it (1 = the cell, 2 = its nucleus) as a second image page. Default False. Alpha.",
+      "source_sha256": "2b37acf8922e7935846afdf9c49e1eb64ae49513ea26af238b6a8bf9c8a52481",
+      "translation": "Enregistre le masque de chaque découpe avec elle (1 = la cellule, 2 = son noyau) comme seconde page d’image. Valeur par défaut : False. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_crop_size",
+      "source": "Side of each crop in phenotype pixels, centred on the cell mask's centroid; pixels outside the cell are 0. Larger crops show more context and take more disk. Default 96. Alpha.",
+      "source_sha256": "638bfed43de0b2eca836afd2bafe695dc4926b23109041440db2cb523fabea74",
+      "translation": "Côté de chaque découpe en pixels de phénotype, centrée sur le centroïde du masque cellulaire ; les pixels hors de la cellule valent 0. Des découpes plus grandes montrent plus de contexte et occupent plus de disque. Valeur par défaut : 96. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_metric",
+      "source": "How two masks are scored as copies: 'overlap_fraction' divides the shared pixels by the smaller mask, so a copy cut by a field's edge still matches the whole one; 'iou' divides by their union. Default 'overlap_fraction'. Alpha.",
+      "source_sha256": "9f968ac8697e517d70e215d9bfeca5de7c3a72b93cb7d684ef4d4b83f836c004",
+      "translation": "Comment deux masques sont évalués comme copies : 'overlap_fraction' divise les pixels partagés par le plus petit masque, de sorte qu’une copie coupée par le bord d’un champ correspond toujours à la copie entière ; 'iou' divise par leur union. Valeur par défaut : 'overlap_fraction'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_min_overlap",
+      "source": "Smallest score, in (0, 1], at which two masks of overlapping fields count as the same cell. Lower merges more neighbours into one cell; higher splits cut copies from their whole twin. Default 0.5. Alpha.",
+      "source_sha256": "6c588881d406ed6632d2b4dde21b104542387aab605ada980b6ac39f6c4f16c7",
+      "translation": "Plus petit score, dans (0, 1], auquel deux masques de champs qui se chevauchent comptent comme la même cellule. Plus bas fusionne davantage de voisins en une seule cellule ; plus haut sépare les copies coupées de leur jumelle entière. Valeur par défaut : 0.5. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_ownership",
+      "source": "Find every copy of a cell that two or more overlapping phenotype fields segmented (phase ph_ownership), by comparing the fields' cell masks through their transforms, and keep one copy per physical cell in the aggregate, merged/ and the crops. Off: outputs are identical to a run without it. Default False. Alpha.",
+      "source_sha256": "d73c105f1e899fb862257469eecb0361a17411f41eef274a5be2677ea9eef509",
+      "translation": "Trouve chaque copie d’une cellule que deux champs de phénotype chevauchants ou plus ont segmentée (phase ph_ownership), en comparant les masques cellulaires des champs via leurs transformations, et conserve une copie par cellule physique dans l’agrégat, dans merged/ et dans les découpes. Désactivé : les sorties sont identiques à celles d’une exécution sans cette option. Valeur par défaut : False. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_policy",
+      "source": "What the aggregate does with the copies: 'one_per_cell' keeps one genotyped row per physical cell, its largest copy; 'owner_only' drops every copy that is not the owner, which on Funk plate A also drops many genotyped cells whose owner was never linked; 'flag_only' writes the ownership table and changes nothing else. Default 'one_per_cell'. Alpha.",
+      "source_sha256": "a934cb3d7a8696d415284a3925a68e299ed7bb5d587c0041a02864cfa22d3002",
+      "translation": "Ce que l’agrégat fait des copies : 'one_per_cell' conserve une ligne génotypée par cellule physique, sa plus grande copie ; 'owner_only' écarte toute copie qui n’est pas la propriétaire, ce qui, sur la plaque A de Funk, écarte aussi de nombreuses cellules génotypées dont la propriétaire n’a jamais été liée ; 'flag_only' écrit la table d’appartenance et ne change rien d’autre. Valeur par défaut : 'one_per_cell'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_eval_time_split",
+      "source": "Also score the references known in 2022 and the gene pairs added since: do the screen's most similar unknown pairs turn up later? Needs the time-split tables in ops_reference_dir. Default False. Alpha.",
+      "source_sha256": "85aae8d85ef27dec283bc6c849816a8beefa7550fa2a97f7ef9147745ff08ade",
+      "translation": "Évalue aussi les références connues en 2022 et les paires de gènes ajoutées depuis : les paires inconnues les plus similaires du crible apparaissent-elles plus tard ? Nécessite les tables à partition temporelle dans ops_reference_dir. Valeur par défaut : False. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_merged_root",
+      "source": "Folder the ph_merged phase writes merged/ (one compressed array file per phenotype field: channels, nucleus, cell and cytoplasm masks, ownership flags) and the ph_crops phase writes its crop shards to. Point it at network storage to keep the working database on local disk. Empty uses dst_root. Default None. Alpha.",
+      "source_sha256": "e8686b2198dd5a9ee93e87592b919224dc8040949537ca0f7ba0e4adda118514",
+      "translation": "Dossier dans lequel la phase ph_merged écrit merged/ (un fichier de tableau compressé par champ de phénotype : canaux, masques de noyau, de cellule et de cytoplasme, indicateurs d’appartenance) et la phase ph_crops écrit ses fragments de découpes. Pointez-le vers un stockage réseau pour garder la base de données de travail sur le disque local. Vide : dst_root est utilisé. Valeur par défaut : None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_secondary_channels",
+      "source": "For a plate whose phenotype channels were imaged in two acquisitions, the channels the second one contributes, comma-separated (for example AF750). They are read from the second acquisition's files and moved by the registration shift; the other channels come only from the first. Empty: one acquisition. Default None. Alpha.",
+      "source_sha256": "481f63dcecac51d4f7f152f91ebecbd0a40d454d4aac27f39fc6e45c57b508b8",
+      "translation": "Pour une plaque dont les canaux de phénotype ont été imagés en deux acquisitions, les canaux qu’apporte la seconde, séparés par des virgules (par exemple AF750). Ils sont lus dans les fichiers de la seconde acquisition et déplacés selon le décalage du recalage ; les autres canaux proviennent uniquement de la première. Vide : une seule acquisition. Valeur par défaut : None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_secondary_fallback",
+      "source": "What replaces a field's shift that lies more than 12 px from the median of the well's earlier fields (once five are registered): 'well_median' uses that median; 'none' keeps the field's own shift. Default 'well_median'. Alpha.",
+      "source_sha256": "f26ba7737f0420ac49d14b9d3d23d7102ae900b9d64b7a24f0983d85d9f48ea8",
+      "translation": "Ce qui remplace le décalage d’un champ situé à plus de 12 px de la médiane des champs antérieurs du puits (une fois cinq champs recalés) : 'well_median' utilise cette médiane ; 'none' conserve le décalage propre du champ. Valeur par défaut : 'well_median'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tables_parquet_threshold",
+      "source": "Above this many owned cells in a plate, the ph_tables phase writes the wide feature columns to one Parquet file per table and well, and measurements.db keeps only the key columns; a SQLite table of tens of millions of wide rows is slow to write and to join. Default 5,000,000. Alpha.",
+      "source_sha256": "b010ce5c65ec448b5ec499def8d577974bbf1d5a0a5d07b30a685fc67b2b503c",
+      "translation": "Au-delà de ce nombre de cellules attribuées dans une plaque, la phase ph_tables écrit les colonnes larges de variables dans un fichier Parquet par table et par puits, et measurements.db ne conserve que les colonnes clés ; une table SQLite de dizaines de millions de lignes larges est lente à écrire et à joindre. Valeur par défaut : 5,000,000. Alpha.",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     }
   ]
 }

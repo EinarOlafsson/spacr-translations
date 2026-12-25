@@ -95,13 +95,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "auto_file_issues",
-      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
-      "translation": "将失败的运行作为 issue 报告到公开的 spaCR GitHub 仓库。报告包含异常堆栈、运行设置和软件版本，并隐去路径、登录名、主机名及凭据。问题报告设置为 'always'（默认值）时，若已登录 GitHub，每个错误会自动提交一次；设置为 'ask' 时，会先打开预览，只有按下 Send report 才会发送。默认值为 True。",
-      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "cell_flow_threshold",
       "source": "Cellpose flow_threshold: the maximum allowed error between a candidate mask's recomputed flows and the network's predicted flows. Masks above it are discarded, so lowering it strips ragged or implausible cells but also loses real ones; raising it keeps more. Usable range about 0-3; above 3 practically every candidate is kept. Default 0.4, Cellpose's own default.",
       "translation": "Cellpose flow_threshold：候选掩膜重新计算的流场与网络预测流场之间允许的最大误差。超过阈值的掩膜会被剔除，因此降低阈值会去掉边缘参差或不合理的细胞，但也会丢失真实细胞；提高阈值则保留更多细胞。可用范围约为 0-3；超过 3 时几乎保留所有候选对象。默认值为 0.4，与 Cellpose 自身的默认值相同。",
@@ -158,24 +151,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_footprint",
-      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
-      "translation": "读段位于细胞核边界之外多远时仍归属于该核，单位为像素。在参考板中，10 像素范围包含 98 % 的检测光点，3 像素包含 67 %；较宽范围使获得条形码的对象增加 28 %，且纯度略高，因为读段分布在核边缘周围而非内部。范围过宽会将读段误分配给邻近细胞核。默认值为 10。",
-      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_raster_overlap",
       "source": "How far neighbouring sequencing tiles overlap on the microscope's raster, in pixels. This is the acquisition's own setting, not a tuning knob: it tells the stitch where to look for a neighbour, and a value well away from the truth loses edges and leaves fields unplaced. Default 213, measured on the reference plate's 1,480 pixel tiles.",
       "translation": "显微镜栅格中相邻测序图块的重叠距离，单位为像素。这是采集本身的参数，而非可随意调节的设置：它告诉拼接程序到哪里寻找相邻图块。若与真实值相差太大，就会丢失图块间的连接关系，导致部分视野无法定位。默认值为 213，根据参考板中边长为 1,480 像素的图块测得。",
       "source_sha256": "efc00c4ec356bc533da237d8283f341d9ea7ba9e2a34e0335f1093ea43a15cab"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_read_threshold",
-      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
-      "translation": "光点必须比周围亮多少才会被计为读段。较低阈值会检出更多读段和杂质，表现为条形码库匹配率下降，而不一定报错；较高阈值会丢失真实读段，使细胞核缺少足够读段来投票确定条形码。默认值为 315，即该板参考运行所用的值。",
-      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320"
     },
     {
       "table": "setting_tooltips",
@@ -193,13 +172,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_model_name",
-      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
-      "translation": "用于分割病原体的权重，可为 'cpsam' 或您自己的 Train Cellpose 检查点路径。内置的 toxo_pv_lumen / toxo_cyto 检查点属于 Cellpose-3 CPnet，CPSAM 无法加载，因此会映射到 'cpsam' 并提示；segmentation_backend 为 'cellpose3' 时，则按指定的 Cellpose 3 模型名称或检查点路径运行。若设置了旧的 'pathogen_model' 键，它仍会覆盖此设置。原先用于区分模型的三个参数中，只有 diameter 仍起作用（eval 按 30/diameter 缩放）；model_type 和 diam_mean 会被记录为 'not used in v4.0.1+' 后弃用。默认值为 'cpsam'。",
-      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "phenotype_source",
       "source": "The folder holding the high-magnification phenotype acquisition of the same wells. Given one, the run aligns a few of its fields to the stitched sequencing well, fits the acquisition raster to those, and records where every phenotype field lands and which sequencing tile covers it. Empty skips that step and decodes the sequencing acquisition alone. Default None.",
       "translation": "包含同一批孔的高倍表型图像的文件夹。提供后，运行会将其中几个视野与拼接后的测序孔图对齐，据此拟合采集栅格，并记录每个表型视野的位置及覆盖它的测序图块。留空则跳过此步骤，只解码测序图像。默认值为 None。",
@@ -211,13 +183,6 @@
       "source": "If measurements.db already holds the table named by db_table_name, load it instead of re-extracting regionprops from merged/*.npy. Saves most of the runtime when re-running only the infection QC or the plots, but it also skips track smoothing, so changes to max_displacement or track_outlier_zscore only take effect with this set to False. Default True.",
       "translation": "如果 measurements.db 已包含 db_table_name 指定的表，则直接加载，而不从 merged/*.npy 重新提取 regionprops。仅重新运行感染质控（QC）或绘图时，这能节省大部分运行时间，但也会跳过轨迹平滑，因此只有将此项设为 False，max_displacement 或 track_outlier_zscore 的更改才会生效。默认值为 True。",
       "source_sha256": "fbbf8825498bec4058509211f8e38cdc27b25ae3f2d4d2eb133f885fc70df9a0"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "route_errors_through_ai",
-      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
-      "translation": "自动将失败运行的异常堆栈发送到 AI Console，并请求解释。启用后，异常堆栈和设置会发送到本机之外；如果路径或文件名本身含敏感信息，请保持关闭。默认值为 True。",
-      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3"
     },
     {
       "table": "setting_tooltips",
@@ -246,13 +211,6 @@
       "source": "Two-element [min, max] limits on the coefficient (x) axis of the Toxoplasma volcano plot produced by the regression pipeline when annotation_source is the bundled Toxoplasma annotation. Narrow it to zoom in on hits clustered near zero, widen it to keep large-effect genes on the plot. Leaving it None falls back to [-0.5, 0.5], not auto-scaling. Default None.",
       "translation": "回归流程生成的弓形虫火山图中，系数（x）轴的双元素 [min, max] 范围，仅在 annotation_source 使用内置的 Toxoplasma 注释时适用。缩小范围可放大零附近聚集的命中基因；扩大范围可保留效应较大的基因。设为 None 时使用 [-0.5, 0.5]，而非自动缩放。默认值为 None。",
       "source_sha256": "17054c5d930e7a7d9bd171989d2afd07262ab9ae882fc59aa180dc1f37b9e8c7"
-    },
-    {
-      "table": "categories",
-      "key": "How a spot becomes a base: which channel carries which letter, how much brighter than its surroundings a spot must be to count as a read at all, and how far from a nucleus a read may lie and still be that nucleus's. These are measured properties of the acquisition rather than preferences, and the run reports the library match rate that says whether they are right.",
-      "source": "How a spot becomes a base: which channel carries which letter, how much brighter than its surroundings a spot must be to count as a read at all, and how far from a nucleus a read may lie and still be that nucleus's. These are measured properties of the acquisition rather than preferences, and the run reports the library match rate that says whether they are right.",
-      "translation": "光点如何被判定为碱基：哪个通道对应哪个字母，光点必须比周围亮多少才计为读段，以及读段距离细胞核多远仍可归属于该核。这些是采集数据的实测属性，而非个人偏好；运行会报告条形码库匹配率，以判断设置是否正确。",
-      "source_sha256": "cef9eb0daf781fd6f735a71840ff58fc33d42156ba057a561badb5d3b16275ca"
     }
   ],
   "retired_records": [
@@ -271,6 +229,54 @@
       "translation": "将条形码背后的每个读段写入 ops_reads 表：每个读段在每个测序循环占一行，包含判定的碱基、判定优势幅度以及用于判定的四个强度值。这使可疑条形码能够追溯到原始像素。由于数据量很大（参考板的一个完整孔约有三千万行），默认关闭；建议只对一两个孔启用，而非整板启用。默认值为 False。",
       "source_sha256": "c3b25dddcf457a9476d361fd03d10570d5bf1fd3a738e5e54e55e40e8196d07a",
       "retired": "2026-10-11: English source changed in the N678 factual-language review (a625a7dac..7a27b4d2b); superseded by 2026-10-11-n678-captions.json"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "auto_file_issues",
+      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
+      "translation": "将失败的运行作为 issue 报告到公开的 spaCR GitHub 仓库。报告包含异常堆栈、运行设置和软件版本，并隐去路径、登录名、主机名及凭据。问题报告设置为 'always'（默认值）时，若已登录 GitHub，每个错误会自动提交一次；设置为 'ask' 时，会先打开预览，只有按下 Send report 才会发送。默认值为 True。",
+      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_footprint",
+      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
+      "translation": "读段位于细胞核边界之外多远时仍归属于该核，单位为像素。在参考板中，10 像素范围包含 98 % 的检测光点，3 像素包含 67 %；较宽范围使获得条形码的对象增加 28 %，且纯度略高，因为读段分布在核边缘周围而非内部。范围过宽会将读段误分配给邻近细胞核。默认值为 10。",
+      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_read_threshold",
+      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
+      "translation": "光点必须比周围亮多少才会被计为读段。较低阈值会检出更多读段和杂质，表现为条形码库匹配率下降，而不一定报错；较高阈值会丢失真实读段，使细胞核缺少足够读段来投票确定条形码。默认值为 315，即该板参考运行所用的值。",
+      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model_name",
+      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
+      "translation": "用于分割病原体的权重，可为 'cpsam' 或您自己的 Train Cellpose 检查点路径。内置的 toxo_pv_lumen / toxo_cyto 检查点属于 Cellpose-3 CPnet，CPSAM 无法加载，因此会映射到 'cpsam' 并提示；segmentation_backend 为 'cellpose3' 时，则按指定的 Cellpose 3 模型名称或检查点路径运行。若设置了旧的 'pathogen_model' 键，它仍会覆盖此设置。原先用于区分模型的三个参数中，只有 diameter 仍起作用（eval 按 30/diameter 缩放）；model_type 和 diam_mean 会被记录为 'not used in v4.0.1+' 后弃用。默认值为 'cpsam'。",
+      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "route_errors_through_ai",
+      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
+      "translation": "自动将失败运行的异常堆栈发送到 AI Console，并请求解释。启用后，异常堆栈和设置会发送到本机之外；如果路径或文件名本身含敏感信息，请保持关闭。默认值为 True。",
+      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "categories",
+      "key": "How a spot becomes a base: which channel carries which letter, how much brighter than its surroundings a spot must be to count as a read at all, and how far from a nucleus a read may lie and still be that nucleus's. These are measured properties of the acquisition rather than preferences, and the run reports the library match rate that says whether they are right.",
+      "source": "How a spot becomes a base: which channel carries which letter, how much brighter than its surroundings a spot must be to count as a read at all, and how far from a nucleus a read may lie and still be that nucleus's. These are measured properties of the acquisition rather than preferences, and the run reports the library match rate that says whether they are right.",
+      "translation": "光点如何被判定为碱基：哪个通道对应哪个字母，光点必须比周围亮多少才计为读段，以及读段距离细胞核多远仍可归属于该核。这些是采集数据的实测属性，而非个人偏好；运行会报告条形码库匹配率，以判断设置是否正确。",
+      "source_sha256": "cef9eb0daf781fd6f735a71840ff58fc33d42156ba057a561badb5d3b16275ca",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     }
   ]
 }

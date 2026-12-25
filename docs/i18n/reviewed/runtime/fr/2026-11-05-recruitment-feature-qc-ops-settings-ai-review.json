@@ -348,24 +348,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_ph_downsample",
-      "source": "Segment each phenotype field block-averaged by this factor and scale the masks back up. 2 keeps a 20X nucleus about 20 pixels across and costs a quarter of full resolution; 1 is full resolution; 4 is about the sequencing resolution and blockier outlines. Measurement always uses the full-resolution pixels. Default 2. Alpha.",
-      "source_sha256": "a43f7a577b21228b8905e2cc0a8d5ee497efd95bbf7b901e27757ab62f576a41",
-      "translation": "Segmente chaque champ du phénotype moyenné par blocs selon ce facteur, puis remet les masques à l’échelle. 2 conserve un noyau à 20X d’environ 20 pixels de large et coûte un quart de la pleine résolution ; 1 correspond à la pleine résolution ; 4 correspond à peu près à la résolution du séquençage, avec des contours plus pixelisés. La mesure utilise toujours les pixels à pleine résolution. Valeur par défaut : 2. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_nucleus_diameter",
       "source": "Expected nucleus diameter in full-resolution phenotype pixels. Set, the field is rescaled so it becomes the size the model expects; empty lets the model decide. Default None. Alpha.",
       "source_sha256": "5f3533280acffc7b0d5ecdea7e64876045b7e7dfb21afe6a9712b47661e5e542",
       "translation": "Diamètre attendu des noyaux en pixels du phénotype à pleine résolution. S’il est défini, le champ est remis à l’échelle pour atteindre la taille attendue par le modèle ; vide, le modèle décide. Valeur par défaut : None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_nucleus_model",
-      "source": "The Cellpose model that segments phenotype nuclei on DAPI. 'cpsam' runs the installed Cellpose's default model; any other name is loaded as that model. Default 'cpsam'. Alpha.",
-      "source_sha256": "19896671c1578333c546e637e6e2085617c01a6c21611828d53f13c8bc4bcf30",
-      "translation": "Modèle Cellpose qui segmente les noyaux du phénotype sur DAPI. 'cpsam' exécute le modèle par défaut de la version installée de Cellpose ; tout autre nom est chargé comme ce modèle. Valeur par défaut : 'cpsam'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -387,13 +373,6 @@
       "source": "How many wrong bases one read may carry and still be matched to its guide under the 'mapped' rule; a read equally close to two guides is never matched. 0 keeps exact matches only, which on a library whose guides differ at two positions is what keeps wrong guides rare: allowing 1 raised the decoy match rate about twelve-fold for a few percent more nuclei. A cycle that was not read is an unknown base, not a mismatch. Default 0.",
       "source_sha256": "a0aad303babe81564e74fd34a311d8fae4f0093183bab3e317592b3d0d33fb91",
       "translation": "Nombre de bases erronées qu’une lecture peut porter tout en étant associée à son guide selon la règle 'mapped' ; une lecture aussi proche de deux guides n’est jamais associée. 0 ne garde que les correspondances exactes, ce qui, sur une bibliothèque dont les guides diffèrent en deux positions, maintient les guides erronés rares : autoriser 1 a multiplié le taux de correspondance aux leurres par environ douze pour quelques pour cent de noyaux supplémentaires. Un cycle non lu est une base inconnue, pas un mésappariement. Valeur par défaut : 0."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_single_read_quality",
-      "source": "Under the 'mapped' rule, the base-call quality a nucleus needs when ONE library-matched read is all it has: that read's weakest cycle, as the margin between its brightest and second channel, 0 to 1. Nuclei with two or more agreeing reads are not affected. 0.03 halved the decoy matches on the Funk et al. 2022 plates for under half a percent of the nuclei; 0 admits every one-read nucleus. Default 0.03.",
-      "source_sha256": "6b8a4d51e60b2c8bba86d3cf442d78597a5d52f71dbe66fea490b625eec5980f",
-      "translation": "Selon la règle 'mapped', qualité d’appel de base requise pour un noyau lorsqu’il ne dispose que d’UNE seule lecture associée à la bibliothèque : le cycle le plus faible de cette lecture, mesuré comme l’écart entre son canal le plus brillant et le deuxième, de 0 à 1. Les noyaux ayant au moins deux lectures concordantes ne sont pas concernés. 0.03 a réduit de moitié les correspondances aux leurres sur les plaques de Funk et al. 2022 pour moins d’un demi pour cent des noyaux ; 0 admet tous les noyaux à lecture unique. Valeur par défaut : 0.03."
     },
     {
       "table": "ui",
@@ -435,6 +414,30 @@
       "source_sha256": "5ab423d14fed8a5a86f8221c087bdce8ff688ba2efcdc23f8ec523eaeadf5f40",
       "translation": "Comment l'acquisition du phénotype est mesurée et rattachée aux appels de séquençage : quels canaux sont mesurés, quel canal et quels modèles segmentent les cellules et les noyaux et à quelle taille, à quelle distance un noyau du phénotype peut se trouver d'un noyau du séquençage tout en restant la même cellule, et comment le plan des guides, les contrôles non ciblants et le bootstrap transforment les cellules en résultats par guide et par gène.",
       "retired": "2026-11-17: item 969 (claude-969-1117 branch) changed or removed this English source; superseded by 2026-11-17-ops-settings-layout-969-ai-review.json"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_downsample",
+      "source": "Segment each phenotype field block-averaged by this factor and scale the masks back up. 2 keeps a 20X nucleus about 20 pixels across and costs a quarter of full resolution; 1 is full resolution; 4 is about the sequencing resolution and blockier outlines. Measurement always uses the full-resolution pixels. Default 2. Alpha.",
+      "source_sha256": "a43f7a577b21228b8905e2cc0a8d5ee497efd95bbf7b901e27757ab62f576a41",
+      "translation": "Segmente chaque champ du phénotype moyenné par blocs selon ce facteur, puis remet les masques à l’échelle. 2 conserve un noyau à 20X d’environ 20 pixels de large et coûte un quart de la pleine résolution ; 1 correspond à la pleine résolution ; 4 correspond à peu près à la résolution du séquençage, avec des contours plus pixelisés. La mesure utilise toujours les pixels à pleine résolution. Valeur par défaut : 2. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_nucleus_model",
+      "source": "The Cellpose model that segments phenotype nuclei on DAPI. 'cpsam' runs the installed Cellpose's default model; any other name is loaded as that model. Default 'cpsam'. Alpha.",
+      "source_sha256": "19896671c1578333c546e637e6e2085617c01a6c21611828d53f13c8bc4bcf30",
+      "translation": "Modèle Cellpose qui segmente les noyaux du phénotype sur DAPI. 'cpsam' exécute le modèle par défaut de la version installée de Cellpose ; tout autre nom est chargé comme ce modèle. Valeur par défaut : 'cpsam'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_single_read_quality",
+      "source": "Under the 'mapped' rule, the base-call quality a nucleus needs when ONE library-matched read is all it has: that read's weakest cycle, as the margin between its brightest and second channel, 0 to 1. Nuclei with two or more agreeing reads are not affected. 0.03 halved the decoy matches on the Funk et al. 2022 plates for under half a percent of the nuclei; 0 admits every one-read nucleus. Default 0.03.",
+      "source_sha256": "6b8a4d51e60b2c8bba86d3cf442d78597a5d52f71dbe66fea490b625eec5980f",
+      "translation": "Selon la règle 'mapped', qualité d’appel de base requise pour un noyau lorsqu’il ne dispose que d’UNE seule lecture associée à la bibliothèque : le cycle le plus faible de cette lecture, mesuré comme l’écart entre son canal le plus brillant et le deuxième, de 0 à 1. Les noyaux ayant au moins deux lectures concordantes ne sont pas concernés. 0.03 a réduit de moitié les correspondances aux leurres sur les plaques de Funk et al. 2022 pour moins d’un demi pour cent des noyaux ; 0 admet tous les noyaux à lecture unique. Valeur par défaut : 0.03.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

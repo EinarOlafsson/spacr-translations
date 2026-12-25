@@ -170,6 +170,366 @@
       "source_sha256": "9c6e58005e4aee7703582963d699c4ad5a7a0e62a801e99f99c575cf300d1318",
       "translation": "Mélange l’ordre des tableaux par champ avant leur regroupement en batchs de normalisation, afin que chaque lot couvre plusieurs plaques et puits au lieu d’un seul bloc d’acquisition - c’est important, car les percentiles de normalisation sont calculés par lot. Forcé à False pour les exécutions timelapse afin de garder les images dans l’ordre. Valeur par défaut : True.",
       "retired": "English tooltip changed for measured VRAM mask batching; superseded by 2026-11-21-auto-vram-mask-batches-codex-ai-review.json against source dca15fa045b5ae395c45cd8e8802ab569d9b505e."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "outlier_detection",
+      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
+      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
+      "translation": "Après la construction de la table de régression, écarte les gRNAs dont le nombre de puits sort de 1.5x l’intervalle entre les 5e et 95e percentiles, puis recalcule les tables par gRNA. Cela supprime les gRNAs présents dans un nombre de puits invraisemblablement faible ou élevé qui domineraient sinon les coefficients ; désactivez-le si votre banque est délibérément déséquilibrée. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_original_images",
+      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
+      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
+      "translation": "Après la projection MIP de chaque lot et sa fusion dans stack/, déplace les images brutes d’entrée dans src/orig/ (True) ou les supprime pour que les pixels ne subsistent que dans stack/ (False). Choisissez False pour les grands cribles où la copie brute en double ne tient pas sur le disque ; la suppression est irréversible. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_arrays",
+      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
+      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
+      "translation": "Enregistre aussi chaque objet sous forme de tableau .npy brut - tous les canaux, recadré à sa boîte englobante, non normalisé - dans un dossier region_array/. Activez-le lorsque vous avez besoin de toute la profondeur de bits ou de canaux au-delà de png_dims pour une analyse personnalisée ; il occupe bien plus d’espace disque que les PNG. Nécessite aussi que save_png soit True. Valeur par défaut : False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_h5",
+      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
+      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
+      "translation": "Écrit aussi chaque lecture annotée (séquence consensus avec ses codes-barres de ligne/colonne/gRNA analysés et ses ID) dans annotated_reads.h5. Les comptages par puits de unique_combinations.csv et qc.csv sont écrits dans tous les cas ; mettez-le donc à False sauf si vous avez besoin de données au niveau des lectures. True produit un fichier très volumineux et la compression peut dominer le temps d’exécution. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated",
+      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
+      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
+      "translation": "Avant la réduction de dimension, écarte les caractéristiques numériques dont la corrélation de Pearson absolue avec une caractéristique déjà retenue dépasse un seuil. Indiquez un nombre décimal pour fixer vous-même le seuil, True pour utiliser 0.95, ou False pour tout conserver. Activez-le pour que les familles de mesures quasi dupliquées (area, perimeter, convex_area) ne dominent pas l’embedding. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_jobs",
+      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
+      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
+      "translation": "Processus CPU pour les étapes parallèles : mesure, ajustement des masques, chargement par le DataLoader et appels sklearn/UMAP, où -1 signifie tous les cœurs. Augmentez-le pour raccourcir les étapes limitées par le CPU jusqu’à saturation de la RAM ou des E/S disque. Notez que le pipeline de mesure et de recadrage remplace votre valeur par cpu_count()-4. Les valeurs par défaut varient selon le pipeline : cpu_count()-4, -1 ou None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_dark",
+      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
+      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
+      "translation": "Décalage d’obscurité de la caméra en comptes bruts, soustrait avant l’application du gain. Laissez-le à zéro sauf si vous l’avez mesuré sur une image d’obscurité : il ne peut pas être identifié à partir des images elles-mêmes, et une valeur estimée peut soustraire un véritable signal de fond. Valeur par défaut : 0.0.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "threshold",
+      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
+      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
+      "translation": "Seuil appliqué à 'measurement' avant le chargement de la grille d’annotation, afin de n’annoter que les objets qui vous intéressent. Accepte un nombre ou un code de quantile 'q1'-'q9' (q3 = 30e percentile de cette colonne), ou une entrée par mesure lorsque measurement est une liste. Vide ou None charge tous les objets sans filtre. Valeur par défaut : 2000 lorsqu’un seuil numérique est utilisé ; vide lorsque le paramètre est facultatif.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "cytoplasm",
+      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
+      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
+      "translation": "Dérive un objet cytoplasme par cellule (masque cellulaire sans les pixels du noyau, du pathogène et des organites) et l’écrit dans sa propre table cytoplasm, à partir de laquelle sont calculés les ratios de recrutement tels que l’intensité pathogène/cytoplasme. Nécessite un masque cellulaire ; measure_crop l’active automatiquement dès que cell_mask_dim est défini, si bien que la valeur saisie est généralement remplacée. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_low_variance_features",
+      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
+      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
+      "translation": "Écarte les caractéristiques numériques dont la variance entre objets est inférieure à 0.01 avant l’ajustement du modèle -- des colonnes quasi constantes qui n’apportent aucun signal discriminant mais coûtent du temps et diluent les classements d’importance. Ne le désactivez que si vos caractéristiques sont sur une très petite échelle numérique, où un vrai signal peut passer sous ce seuil fixe. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "focal_gamma",
+      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
+      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
+      "translation": "Exposant de focalisation du poids de la perte focale (1 - p_t)^gamma, appliqué uniquement lorsque loss_type vaut focal. 0 la réduit à l’entropie croisée ; l’augmenter, généralement entre 1 et 5, réduit la contribution des vignettes classées avec assurance et augmente la contribution relative des échantillons difficiles. Valeur par défaut : 2.0. Augmentez-le lorsque le déséquilibre des classes fait que l’entraînement est dominé par les exemples faciles.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "tolerance",
+      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
+      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
+      "translation": "Écart toléré entre la moyenne d’un puits sous-échantillonné et la moyenne du puits complet avant que minimum_cell_simulation juge cette taille d’échantillon suffisante, ce qui fixe min_cells_per_well lorsque vous le laissez à None. Un entier est lu comme un pourcentage (2 signifie 2 %), un nombre décimal comme une fraction (0.02 signifie la même chose) ; toute autre valeur lève ValueError. Resserrez-le vers 0.01 pour exiger plus de cellules par puits et écarter plus de puits, relâchez-le à 0.05 pour garder les puits clairsemés au prix de scores par puits plus bruités. Valeur par défaut : 0.02.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
+      "translation": "Nombre d’échelles gaussiennes évaluées entre organelle_log_min_sigma et organelle_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
+      "translation": "Nombre d’échelles gaussiennes évaluées entre organelleb_log_min_sigma et organelleb_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
+      "translation": "Nombre d’échelles gaussiennes évaluées entre organellec_log_min_sigma et organellec_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
+      "translation": "Nombre d’échelles gaussiennes évaluées entre organelled_log_min_sigma et organelled_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_workers",
+      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
+      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
+      "translation": "Nombre de processus parallèles à utiliser. Davantage est plus rapide jusqu’à ce que le disque devienne la limite ; chaque processus garde ses propres tuiles, donc la mémoire est multipliée d’autant. La valeur par défaut est le nombre de cœurs de la machine.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated_features",
+      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
+      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
+      "translation": "Dans la table des caractéristiques d’apprentissage automatique, écarte toute caractéristique dont la corrélation de Pearson absolue avec une caractéristique déjà retenue dépasse 0.95, après le filtre channel_of_interest. Laissez-le activé pour que les mesures redondantes ne se partagent pas les scores d’importance et ne ralentissent pas l’ajustement ; ne le désactivez que si vous avez besoin de toutes les colonnes d’origine. Valeur par défaut : True. Notez que le chemin UMAP utilise plutôt remove_highly_correlated.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_intermediate",
+      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
+      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
+      "translation": "Conserve les dossiers intermédiaires stack/ et masks/ après la construction des tableaux merged/. Désactivé par défaut : seul merged/ est conservé (les masques sont intégrés dans merged et consignés dans la base de données).",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_original_images",
+      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
+      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
+      "translation": "Conserve les images brutes d’entrée d’origine dans orig/ après l’exécution. Activé par défaut, afin que les fichiers bruts ne soient jamais perdus. Ne passez à False que pour économiser de l’espace disque : orig/ est alors supprimé une fois merged/ construit, ce qui est irréversible ; merged/ contient les données de pixels projetées, pas les fichiers bruts.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "loss_type",
+      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
+      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
+      "translation": "Perte utilisée pour entraîner le classificateur. Pour une tête à deux classes ou plus : 'focal_loss' (réduit le poids des exemples faciles), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (poids de classe inverses de la fréquence), 'logit_adjust_ce' et 'asl'. 'binary_cross_entropy_with_logits' n’est valide que pour une tête à logit unique et lève une erreur sinon. Utilisez une perte pondérée ou focale pour des classes déséquilibrées. Valeur par défaut : 'focal_loss'. Merged Classifier démarre à 'auto', qui correspond à cross_entropy pour une tête multiclasse et à binary_cross_entropy_with_logits pour une tête à logit unique.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "infection_intensity_qc",
+      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
+      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
+      "translation": "Commutateur principal de la réattribution de l’infection. Tant qu’il vaut False, l’étiquette fondée sur les masques (la cellule contient au moins un pathogène) est utilisée telle quelle et tous les autres paramètres infection_* sont inactifs ; True exécute la méthode choisie par infection_intensity_strategy. Un pathogen_channel doit aussi être défini. Aucune valeur par défaut n’est appliquée nulle part : il se comporte donc comme False tant que vous ne le définissez pas.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_measurements",
+      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
+      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
+      "translation": "Commutateur principal de la partie mesure de measure_crop : calcule les caractéristiques de morphologie et d’intensité de chaque objet cellule, noyau, pathogène, organite et cytoplasme et les écrit dans la base SQLite de la plaque. Mettez-le à False lorsque vous voulez seulement des vignettes PNG ou des masques filtrés -- la segmentation et le recadrage s’exécutent toujours, mais aucune table de mesures n’est écrite. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_column",
+      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
+      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
+      "translation": "Colonne de métadonnées identifiant les batchs d’acquisition indépendants, normalement 'plateID'. Chaque ligne analysée doit avoir une valeur et au moins batch_min_samples lignes doivent figurer dans chaque lot. N’utilisez une date d’acquisition ou un ID d’instrument que si c’est la source de nuisance que vous voulez éliminer. Valeur par défaut : 'plateID'. API : spacr.batch_correction.correct_batch_effects.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_degree",
+      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
+      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
+      "translation": "Ordre de la surface d’éclairage ajustée. 4 donne quinze termes, suffisants pour un profil de lampe, un vignettage et une inclinaison. L’augmenter permet à la surface de suivre une structure plus fine et, au-delà d’environ 6, de commencer à absorber les cellules que vous cherchez à mesurer. Valeur par défaut : 4.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model",
+      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
+      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
+      "translation": "Chemin vers un point de contrôle Cellpose personnalisé utilisé pour détecter les objets pathogènes, prioritaire sur pathogen_model_name lorsqu’il est défini. Il doit s’agir d’un point de contrôle d’architecture CPSAM (produit par votre propre exécution de Train Cellpose) ; un fichier CPnet de Cellpose-3 ne peut pas être chargé dans Cellpose 4. Un chemin inexistant arrête l’exécution au lieu de se rabattre silencieusement sur les poids standard. Valeur par défaut : None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_model",
+      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
+      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
+      "translation": "Chemin vers un modèle d’éclairage enregistré précédemment. Vide signifie en estimer un nouveau à partir des champs de src, ce qui convient sauf si vous remesurez une plaque et devez reproduire exactement la correction appliquée par une exécution antérieure. Valeur par défaut : vide.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "treatment_loc",
+      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
+      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
+      "translation": "Puits de la plaque ayant reçu chaque entrée de treatments, une liste interne par traitement dans le même ordre, p. ex. [['r1','r2'],['r3']]. Les identifiants doivent commencer par 'r' (ligne) ou 'c' (colonne) ; les puits non listés ne reçoivent aucune étiquette de traitement. Utilisé par l’étape d’annotation des scores de vision. Aucune valeur par défaut - fournissez-le avec treatments.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_mask_dim",
+      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
+      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
+      "translation": "Position, le long du dernier axe de chaque tableau merged/*.npy, du masque d’étiquettes des pathogènes, un plan après le masque des noyaux. Avec les quatre canaux d’image par défaut (0-3), elle vaut 6 ; décalez-la si vous conservez un autre nombre de canaux. None fait que measure_crop ignore les mesures des pathogènes, et le statut d’infection ne peut alors pas être déterminé. Valeur par défaut : 6.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "masks",
+      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
+      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
+      "translation": "Exécute la segmentation Cellpose pour chaque canal d’objet configuré (cellule, noyau, pathogène, organite) et écrit les piles d’étiquettes dans masks/<object>_mask_stack. False n’effectue que le prétraitement et produit des tableaux normalisés sans masques d’étiquettes ; la mesure en aval nécessite donc une étape de segmentation ultérieure. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "random_test",
+      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
+      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
+      "translation": "Fixe la graine du tirage aléatoire des ensembles d’images du mode test à une valeur fixe (42), afin que chaque exécution de test choisisse le même sous-ensemble et que les résultats restent comparables. La sélection est mélangée dans les deux cas ; mettez False si vous voulez un sous-ensemble aléatoire différent à chaque exécution pour vérifier que le comportement ne dépend pas du sous-ensemble. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_method",
+      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
+      "translation": "Moteur de segmentation, validé par rapport à organelle_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_method",
+      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
+      "translation": "Moteur de segmentation, validé par rapport à organelleb_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_method",
+      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
+      "translation": "Moteur de segmentation, validé par rapport à organellec_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_method",
+      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
+      "translation": "Moteur de segmentation, validé par rapport à organelled_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "green_channel",
+      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
+      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
+      "translation": "Vignettes produites en flux uniquement : quel plan du tableau fusionné est dessiné dans le canal vert de l’image. Indiquez le plan contenant le marquage que vous voulez voir en vert ; il s’agit d’un choix de plan source, pas d’une position dans le tableau. Une vignette déjà écrite sur le disque a été colorée à son écriture ; ce paramètre est donc grisé lorsque les vignettes sont chargées. Valeur par défaut : 1.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_fields",
+      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
+      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
+      "translation": "Pipeline en flux uniquement (pipeline_style='v2') : nombre de piles de champs entières chargées en RAM avant la segmentation d’un lot Cellpose. Des valeurs plus grandes occupent mieux le GPU et réduisent le nombre de passes de lecture sur la plaque, pour un coût mémoire d’environ une pile de champ complète chacune. Entièrement ignoré par le pipeline v1. Valeur par défaut : 8.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "barcode_set",
+      "source": "The barcodes this run decodes, one entry per barcode, each naming the barcode, the reference CSV that names its sequences and the regex group it is captured by; an entry may be just the barcode name when a reference CSV is already named beside it. Default blank, which decodes the plate column, the guide and the plate row from column_csv, grna_csv and row_csv, exactly as every run did before this key existed. A set may hold one barcode or ten, and the regex has to name a group for every entry in it, so the run refuses a pattern that names fewer and says which barcode has no group.",
+      "source_sha256": "1d42f78957e369a89dafd1addadd9ce1016e6806a4b6bc2fc7453e14bc9da607",
+      "translation": "Les codes-barres que cette exécution décode, une entrée par code-barres, chacune nommant le code-barres, le CSV de référence qui nomme ses séquences et le groupe de la regex qui le capture ; une entrée peut se limiter au nom du code-barres lorsqu’un CSV de référence est déjà indiqué à côté. Valeur par défaut : vide, ce qui décode la colonne de plaque, le guide et la ligne de plaque à partir de column_csv, grna_csv et row_csv, exactement comme toute exécution le faisait avant l’existence de cette clé. Un ensemble peut contenir un code-barres ou dix, et la regex doit nommer un groupe pour chacune de ses entrées : l’exécution refuse donc un motif qui en nomme moins et indique quel code-barres n’a pas de groupe.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "outline_color",
+      "source": "Three-letter code choosing the RGB colours for cell, nucleus and pathogen outlines, in that order: 'rgb', 'bgr', 'gbr' or 'rbg'. The default 'gbr' draws cells green, nuclei blue and pathogens red. An unrecognised string falls back to 'rbg' without warning, so a typo changes your figure colours rather than raising. Change it when an outline clashes with a channel. Default 'gbr'.",
+      "source_sha256": "00ba83dbff3bb32979bc172922d2f3396d0df220a9e4b3d8f96bea2b85665c3b",
+      "translation": "Code de trois lettres choisissant les couleurs RGB des contours des cellules, des noyaux et des pathogènes, dans cet ordre : 'rgb', 'bgr', 'gbr' ou 'rbg'. La valeur par défaut 'gbr' dessine les cellules en vert, les noyaux en bleu et les pathogènes en rouge. Une chaîne non reconnue revient à 'rbg' sans avertissement : une faute de frappe change donc les couleurs de la figure au lieu de lever une erreur. Modifiez-le lorsqu’un contour se confond avec un canal. Valeur par défaut : 'gbr'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "z_stack",
+      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
+      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
+      "translation": "Si True, spaCR exige que le tableau contienne une dimension z explicite et lève une erreur au lieu de deviner l’axe ; cela active z_segmentation_mode, anisotropy et stitch_threshold. L’ingestion standard réduit z par projection d’intensité maximale lors de l’organisation des fichiers bruts : sa sortie n’a donc pas d’axe z à segmenter ; fournissez plutôt directement des tableaux volumétriques à spacr.zstack. Si False, aucun code de pile z ne s’exécute et les masques correspondent à une exécution bidimensionnelle. Valeur par défaut : False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "train_channels",
+      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
+      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
+      "translation": "Plans de couleur de chaque vignette d’objet que voit le classificateur, choisis parmi 'r', 'g' et 'b'. Moins de canaux signifie un tenseur d’entrée plus petit et un modèle qui ne peut pas utiliser le marquage retiré ; ne retirez donc un canal que s’il ne porte aucun signal pour votre phénotype. Les lettres jointes font aussi partie du nom de fichier du modèle enregistré. Valeur par défaut : ['r', 'g', 'b'].",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pipeline_style",
+      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
+      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
+      "translation": "Pipeline de masques exécuté. 'v1' est la chaîne sur disque (renommage, dossiers par canal, npy, npz, npy de masques, merged/) qu’attendent measure, annotate et tous les outils en aval, et c’est le chemin entièrement testé. 'v2' lit en flux depuis les originaux et écrit un npy par champ avec les masques ajoutés sur place, ce qui utilise environ 60-80 % d’espace disque en moins mais ne produit aucun .npz. Valeur par défaut : 'v1'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_png",
+      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
+      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
+      "translation": "Écrit une vignette PNG par objet segmenté dans <crop_mode>_png/ et enregistre chaque chemin dans la table png_list de measurements.db. Nécessaire pour entraîner ou appliquer un classificateur, pour l’application Annotate et pour les graphiques d’images UMAP. Désactivez-le pour ne calculer que les mesures et gagner du temps et de l’espace disque. Valeur par défaut : True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_figure",
+      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
+      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
+      "translation": "Écrit l’embedding, ainsi que la grille des clusters lorsque plot_cluster_grids est activé, sous forme de PDFs vectoriels dans <src>/results/<METHOD>_embedding.pdf et <METHOD>_grid.pdf. Activez-le lorsque vous voulez la figure pour un article ou une trace de l’exécution ; dans tous les cas, les graphiques restent affichés à l’écran. Valeur par défaut : False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "channels",
+      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
+      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
+      "translation": "Canaux d’image, indexés à partir de zéro, conservés dans merged/*.npy et mesurés par measure_crop ; chaque entrée produit ses propres colonnes d’intensité <object>_channel_<n>_*. La longueur de la liste détermine où se placent les masques : cell/nucleus/pathogen_mask_dim doivent donc être décalés si vous la modifiez. Le prétraitement la réinitialise silencieusement à range(n) lorsqu’elle ne correspond pas au nombre de dossiers de canaux trouvés. Valeur par défaut : [0,1,2,3]. External Masks démarre avec [] ; une liste vide y signifie tous les canaux d’intensité détectés, et non aucun canal.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -260,24 +620,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "outlier_detection",
-      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
-      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
-      "translation": "Après la construction de la table de régression, écarte les gRNAs dont le nombre de puits sort de 1.5x l’intervalle entre les 5e et 95e percentiles, puis recalcule les tables par gRNA. Cela supprime les gRNAs présents dans un nombre de puits invraisemblablement faible ou élevé qui domineraient sinon les coefficients ; désactivez-le si votre banque est délibérément déséquilibrée. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "analyze_clusters",
       "source": "After clustering the embedding, rank every measured feature by cluster separation using random-forest importance and a per-feature ANOVA or Kruskal-Wallis test, then write results/cluster_results.csv. Enable this setting to identify morphology or intensity features associated with each cluster. It adds a full model fit over the feature table. Default False.",
       "source_sha256": "f10ccc9b2c17aa063ed7dc9e222bdc344456ffbc273d1368d9140f02768fbaf7",
       "translation": "Après le clustering de l’embedding, classe chaque caractéristique mesurée selon la séparation des clusters à l’aide de l’importance d’une forêt aléatoire et d’un test ANOVA ou de Kruskal-Wallis par caractéristique, puis écrit results/cluster_results.csv. Activez ce paramètre pour identifier les caractéristiques de morphologie ou d’intensité associées à chaque cluster. Il ajoute un ajustement complet du modèle sur la table des caractéristiques. Valeur par défaut : False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_original_images",
-      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
-      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
-      "translation": "Après la projection MIP de chaque lot et sa fusion dans stack/, déplace les images brutes d’entrée dans src/orig/ (True) ou les supprime pour que les pixels ne subsistent que dans stack/ (False). Choisissez False pour les grands cribles où la copie brute en double ne tient pas sur le disque ; la suppression est irréversible. Valeur par défaut : True."
     },
     {
       "table": "setting_tooltips",
@@ -348,20 +694,6 @@
       "source": "Also find the intensity maxima inside each object and measure where they are: how many, how spread out, and how far each is from the object's own boundary, its centre, and the nearest surface of every other object type. The most expensive part of object_distances, and ignored when that is off. Default True.",
       "source_sha256": "31e1a1e23a564b2f0ed57b726072efc711c7c32ff74327391959180092568827",
       "translation": "Recherche aussi les maxima d’intensité à l’intérieur de chaque objet et mesure où ils se trouvent : leur nombre, leur dispersion et la distance de chacun au bord de l’objet lui-même, à son centre et à la surface la plus proche de chaque autre type d’objet. C’est la partie la plus coûteuse de object_distances, ignorée lorsque celui-ci est désactivé. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_arrays",
-      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
-      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
-      "translation": "Enregistre aussi chaque objet sous forme de tableau .npy brut - tous les canaux, recadré à sa boîte englobante, non normalisé - dans un dossier region_array/. Activez-le lorsque vous avez besoin de toute la profondeur de bits ou de canaux au-delà de png_dims pour une analyse personnalisée ; il occupe bien plus d’espace disque que les PNG. Nécessite aussi que save_png soit True. Valeur par défaut : False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_h5",
-      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
-      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
-      "translation": "Écrit aussi chaque lecture annotée (séquence consensus avec ses codes-barres de ligne/colonne/gRNA analysés et ses ID) dans annotated_reads.h5. Les comptages par puits de unique_combinations.csv et qc.csv sont écrits dans tous les cas ; mettez-le donc à False sauf si vous avez besoin de données au niveau des lectures. True produit un fichier très volumineux et la compression peut dominer le temps d’exécution. Valeur par défaut : True."
     },
     {
       "table": "setting_tooltips",
@@ -470,13 +802,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated",
-      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
-      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
-      "translation": "Avant la réduction de dimension, écarte les caractéristiques numériques dont la corrélation de Pearson absolue avec une caractéristique déjà retenue dépasse un seuil. Indiquez un nombre décimal pour fixer vous-même le seuil, True pour utiliser 0.95, ou False pour tout conserver. Activez-le pour que les familles de mesures quasi dupliquées (area, perimeter, convex_area) ne dominent pas l’embedding. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "remove_background_cell",
       "source": "Before normalisation, zero every pixel in the cell channel below cell_background. This flattens haze so the percentile stretch is driven by real signal, but it also erases genuinely dim cell edges and can shrink masks. Enable only once cell_background is set from an actual empty region. Default False.",
       "source_sha256": "a66b2e867cadad7411549f3a04aa5dba288f8926dce212b24c7bd9133086c402",
@@ -547,13 +872,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "n_jobs",
-      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
-      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
-      "translation": "Processus CPU pour les étapes parallèles : mesure, ajustement des masques, chargement par le DataLoader et appels sklearn/UMAP, où -1 signifie tous les cœurs. Augmentez-le pour raccourcir les étapes limitées par le CPU jusqu’à saturation de la RAM ou des E/S disque. Notez que le pipeline de mesure et de recadrage remplace votre valeur par cpu_count()-4. Les valeurs par défaut varient selon le pipeline : cpu_count()-4, -1 ou None."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "column_csv",
       "source": "CSV mapping column barcodes to well names; it must have 'sequence' and 'name' columns. Reads are matched verbatim against it with no reverse-complementing, so the sequences must be in the same orientation as the reads - run barecodes_reverse_complement on the file if they are not. Unmatched reads get NA for columnID. Default the bundled spacr/resources/data/barcodes_column.csv; barcode QC (sequencing_qc) instead defaults this key to empty, where the reference is optional.",
       "source_sha256": "61b56f11b762851f953e8d9f99d240f539b9a2ff108da1085e0eb56f3748f830",
@@ -600,13 +918,6 @@
       "source": "CSV(s) of per-well gRNA read counts from the sequencing step (unique_combinations.csv); each must contain grna, count, rowID and columnID columns or the run raises ValueError. These are the regression's independent variable. Pass one path per plate, position-aligned with plates_count; results are written under the first file's folder. Default 'list of paths', a placeholder that must be replaced; the barcode QC module defaults this key to 'path to unique_combinations.csv'.",
       "source_sha256": "9baf95cd1d61fb58e1d1e146fb0efa84ce2fc7fd444eb1a70ef61de2401fa72c",
       "translation": "CSV de comptages de lectures de gRNA par puits issus de l’étape de séquençage (unique_combinations.csv) ; chacun doit contenir les colonnes grna, count, rowID et columnID, sinon l’exécution lève ValueError. Ils constituent la variable indépendante de la régression. Indiquez un chemin par plaque, aligné par position sur plates_count ; les résultats sont écrits sous le dossier du premier fichier. Valeur par défaut : 'list of paths', un espace réservé à remplacer ; le module de QC des codes-barres donne par défaut à cette clé la valeur 'path to unique_combinations.csv'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
-      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
-      "translation": "Décalage d’obscurité de la caméra en comptes bruts, soustrait avant l’application du gain. Laissez-le à zéro sauf si vous l’avez mesuré sur une image d’obscurité : il ne peut pas être identifié à partir des images elles-mêmes, et une valeur estimée peut soustraire un véritable signal de fond. Valeur par défaut : 0.0."
     },
     {
       "table": "setting_tooltips",
@@ -981,13 +1292,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "threshold",
-      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
-      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
-      "translation": "Seuil appliqué à 'measurement' avant le chargement de la grille d’annotation, afin de n’annoter que les objets qui vous intéressent. Accepte un nombre ou un code de quantile 'q1'-'q9' (q3 = 30e percentile de cette colonne), ou une entrée par mesure lorsque measurement est une liste. Vide ou None charge tous les objets sans filtre. Valeur par défaut : 2000 lorsqu’un seuil numérique est utilisé ; vide lorsque le paramètre est facultatif."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "eps",
       "source": "DBSCAN neighbourhood radius, expressed in the units of the UMAP/t-SNE embedding and measured with the 'metric' setting: two points are neighbours if they lie within this distance. Raise it to merge fragments into fewer, larger clusters and leave less noise; lower it to split clusters and push more points to noise (-1). Ignored when clustering is 'kmeans'. Default 0.9.",
       "source_sha256": "530ff96b98c1ad2b8d3446d7a8b9e2cef19681329fa3c722aa19f0a2f9d52704",
@@ -1097,13 +1401,6 @@
       "source": "Deprecated. Passed to Cellpose as resample: when True the flows are recomputed at full resolution instead of on the downsampled grid, giving smoother and slightly more accurate outlines for a little extra time. Still forwarded to model.eval on the organelle path. Default True; retain the default unless reduced runtime is required.",
       "source_sha256": "ec813fb832b699796dc26f04a4412a2b1d46ba6b1012d518775fe84b8310d0f1",
       "translation": "Obsolète. Transmis à Cellpose comme resample : si True, les flux sont recalculés à pleine résolution plutôt que sur la grille sous-échantillonnée, ce qui donne des contours plus lisses et légèrement plus précis pour un petit surcoût de temps. Toujours transmis à model.eval sur le chemin des organites. Valeur par défaut : True ; conservez la valeur par défaut sauf si un temps d’exécution réduit est nécessaire."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "cytoplasm",
-      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
-      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
-      "translation": "Dérive un objet cytoplasme par cellule (masque cellulaire sans les pixels du noyau, du pathogène et des organites) et l’écrit dans sa propre table cytoplasm, à partir de laquelle sont calculés les ratios de recrutement tels que l’intensité pathogène/cytoplasme. Nécessite un masque cellulaire ; measure_crop l’active automatiquement dès que cell_mask_dim est défini, si bien que la valeur saisie est généralement remplacée. Valeur par défaut : True."
     },
     {
       "table": "setting_tooltips",
@@ -1223,13 +1520,6 @@
       "source": "Drop nuclei larger than this many pixels, counted the same way nucleus_min_size counts them. None -- the default -- disables it and preserves prior behavior. A minimum removes debris; only a maximum removes nuclei merged into a single mask, which pass every minimum and then bias downstream area and DNA-content measurements. The run prints how many objects each bound dropped.",
       "source_sha256": "aa93423d41d523e0e1069612d1ec77b7794d9180af6eb368f8334777f143e60b",
       "translation": "Écarte les noyaux de plus de ce nombre de pixels, comptés de la même façon que nucleus_min_size. None -- la valeur par défaut -- le désactive et préserve le comportement antérieur. Un minimum élimine les débris ; seul un maximum élimine les noyaux fusionnés en un seul masque, qui passent tous les minimums puis biaisent les mesures d’aire et de contenu en DNA en aval. L’exécution affiche le nombre d’objets écartés par chaque borne."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "remove_low_variance_features",
-      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
-      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
-      "translation": "Écarte les caractéristiques numériques dont la variance entre objets est inférieure à 0.01 avant l’ajustement du modèle -- des colonnes quasi constantes qui n’apportent aucun signal discriminant mais coûtent du temps et diluent les classements d’importance. Ne le désactivez que si vos caractéristiques sont sur une très petite échelle numérique, où un vrai signal peut passer sous ce seuil fixe. Valeur par défaut : True."
     },
     {
       "table": "setting_tooltips",
@@ -1555,13 +1845,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "focal_gamma",
-      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
-      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
-      "translation": "Exposant de focalisation du poids de la perte focale (1 - p_t)^gamma, appliqué uniquement lorsque loss_type vaut focal. 0 la réduit à l’entropie croisée ; l’augmenter, généralement entre 1 et 5, réduit la contribution des vignettes classées avec assurance et augmente la contribution relative des échantillons difficiles. Valeur par défaut : 2.0. Augmentez-le lorsque le déséquilibre des classes fait que l’entraînement est dominé par les exemples faciles."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "seg_qc_size_ratio",
       "source": "Fold change in a field's median object diameter, measured against the plate median, that marks it as fused or fragmented when its object count has moved in the opposite direction. Merging two equal objects into one increases equivalent diameter by a factor of approximately 1.41, while dividing one object into two produces the reciprocal change; the default therefore reflects the expected geometric ratio. Default 1.4.",
       "source_sha256": "17720f8f57bba177bb11bc4fc2c5726b6ff2a2370381627d5c16ce5d950bb3ec",
@@ -1870,13 +2153,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "tolerance",
-      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
-      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
-      "translation": "Écart toléré entre la moyenne d’un puits sous-échantillonné et la moyenne du puits complet avant que minimum_cell_simulation juge cette taille d’échantillon suffisante, ce qui fixe min_cells_per_well lorsque vous le laissez à None. Un entier est lu comme un pourcentage (2 signifie 2 %), un nombre décimal comme une fraction (0.02 signifie la même chose) ; toute autre valeur lève ValueError. Resserrez-le vers 0.01 pour exiger plus de cellules par puits et écarter plus de puits, relâchez-le à 0.05 pour garder les puits clairsemés au prix de scores par puits plus bruités. Valeur par défaut : 0.02."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "bystander_reach_in_diameters",
       "source": "How close an uninfected cell must be to an infected one to count as a bystander, expressed in measured cell diameters rather than pixels or micrometres, so it means the same thing at 20x and 63x. The diameter is the median of the cells in the field, ignoring those clipped by its edge. Zero or less makes every uninfected cell distal, which turns the split off without a second setting. Ignored unless bystander_measurements is enabled. Default 1.0.",
       "source_sha256": "112b87f695c078ca5a6a9382f35daef64221ea352310994058301de338da3427",
@@ -1940,34 +2216,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "organelle_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
-      "translation": "Nombre d’échelles gaussiennes évaluées entre organelle_log_min_sigma et organelle_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
-      "translation": "Nombre d’échelles gaussiennes évaluées entre organelleb_log_min_sigma et organelleb_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
-      "translation": "Nombre d’échelles gaussiennes évaluées entre organellec_log_min_sigma et organellec_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
-      "translation": "Nombre d’échelles gaussiennes évaluées entre organelled_log_min_sigma et organelled_log_max_sigma. Plus d’échelles couvrent une plus large gamme de tailles de points, mais le filtre s’exécute une fois par échelle, donc le temps d’exécution croît linéairement. Valeur par défaut : 10 ; descendez à 3-5 lorsque la taille des points est uniforme et que vous avez besoin de vitesse."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gradient_accumulation_steps",
       "source": "How many batches are summed per optimizer step when gradient_accumulation is on; the loss is divided by this value so gradient magnitude stays comparable. Effective batch size = batch_size x this. Raise it (4-16) to emulate a larger batch on limited VRAM, at the cost of fewer weight updates per epoch. Ignored when gradient_accumulation is False. Default 4.",
       "source_sha256": "73bcf829002e3f4e9048342907c7b0a6aa31f0e3a6ad24ffbee128912bbe4b19",
@@ -2021,13 +2269,6 @@
       "source": "How many mismatched bases a barcode may carry and still be matched. 0, the default and prior behavior, requires an exact match, so a single sequencing error anywhere in a barcode discards the read. A read that falls within the mismatch budget of two barcodes remains unassigned because its source barcode cannot be resolved without risking guide misattribution.",
       "source_sha256": "75c6afa164d446126238e1cf83157a969a56946e4e1929c5be6ed2c329f65013",
       "translation": "Nombre de bases mésappariées qu’un code-barres peut comporter tout en étant reconnu. 0, la valeur par défaut et le comportement antérieur, exige une correspondance exacte : une seule erreur de séquençage n’importe où dans un code-barres fait écarter la lecture. Une lecture qui se trouve dans la tolérance de mésappariement de deux codes-barres reste non attribuée, car son code-barres d’origine ne peut pas être déterminé sans risquer une mauvaise attribution du guide."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "n_workers",
-      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
-      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
-      "translation": "Nombre de processus parallèles à utiliser. Davantage est plus rapide jusqu’à ce que le disque devienne la limite ; chaque processus garde ses propres tuiles, donc la mémoire est multipliée d’autant. La valeur par défaut est le nombre de cœurs de la machine."
     },
     {
       "table": "setting_tooltips",
@@ -2206,13 +2447,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated_features",
-      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
-      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
-      "translation": "Dans la table des caractéristiques d’apprentissage automatique, écarte toute caractéristique dont la corrélation de Pearson absolue avec une caractéristique déjà retenue dépasse 0.95, après le filtre channel_of_interest. Laissez-le activé pour que les mesures redondantes ne se partagent pas les scores d’importance et ne ralentissent pas l’ajustement ; ne le désactivez que si vous avez besoin de toutes les colonnes d’origine. Valeur par défaut : True. Notez que le chemin UMAP utilise plutôt remove_highly_correlated."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "console_aware",
       "source": "Include new console output and complete tracebacks as context when a question is sent through the AI Console. This adds execution details without manual copying. The attached console content is sent to the configured provider; disable this setting when output may contain sensitive information. Default True.",
       "source_sha256": "aca13582d24655ad3fef9f6d9e439bb6c444b2ca57700a81d70682efe0122282",
@@ -2315,20 +2549,6 @@
       "source": "Isomap shortest-path solver: auto chooses, FW uses Floyd-Warshall, and D uses Dijkstra. Used only by Isomap. Default 'auto'.",
       "source_sha256": "aa81fc07acdb095dc1eb3d7e6259a6d1419114e5e1699319fce90989d20a95c1",
       "translation": "Solveur des plus courts chemins d’Isomap : auto choisit, FW utilise Floyd-Warshall et D utilise Dijkstra. Utilisé uniquement par Isomap. Valeur par défaut : 'auto'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_intermediate",
-      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
-      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
-      "translation": "Conserve les dossiers intermédiaires stack/ et masks/ après la construction des tableaux merged/. Désactivé par défaut : seul merged/ est conservé (les masques sont intégrés dans merged et consignés dans la base de données)."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_original_images",
-      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
-      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
-      "translation": "Conserve les images brutes d’entrée d’origine dans orig/ après l’exécution. Activé par défaut, afin que les fichiers bruts ne soient jamais perdus. Ne passez à False que pour économiser de l’espace disque : orig/ est alors supprimé une fois merged/ construit, ce qui est irréversible ; merged/ contient les données de pixels projetées, pas les fichiers bruts."
     },
     {
       "table": "setting_tooltips",
@@ -2535,13 +2755,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "loss_type",
-      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
-      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
-      "translation": "Perte utilisée pour entraîner le classificateur. Pour une tête à deux classes ou plus : 'focal_loss' (réduit le poids des exemples faciles), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (poids de classe inverses de la fréquence), 'logit_adjust_ce' et 'asl'. 'binary_cross_entropy_with_logits' n’est valide que pour une tête à logit unique et lève une erreur sinon. Utilisez une perte pondérée ou focale pour des classes déséquilibrées. Valeur par défaut : 'focal_loss'. Merged Classifier démarre à 'auto', qui correspond à cross_entropy pour une tête multiclasse et à binary_cross_entropy_with_logits pour une tête à logit unique."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_ring_sigma_inner",
       "source": "Low sigma of the Difference-of-Gaussians band-pass that highlights ring walls, in pixels; set it near the wall thickness so the wall survives the high-pass. Too small and pixel noise is retained, too large and the wall blurs into the lumen and the ring stops being detected as hollow. Default 1.0; must be below organelle_ring_sigma_outer.",
       "source_sha256": "e0181a3b31834756b2329d890082e498518c1ad94d7dbc0fd3856c4fee6bf3e8",
@@ -2588,20 +2801,6 @@
       "source": "Mask used to define an object when the pointing game scores an attribution map: 'cell', 'nucleus', 'pathogen' or 'cytoplasm'. The metric checks only whether the map's maximum-valued pixel lies inside that mask. It has low computational cost but does not evaluate the rest of the map, so a method can score 1.0 while assigning spurious attribution elsewhere. Default 'cell'.",
       "source_sha256": "efc14c0a37d69f0ef2e93c27ffab573493431d8e936e37130e820e1789d296b3",
       "translation": "Masque utilisé pour définir un objet lorsque le pointing game note une carte d’attribution : 'cell', 'nucleus', 'pathogen' ou 'cytoplasm'. La métrique vérifie seulement si le pixel de valeur maximale de la carte se trouve dans ce masque. Son coût de calcul est faible, mais elle n’évalue pas le reste de la carte : une méthode peut donc obtenir 1.0 tout en attribuant des valeurs parasites ailleurs. Valeur par défaut : 'cell'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "infection_intensity_qc",
-      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
-      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
-      "translation": "Commutateur principal de la réattribution de l’infection. Tant qu’il vaut False, l’étiquette fondée sur les masques (la cellule contient au moins un pathogène) est utilisée telle quelle et tous les autres paramètres infection_* sont inactifs ; True exécute la méthode choisie par infection_intensity_strategy. Un pathogen_channel doit aussi être défini. Aucune valeur par défaut n’est appliquée nulle part : il se comporte donc comme False tant que vous ne le définissez pas."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_measurements",
-      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
-      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
-      "translation": "Commutateur principal de la partie mesure de measure_crop : calcule les caractéristiques de morphologie et d’intensité de chaque objet cellule, noyau, pathogène, organite et cytoplasme et les écrit dans la base SQLite de la plaque. Mettez-le à False lorsque vous voulez seulement des vignettes PNG ou des masques filtrés -- la segmentation et le recadrage s’exécutent toujours, mais aucune table de mesures n’est écrite. Valeur par défaut : True."
     },
     {
       "table": "setting_tooltips",
@@ -2784,13 +2983,6 @@
       "source": "Metadata column searched for positive_control_id and negative_control_id values when labelling rows for machine-learning training, normally 'columnID' or 'rowID'. Set 'rowID' when controls are arranged along plate rows instead of columns. annotation_column overrides this setting when specified. Default 'columnID'.",
       "source_sha256": "ed6014cafcf3d9c21ececfbb563d7bc95601ffe89917a70f00f6510172ba253d",
       "translation": "Colonne de métadonnées dans laquelle sont recherchées les valeurs positive_control_id et negative_control_id lors de l’étiquetage des lignes pour l’entraînement d’apprentissage automatique, normalement 'columnID' ou 'rowID'. Indiquez 'rowID' lorsque les contrôles sont disposés le long des lignes de la plaque plutôt que des colonnes. annotation_column est prioritaire sur ce paramètre lorsqu’il est défini. Valeur par défaut : 'columnID'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_column",
-      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
-      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
-      "translation": "Colonne de métadonnées identifiant les batchs d’acquisition indépendants, normalement 'plateID'. Chaque ligne analysée doit avoir une valeur et au moins batch_min_samples lignes doivent figurer dans chaque lot. N’utilisez une date d’acquisition ou un ID d’instrument que si c’est la source de nuisance que vous voulez éliminer. Valeur par défaut : 'plateID'. API : spacr.batch_correction.correct_batch_effects."
     },
     {
       "table": "setting_tooltips",
@@ -3389,13 +3581,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_degree",
-      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
-      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
-      "translation": "Ordre de la surface d’éclairage ajustée. 4 donne quinze termes, suffisants pour un profil de lampe, un vignettage et une inclinaison. L’augmenter permet à la surface de suivre une structure plus fine et, au-delà d’environ 6, de commencer à absorber les cellules que vous cherchez à mesurer. Valeur par défaut : 4."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "queue_by_uncertainty",
       "source": "Order the Annotate grid by increasing classifier confidence rather than database order. Samples near the decision boundary generally provide more information for active learning than samples assigned 99% confidence. Requires model scores in png_list; when none are available, the grid uses page order and reports the fallback. Previously annotated crops are excluded. Default False.",
       "source_sha256": "983dc64cc2daf4d3e95f0755382703a19bfbdd67a857706ac19a786aee45f3e4",
@@ -3508,13 +3693,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_model",
-      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
-      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
-      "translation": "Chemin vers un point de contrôle Cellpose personnalisé utilisé pour détecter les objets pathogènes, prioritaire sur pathogen_model_name lorsqu’il est défini. Il doit s’agir d’un point de contrôle d’architecture CPSAM (produit par votre propre exécution de Train Cellpose) ; un fichier CPnet de Cellpose-3 ne peut pas être chargé dans Cellpose 4. Un chemin inexistant arrête l’exécution au lieu de se rabattre silencieusement sur les poids standard. Valeur par défaut : None."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "custom_model",
       "source": "Path to a saved Cellpose model, loaded as pretrained_model by the mask-finetune tool. When set, model_type is passed as None and diameter as diam_mean (which Cellpose 4.x ignores with a warning). model_name remains active and selects the channel pair sent to model.eval; an incompatible value therefore segments the wrong channels. Default None.",
       "source_sha256": "c7dac75d0952971d5bd01b9717200d27bc9368bcc084bb30d64353c013e6d98a",
@@ -3568,13 +3746,6 @@
       "source": "Path to a trained spaCR classifier saved as a whole PyTorch object (loaded with torch.load(weights_only=False), not a state_dict). Used when applying a model to a dataset tar and when generating activation maps. deep_spacr overwrites it with the freshly trained model whenever train is True, so set it only to score with an existing model. Default ''.",
       "source_sha256": "8688e1a536af0d0502be6eca9efba792d781258c9a8cfa2986d8a54769875d1d",
       "translation": "Chemin vers un classificateur spaCR entraîné, enregistré comme objet PyTorch complet (chargé avec torch.load(weights_only=False), et non comme state_dict). Utilisé lors de l’application d’un modèle à une archive tar de jeu de données et lors de la génération des cartes d’activation. deep_spacr le remplace par le modèle fraîchement entraîné chaque fois que train est True ; ne le définissez donc que pour noter avec un modèle existant. Valeur par défaut : ''."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_model",
-      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
-      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
-      "translation": "Chemin vers un modèle d’éclairage enregistré précédemment. Vide signifie en estimer un nouveau à partir des champs de src, ce qui convient sauf si vous remesurez une plaque et devez reproduire exactement la correction appliquée par une exécution antérieure. Valeur par défaut : vide."
     },
     {
       "table": "setting_tooltips",
@@ -3704,13 +3875,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "treatment_loc",
-      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
-      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
-      "translation": "Puits de la plaque ayant reçu chaque entrée de treatments, une liste interne par traitement dans le même ordre, p. ex. [['r1','r2'],['r3']]. Les identifiants doivent commencer par 'r' (ligne) ou 'c' (colonne) ; les puits non listés ne reçoivent aucune étiquette de traitement. Utilisé par l’étape d’annotation des scores de vision. Aucune valeur par défaut - fournissez-le avec treatments."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "columnID",
       "source": "Plate-map field identifying the plate column, the 1-24 axis of a well name. It is used to group wells and define the heatmap x-axis. Selecting a different field produces an incorrectly defined axis without raising an error. Default None.",
       "source_sha256": "7f1c5dc43efe4987a0fa9d59d79827bb3b94022f81a8e939e1836ddb12f84822",
@@ -3792,13 +3956,6 @@
       "source": "Position along the last axis of each merged/*.npy array where the organelle label mask sits. Masks follow the image channels in the order cell, nucleus, pathogen, organelle, so with four channels and all three other masks present it is 7. Leave it unset/None and organelles are not measured at all. No default is applied.",
       "source_sha256": "c41d7187996adb2fcabaa80ad0a4c5ed5689329625e1a6cbaadff869790cb612",
       "translation": "Position, le long du dernier axe de chaque tableau merged/*.npy, du masque d’étiquettes de l’organite. Les masques suivent les canaux d’image dans l’ordre cellule, noyau, pathogène, organite ; avec quatre canaux et les trois autres masques présents, elle vaut donc 7. Laissez-la non définie/None et les organites ne sont pas mesurés du tout. Aucune valeur par défaut n’est appliquée."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pathogen_mask_dim",
-      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
-      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
-      "translation": "Position, le long du dernier axe de chaque tableau merged/*.npy, du masque d’étiquettes des pathogènes, un plan après le masque des noyaux. Avec les quatre canaux d’image par défaut (0-3), elle vaut 6 ; décalez-la si vous conservez un autre nombre de canaux. None fait que measure_crop ignore les mesures des pathogènes, et le statut d’infection ne peut alors pas être déterminé. Valeur par défaut : 6."
     },
     {
       "table": "setting_tooltips",
@@ -4334,13 +4491,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "masks",
-      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
-      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
-      "translation": "Exécute la segmentation Cellpose pour chaque canal d’objet configuré (cellule, noyau, pathogène, organite) et écrit les piles d’étiquettes dans masks/<object>_mask_stack. False n’effectue que le prétraitement et produit des tableaux normalisés sans masques d’étiquettes ; la mesure en aval nécessite donc une étape de segmentation ultérieure. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "shap_sample",
       "source": "Run SHAP on a subsample rather than every object. Runtime and memory use increase with row count. Subsampling reduces computational cost but omits local explanations for excluded objects. Disable when attribution is required for every object. Default True.",
       "source_sha256": "36d249f4efa684468e2784e63d211f24e5949201ddb9d79ae8bac49251b7f339",
@@ -4453,13 +4603,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "random_test",
-      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
-      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
-      "translation": "Fixe la graine du tirage aléatoire des ensembles d’images du mode test à une valeur fixe (42), afin que chaque exécution de test choisisse le même sous-ensemble et que les résultats restent comparables. La sélection est mélangée dans les deux cas ; mettez False si vous voulez un sous-ensemble aléatoire différent à chaque exécution pour vérifier que le comportement ne dépend pas du sous-ensemble. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "cellpose_all",
       "source": "Segment microscopy images with Cellpose and extract object measurements in sequence. Review the generated masks before interpreting the measurement tables.",
       "source_sha256": "4b5cf53c49e73c4919e9492b81702a4bf140bf35e53bc1644c41558af587551a",
@@ -4471,34 +4614,6 @@
       "source": "Segment plaque images and quantify plaque area, intensity and shape across fields or conditions. Inspect segmentation quality before comparing summary measurements.",
       "source_sha256": "a8e7dd4eff26712052081e88f4d9ef05ddbd19c1ce960952e4f165299f6784b9",
       "translation": "Segmente des images de plages et quantifie l’aire, l’intensité et la forme des plages selon les champs ou les conditions. Vérifiez la qualité de la segmentation avant de comparer les mesures de synthèse."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelle_method",
-      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
-      "translation": "Moteur de segmentation, validé par rapport à organelle_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_method",
-      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
-      "translation": "Moteur de segmentation, validé par rapport à organelleb_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_method",
-      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
-      "translation": "Moteur de segmentation, validé par rapport à organellec_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_method",
-      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
-      "translation": "Moteur de segmentation, validé par rapport à organelled_morphology : 'otsu' (un seuil global), 'adaptive' (seuil local), 'log'/'dog' (détection de taches), 'ridge' (filtre de tubularité, réseau uniquement), 'hysteresis' (double seuil, réseau uniquement), 'cellpose' (modèle pré-entraîné), 'unet' (votre propre modèle, réseau uniquement). Les méthodes classiques s’exécutent sur CPU avec n_jobs processus ; cellpose et unet s’exécutent sur le GPU. Valeur par défaut : 'otsu'."
     },
     {
       "table": "setting_tooltips",
@@ -4831,24 +4946,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "green_channel",
-      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
-      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
-      "translation": "Vignettes produites en flux uniquement : quel plan du tableau fusionné est dessiné dans le canal vert de l’image. Indiquez le plan contenant le marquage que vous voulez voir en vert ; il s’agit d’un choix de plan source, pas d’une position dans le tableau. Une vignette déjà écrite sur le disque a été colorée à son écriture ; ce paramètre est donc grisé lorsque les vignettes sont chargées. Valeur par défaut : 1."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "red_channel",
       "source": "Streamed crops only: which plane of the merged array is drawn in the picture's red channel. Any plane may be named, not only the first three, so planes 1, 2 and 4 of a five-plane array is a mapping rather than a slice. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 2, spaCR's shipped mapping.",
       "source_sha256": "4e525dd1ffe27a90782be0c10fb087ab016217bd5c47bb1c53e96b16ca523fab",
       "translation": "Vignettes produites en flux uniquement : quel plan du tableau fusionné est dessiné dans le canal rouge de l’image. N’importe quel plan peut être indiqué, pas seulement les trois premiers : les plans 1, 2 et 4 d’un tableau à cinq plans forment ainsi un mappage plutôt qu’une tranche. Une vignette déjà écrite sur le disque a été colorée à son écriture ; ce paramètre est donc grisé lorsque les vignettes sont chargées. Valeur par défaut : 2, le mappage fourni par spaCR."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_fields",
-      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
-      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
-      "translation": "Pipeline en flux uniquement (pipeline_style='v2') : nombre de piles de champs entières chargées en RAM avant la segmentation d’un lot Cellpose. Des valeurs plus grandes occupent mieux le GPU et réduisent le nombre de passes de lecture sur la plaque, pour un coût mémoire d’environ une pile de champ complète chacune. Entièrement ignoré par le pipeline v1. Valeur par défaut : 8."
     },
     {
       "table": "setting_tooltips",
@@ -4936,13 +5037,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "barcode_set",
-      "source": "The barcodes this run decodes, one entry per barcode, each naming the barcode, the reference CSV that names its sequences and the regex group it is captured by; an entry may be just the barcode name when a reference CSV is already named beside it. Default blank, which decodes the plate column, the guide and the plate row from column_csv, grna_csv and row_csv, exactly as every run did before this key existed. A set may hold one barcode or ten, and the regex has to name a group for every entry in it, so the run refuses a pattern that names fewer and says which barcode has no group.",
-      "source_sha256": "1d42f78957e369a89dafd1addadd9ce1016e6806a4b6bc2fc7453e14bc9da607",
-      "translation": "Les codes-barres que cette exécution décode, une entrée par code-barres, chacune nommant le code-barres, le CSV de référence qui nomme ses séquences et le groupe de la regex qui le capture ; une entrée peut se limiter au nom du code-barres lorsqu’un CSV de référence est déjà indiqué à côté. Valeur par défaut : vide, ce qui décode la colonne de plaque, le guide et la ligne de plaque à partir de column_csv, grna_csv et row_csv, exactement comme toute exécution le faisait avant l’existence de cette clé. Un ensemble peut contenir un code-barres ou dix, et la regex doit nommer un groupe pour chacune de ses entrées : l’exécution refuse donc un motif qui en nomme moins et indique quel code-barres n’a pas de groupe."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ultrack_max_distance",
       "source": "The largest jump in pixels Ultrack will consider when linking an object in one frame to a candidate in the next; anything further apart is never joined, so the track breaks instead. Raise it for fast-moving or sparsely sampled cells, lower it on crowded fields where a generous radius invites identity swaps. Only consulted when timelapse_mode='ultrack'. Default 25.0.",
       "source_sha256": "2ebececd788113093dba125e4c4753f45db94979fd541525d5cc3afcad0ff29a",
@@ -5003,13 +5097,6 @@
       "source": "Threads XGBoost uses for training and prediction (its nthread parameter). -1 uses every available core; set a small positive number to leave CPU free for other work or when several plates run at once. It changes runtime, not the training recipe. Default -1.",
       "source_sha256": "0d2db3d065b83ecb7c7c6cc6f2b812021f6ff2d78f5c3c250cdc41e745d76970",
       "translation": "Threads utilisés par XGBoost pour l’entraînement et la prédiction (son paramètre nthread). -1 utilise tous les cœurs disponibles ; indiquez un petit nombre positif pour laisser du CPU libre pour d’autres tâches ou lorsque plusieurs plaques s’exécutent en même temps. Il modifie le temps d’exécution, pas la recette d’entraînement. Valeur par défaut : -1."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "outline_color",
-      "source": "Three-letter code choosing the RGB colours for cell, nucleus and pathogen outlines, in that order: 'rgb', 'bgr', 'gbr' or 'rbg'. The default 'gbr' draws cells green, nuclei blue and pathogens red. An unrecognised string falls back to 'rbg' without warning, so a typo changes your figure colours rather than raising. Change it when an outline clashes with a channel. Default 'gbr'.",
-      "source_sha256": "00ba83dbff3bb32979bc172922d2f3396d0df220a9e4b3d8f96bea2b85665c3b",
-      "translation": "Code de trois lettres choisissant les couleurs RGB des contours des cellules, des noyaux et des pathogènes, dans cet ordre : 'rgb', 'bgr', 'gbr' ou 'rbg'. La valeur par défaut 'gbr' dessine les cellules en vert, les noyaux en bleu et les pathogènes en rouge. Une chaîne non reconnue revient à 'rbg' sans avertissement : une faute de frappe change donc les couleurs de la figure au lieu de lever une erreur. Modifiez-le lorsqu’un contour se confond avec un canal. Valeur par défaut : 'gbr'."
     },
     {
       "table": "setting_tooltips",
@@ -5272,13 +5359,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "z_stack",
-      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
-      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
-      "translation": "Si True, spaCR exige que le tableau contienne une dimension z explicite et lève une erreur au lieu de deviner l’axe ; cela active z_segmentation_mode, anisotropy et stitch_threshold. L’ingestion standard réduit z par projection d’intensité maximale lors de l’organisation des fichiers bruts : sa sortie n’a donc pas d’axe z à segmenter ; fournissez plutôt directement des tableaux volumétriques à spacr.zstack. Si False, aucun code de pile z ne s’exécute et les masques correspondent à une exécution bidimensionnelle. Valeur par défaut : False."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "fill_na",
       "source": "When a barcode does not match any entry in its reference CSV, count it under its raw sequence instead of dropping it. When disabled, grouping discards unmatched reads without warning; a reference in the incorrect orientation can therefore produce a reduced table rather than an empty one. Enable this setting to quantify the unmapped fraction. Default False.",
       "source_sha256": "078812267f5c3c1b06936e0ecb667c32d58e16a74d641868441f59999b5a6896",
@@ -5349,13 +5429,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "train_channels",
-      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
-      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
-      "translation": "Plans de couleur de chaque vignette d’objet que voit le classificateur, choisis parmi 'r', 'g' et 'b'. Moins de canaux signifie un tenseur d’entrée plus petit et un modèle qui ne peut pas utiliser le marquage retiré ; ne retirez donc un canal que s’il ne porte aucun signal pour votre phénotype. Les lettres jointes font aussi partie du nom de fichier du modèle enregistré. Valeur par défaut : ['r', 'g', 'b']."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "score_column",
       "source": "Which column of the prediction CSV holds the CNN score that Explain CV and the hit-investigation montages read. The regression module no longer has this setting: it fits dependent_variable and simulates the minimum cell count on that same column, so one measurement cannot be named two ways there. Default 'cv_predictions'. Investigate Hit starts blank because no score field can be inferred universally; select the prediction column before building its montages.",
       "source_sha256": "1458265208b90cfc23a55074f4608f7eecaec3527145dd76d629d93994ef1452",
@@ -5367,13 +5440,6 @@
       "source": "Which guide_min_wells family supplies results_significant.csv and the returned 'significant' table. Default None chooses the smallest requested threshold.",
       "source_sha256": "9e51e184768a5d93ddadd66c149764684288fc6eed53bc3b375e7401a7828044",
       "translation": "Famille guide_min_wells qui fournit results_significant.csv et la table 'significant' renvoyée. La valeur par défaut None choisit le plus petit seuil demandé."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pipeline_style",
-      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
-      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
-      "translation": "Pipeline de masques exécuté. 'v1' est la chaîne sur disque (renommage, dossiers par canal, npy, npz, npy de masques, merged/) qu’attendent measure, annotate et tous les outils en aval, et c’est le chemin entièrement testé. 'v2' lit en flux depuis les originaux et écrit un npy par champ avec les masques ajoutés sur place, ce qui utilise environ 60-80 % d’espace disque en moins mais ne produit aucun .npz. Valeur par défaut : 'v1'."
     },
     {
       "table": "setting_tooltips",
@@ -5468,24 +5534,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "save_png",
-      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
-      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
-      "translation": "Écrit une vignette PNG par objet segmenté dans <crop_mode>_png/ et enregistre chaque chemin dans la table png_list de measurements.db. Nécessaire pour entraîner ou appliquer un classificateur, pour l’application Annotate et pour les graphiques d’images UMAP. Désactivez-le pour ne calculer que les mesures et gagner du temps et de l’espace disque. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "illumination_qc",
       "source": "Write the QC figure beside the model: the estimated field as an image, the intensity-versus-position trend before and after, and the percentage of the position bias the correction removed. The figure has low computational cost and provides direct verification of the correction. Default True.",
       "source_sha256": "537b245e3917f06e4bcf3ae61b951cf506b3f2eda66af66d80ac6968bf072709",
       "translation": "Écrit la figure QC à côté du modèle : le champ estimé sous forme d’image, la tendance intensité/position avant et après, et le pourcentage du biais de position éliminé par la correction. La figure a un faible coût de calcul et permet de vérifier directement la correction. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_figure",
-      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
-      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
-      "translation": "Écrit l’embedding, ainsi que la grille des clusters lorsque plot_cluster_grids est activé, sous forme de PDFs vectoriels dans <src>/results/<METHOD>_embedding.pdf et <METHOD>_grid.pdf. Activez-le lorsque vous voulez la figure pour un article ou une trace de l’exécution ; dans tous les cas, les graphiques restent affichés à l’écran. Valeur par défaut : False."
     },
     {
       "table": "setting_tooltips",
@@ -5542,13 +5594,6 @@
       "source": "Zero-indexed channel of the pre-permeabilisation antibody, which labels parasites remaining outside the host cell. Classification thresholds this channel, so an incorrect index changes the assay readout to the signal measured in another channel without raising an error. This is an image-channel index, not measure.py's <object>_channel_<n>_outside_* columns, which quantify the ring outside an object's mask. Default 1.",
       "source_sha256": "ec0bf046df81b296c66758c279efe4423e3445f3f92c69850d57b9f620b7a755",
       "translation": "Canal, indexé à partir de zéro, de l’anticorps pré-perméabilisation, qui marque les parasites restés à l’extérieur de la cellule hôte. La classification seuille ce canal : un indice incorrect remplace donc le résultat du test par le signal mesuré dans un autre canal sans lever d’erreur. Il s’agit d’un indice de canal d’image, et non des colonnes <object>_channel_<n>_outside_* de measure.py, qui quantifient l’anneau situé à l’extérieur du masque d’un objet. Valeur par défaut : 1."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "channels",
-      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
-      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
-      "translation": "Canaux d’image, indexés à partir de zéro, conservés dans merged/*.npy et mesurés par measure_crop ; chaque entrée produit ses propres colonnes d’intensité <object>_channel_<n>_*. La longueur de la liste détermine où se placent les masques : cell/nucleus/pathogen_mask_dim doivent donc être décalés si vous la modifiez. Le prétraitement la réinitialise silencieusement à range(n) lorsqu’elle ne correspond pas au nombre de dossiers de canaux trouvés. Valeur par défaut : [0,1,2,3]. External Masks démarre avec [] ; une liste vide y signifie tous les canaux d’intensité détectés, et non aucun canal."
     },
     {
       "table": "setting_tooltips",

@@ -173,13 +173,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_mitotic_model",
-      "source": "A mitotic-cell classifier trained on labelled cells with spacr.ops_mitotic.train_mitotic_classifier. When set it calls mitotic cells instead of the DNA rule of ops_mitotic_dna_z. The file can run code when it is opened, so use only models you trained or trust. Default None. Alpha.",
-      "source_sha256": "845243dece99d7aebeb5675ae8f566436fa58b63889a33562bd7ba7e274a610a",
-      "translation": "Ein Mitosezell-Klassifikator, der mit spacr.ops_mitotic.train_mitotic_classifier an gelabelten Zellen trainiert wurde. Wenn gesetzt, bestimmt er mitotische Zellen anstelle der DNA-Regel von ops_mitotic_dna_z. Die Datei kann beim Öffnen Code ausführen, verwenden Sie daher nur Modelle, die Sie selbst trainiert haben oder denen Sie vertrauen. Standard None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_profile_normalisation",
       "source": "How guide and gene profiles are normalised. 'robust_z' scales every feature against its well's non-targeting cells. 'tvn' also writes typical variation normalisation profiles, as Brieflow makes them: components in which the non-targeting cells of every well have the same spread in every direction. TVN profiles cluster better, but their components have no feature names, so the gene test still uses the robust z tables. Default 'robust_z'. Alpha.",
       "source_sha256": "317e31052e937b33d922df32acdc68473c5509fc00bfeb852c9356cc76a67e7c",
@@ -191,41 +184,6 @@
       "source": "A published clustering to compare with, such as Funk et al.'s gene table: a CSV, TSV or Excel file with a gene (or gene_symbol) column and a cluster (or interphase_cluster) column. It is scored by the same code and gives the adjusted Rand index. Default None. Alpha.",
       "source_sha256": "ad8a34ffbf2f6a650637458d99ea93194a6e74dee894cd80a42bb1f8286dbe66",
       "translation": "Ein veröffentlichtes Clustering zum Vergleich, etwa die Gentabelle von Funk et al.: eine CSV-, TSV- oder Excel-Datei mit einer Spalte gene (oder gene_symbol) und einer Spalte cluster (oder interphase_cluster). Es wird mit demselben Code bewertet und liefert den adjustierten Rand-Index. Standard None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_components",
-      "source": "Keep only the leading control directions of TVN: a whole number keeps that many, a fraction below 1 keeps the directions holding that share of the control variance. The dropped directions are the weak ones that the whitening would blow up. Empty keeps all of them, as Brieflow does. Default None. Alpha.",
-      "source_sha256": "962be23882ba0af19778c982efd2633659403e6ba1889eb089161d66660f4619",
-      "translation": "Behält nur die führenden Kontrollrichtungen der TVN: Eine ganze Zahl behält so viele, ein Bruch unter 1 behält die Richtungen, die diesen Anteil der Kontrollvarianz tragen. Die verworfenen Richtungen sind die schwachen, die die Weißung aufblähen würde. Leer behält alle, wie Brieflow. Standard None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_mode",
-      "source": "'streamed' fits TVN one well at a time and keeps only the control cells and a sample in memory, so it suits whole plates and pools of plates. 'in_memory' holds every cell at once, as Brieflow does, and needs about four times the size of the cell table in memory. The two differ only in the PCA sample. Default 'streamed'. Alpha.",
-      "source_sha256": "f2d530ba8cb688f66ef3f29737e96caf60af69bfefa65b235c6b4dcf4409ef4e",
-      "translation": "'streamed' passt TVN Well für Well an und hält nur die Kontrollzellen und eine Stichprobe im Speicher, eignet sich also für ganze Platten und Plattenpools. 'in_memory' hält alle Zellen gleichzeitig, wie Brieflow, und benötigt etwa das Vierfache der Größe der Zelltabelle an Arbeitsspeicher. Die beiden unterscheiden sich nur in der PCA-Stichprobe. Standard 'streamed'. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_pca_sample",
-      "source": "The number of cells, drawn at random, that the PCA of TVN is fitted on. The whitening gives weak PCA directions full weight, so a different sample changes those directions and the gene similarities they carry. A larger sample makes them steadier and costs memory. Default 100000. Alpha.",
-      "source_sha256": "c986402d1b08d1cfd42b2e073c295f1eeb35bff22ed2f21d136f615c5d7ded56",
-      "translation": "Die Anzahl zufällig gezogener Zellen, an die die PCA der TVN angepasst wird. Die Weißung gibt schwachen PCA-Richtungen volles Gewicht, daher verändert eine andere Stichprobe diese Richtungen und die Genähnlichkeiten, die sie tragen. Eine größere Stichprobe macht sie stabiler und kostet Speicher. Standard 100000. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_seed",
-      "source": "The seed of the TVN PCA sample. Change it to see how much the profiles depend on the sample. Default 0. Alpha.",
-      "source_sha256": "fc8cd34297918338576c2c89c20ad9390a6d6f0ac6643b7ec57ebaf6c2d40b37",
-      "translation": "Der Seed der TVN-PCA-Stichprobe. Ändern Sie ihn, um zu sehen, wie stark die Profile von der Stichprobe abhängen. Standard 0. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_whiten_epsilon",
-      "source": "Added to the control variance of every TVN direction before it is scaled to 1, so weak directions are shrunk instead of blown up and the profiles depend less on which cells the PCA saw. On one Funk et al. plate, 3 made the streamed and in-memory fits agree much better (gene similarity correlation 0.93 instead of 0.81) with an unchanged STRING score. 0 is Brieflow's TVN exactly; use it to reproduce Brieflow or the plate A pilot. Default 3. Alpha.",
-      "source_sha256": "0a52342689bc67d3a8bfe7405c73f879d62137bac6eb2b2a9c1a36831b26538c",
-      "translation": "Wird zur Kontrollvarianz jeder TVN-Richtung addiert, bevor diese auf 1 skaliert wird, sodass schwache Richtungen geschrumpft statt aufgebläht werden und die Profile weniger davon abhängen, welche Zellen die PCA gesehen hat. Auf einer Platte von Funk et al. brachte 3 die gestreamte und die speicherinterne Anpassung in deutlich bessere Übereinstimmung (Korrelation der Genähnlichkeiten 0.93 statt 0.81) bei unverändertem STRING-Score. 0 entspricht exakt der TVN von Brieflow; verwenden Sie es, um Brieflow oder den Pilotversuch mit Platte A zu reproduzieren. Standard 3. Alpha."
     }
   ],
   "retired_records": [
@@ -244,6 +202,54 @@
       "source_sha256": "56d640e341af047f4ac273b05665f6036304f7a656551dd8a0bab771e5a16fb4",
       "translation": "Wie jedes Merkmal Platte für Platte auf eine gemeinsame Skala gebracht wird. mad_robustize subtrahiert den Referenzmedian und teilt durch das 1.4826-Fache der Referenz-MAD, was Ausreißer-Wells toleriert; standardize verwendet Mittelwert und Standardabweichung; robustize verwendet Median und Interquartilsabstand; none behält die aggregierten Werte. tvn wendet mad_robustize an und weißt dann die behaltenen Merkmale an den Negativkontroll-Wells aller Platten, so wie JUMP-Profile erzeugt werden; es benötigt eine Negativkontrolle. Die Referenz ist die Negativkontrolle oder jedes Well, wenn keine angegeben ist. Standard mad_robustize.",
       "retired": "2026-11-09: the English source changed on the batch8-1109 branch; its successor is reviewed in 2026-11-09-batch8-1109-ai-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_mitotic_model",
+      "source": "A mitotic-cell classifier trained on labelled cells with spacr.ops_mitotic.train_mitotic_classifier. When set it calls mitotic cells instead of the DNA rule of ops_mitotic_dna_z. The file can run code when it is opened, so use only models you trained or trust. Default None. Alpha.",
+      "source_sha256": "845243dece99d7aebeb5675ae8f566436fa58b63889a33562bd7ba7e274a610a",
+      "translation": "Ein Mitosezell-Klassifikator, der mit spacr.ops_mitotic.train_mitotic_classifier an gelabelten Zellen trainiert wurde. Wenn gesetzt, bestimmt er mitotische Zellen anstelle der DNA-Regel von ops_mitotic_dna_z. Die Datei kann beim Öffnen Code ausführen, verwenden Sie daher nur Modelle, die Sie selbst trainiert haben oder denen Sie vertrauen. Standard None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_components",
+      "source": "Keep only the leading control directions of TVN: a whole number keeps that many, a fraction below 1 keeps the directions holding that share of the control variance. The dropped directions are the weak ones that the whitening would blow up. Empty keeps all of them, as Brieflow does. Default None. Alpha.",
+      "source_sha256": "962be23882ba0af19778c982efd2633659403e6ba1889eb089161d66660f4619",
+      "translation": "Behält nur die führenden Kontrollrichtungen der TVN: Eine ganze Zahl behält so viele, ein Bruch unter 1 behält die Richtungen, die diesen Anteil der Kontrollvarianz tragen. Die verworfenen Richtungen sind die schwachen, die die Weißung aufblähen würde. Leer behält alle, wie Brieflow. Standard None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_mode",
+      "source": "'streamed' fits TVN one well at a time and keeps only the control cells and a sample in memory, so it suits whole plates and pools of plates. 'in_memory' holds every cell at once, as Brieflow does, and needs about four times the size of the cell table in memory. The two differ only in the PCA sample. Default 'streamed'. Alpha.",
+      "source_sha256": "f2d530ba8cb688f66ef3f29737e96caf60af69bfefa65b235c6b4dcf4409ef4e",
+      "translation": "'streamed' passt TVN Well für Well an und hält nur die Kontrollzellen und eine Stichprobe im Speicher, eignet sich also für ganze Platten und Plattenpools. 'in_memory' hält alle Zellen gleichzeitig, wie Brieflow, und benötigt etwa das Vierfache der Größe der Zelltabelle an Arbeitsspeicher. Die beiden unterscheiden sich nur in der PCA-Stichprobe. Standard 'streamed'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_pca_sample",
+      "source": "The number of cells, drawn at random, that the PCA of TVN is fitted on. The whitening gives weak PCA directions full weight, so a different sample changes those directions and the gene similarities they carry. A larger sample makes them steadier and costs memory. Default 100000. Alpha.",
+      "source_sha256": "c986402d1b08d1cfd42b2e073c295f1eeb35bff22ed2f21d136f615c5d7ded56",
+      "translation": "Die Anzahl zufällig gezogener Zellen, an die die PCA der TVN angepasst wird. Die Weißung gibt schwachen PCA-Richtungen volles Gewicht, daher verändert eine andere Stichprobe diese Richtungen und die Genähnlichkeiten, die sie tragen. Eine größere Stichprobe macht sie stabiler und kostet Speicher. Standard 100000. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_seed",
+      "source": "The seed of the TVN PCA sample. Change it to see how much the profiles depend on the sample. Default 0. Alpha.",
+      "source_sha256": "fc8cd34297918338576c2c89c20ad9390a6d6f0ac6643b7ec57ebaf6c2d40b37",
+      "translation": "Der Seed der TVN-PCA-Stichprobe. Ändern Sie ihn, um zu sehen, wie stark die Profile von der Stichprobe abhängen. Standard 0. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_whiten_epsilon",
+      "source": "Added to the control variance of every TVN direction before it is scaled to 1, so weak directions are shrunk instead of blown up and the profiles depend less on which cells the PCA saw. On one Funk et al. plate, 3 made the streamed and in-memory fits agree much better (gene similarity correlation 0.93 instead of 0.81) with an unchanged STRING score. 0 is Brieflow's TVN exactly; use it to reproduce Brieflow or the plate A pilot. Default 3. Alpha.",
+      "source_sha256": "0a52342689bc67d3a8bfe7405c73f879d62137bac6eb2b2a9c1a36831b26538c",
+      "translation": "Wird zur Kontrollvarianz jeder TVN-Richtung addiert, bevor diese auf 1 skaliert wird, sodass schwache Richtungen geschrumpft statt aufgebläht werden und die Profile weniger davon abhängen, welche Zellen die PCA gesehen hat. Auf einer Platte von Funk et al. brachte 3 die gestreamte und die speicherinterne Anpassung in deutlich bessere Übereinstimmung (Korrelation der Genähnlichkeiten 0.93 statt 0.81) bei unverändertem STRING-Score. 0 entspricht exakt der TVN von Brieflow; verwenden Sie es, um Brieflow oder den Pilotversuch mit Platte A zu reproduzieren. Standard 3. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

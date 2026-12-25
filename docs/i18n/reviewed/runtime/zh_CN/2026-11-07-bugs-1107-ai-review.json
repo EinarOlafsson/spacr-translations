@@ -5,13 +5,6 @@
   "records": [
     {
       "table": "setting_tooltips",
-      "key": "cell_min_size",
-      "source": "(Deprecated) Pixel-area floor applied to cell labels during measurement: any cell smaller than this is erased from the mask before features are extracted. Superseded by an 'area' row for cell in object_filters, which filters at segmentation time, but this one still runs if you set it. 0 or None disables it. Default 8000, which suits 40-60x; when pixel_size_um or magnification is set, the 8000 default becomes the area of a disc one fifth of Mask's expected cell diameter (452 px at 20x, 95 px at 0.325 um/px). A field that loses more than half its cells to the filter prints a warning.",
-      "source_sha256": "40f4218e83bf9f2cf486207496ceaa0c3a770f9afdd238a0ae715cce1f61caa9",
-      "translation": "（已弃用）测量期间应用于细胞标签的像素面积下限：任何小于该值的细胞会在提取特征之前从掩膜中删除。已由 object_filters 中针对 cell 的 'area' 行取代，后者在分割时即进行过滤，但如果设置了此项，它仍会运行。0 或 None 表示禁用。默认值 8000，适用于 40-60x；设置 pixel_size_um 或 magnification 后，默认值 8000 改为一个圆盘的面积，其直径为 Mask 预期细胞直径的五分之一（20x 时为 452 px，0.325 um/px 时为 95 px）。某个视野中超过一半的细胞被该过滤器去除时，会打印一条警告。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "pathogen_min_size",
       "source": "(Deprecated) Minimum pathogen object area in pixels squared, applied during measurement: any label with fewer pixels than this is erased from the pathogen mask before features are extracted. 0 or None disables it. Default 500, which suits 40-60x; when pixel_size_um or magnification is set, the 500 default becomes the area of a disc one fifth of Mask's expected pathogen diameter (13 px at 20x or at 0.325 um/px). A field that loses more than half its pathogens prints a warning. Superseded by an 'area' row for pathogen in object_filters, which filters at segmentation time instead.",
       "source_sha256": "ecf000dfa2c60555fcf9941fcc80e0733302fde3ba5705c5ca5af0c855dc3a81",
@@ -34,6 +27,14 @@
       "source_sha256": "19415d797867446dc1c7e00b98516e3a6ccc2fa8978803ec2d53ab4458e90433",
       "translation": "图像像素尺寸，以每像素微米计，例如 20x 物镜后 6.5 um 相机像素对应 0.325。设置后，留空的 cell_diameter、nucleus_diameter 或 pathogen_diameter 为典型对象大小除以像素尺寸：细胞 18 um、细胞核 10 um、病原体 6.5 um，因此在 0.325 um/px 时分别为 55、31 和 20 px；最小/最大面积限制为 diameter^2/4 和 diameter^2*10。它取代按放大倍数计算的默认值，后者假定细胞更大（20x 时为 120 和 60 px）。您输入的直径总是按原样使用。None 使用放大倍数默认值。在 Measure 中，它还会按比例调整 cell_min_size、nucleus_min_size 和 pathogen_min_size 的默认值。默认值为 None。",
       "retired": "2026-11-08: the English tooltip was shortened to stay under 600 characters on the batch2-1108 branch; its successor is reviewed in 2026-11-08-batch2-1108-ai-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "cell_min_size",
+      "source": "(Deprecated) Pixel-area floor applied to cell labels during measurement: any cell smaller than this is erased from the mask before features are extracted. Superseded by an 'area' row for cell in object_filters, which filters at segmentation time, but this one still runs if you set it. 0 or None disables it. Default 8000, which suits 40-60x; when pixel_size_um or magnification is set, the 8000 default becomes the area of a disc one fifth of Mask's expected cell diameter (452 px at 20x, 95 px at 0.325 um/px). A field that loses more than half its cells to the filter prints a warning.",
+      "source_sha256": "40f4218e83bf9f2cf486207496ceaa0c3a770f9afdd238a0ae715cce1f61caa9",
+      "translation": "（已弃用）测量期间应用于细胞标签的像素面积下限：任何小于该值的细胞会在提取特征之前从掩膜中删除。已由 object_filters 中针对 cell 的 'area' 行取代，后者在分割时即进行过滤，但如果设置了此项，它仍会运行。0 或 None 表示禁用。默认值 8000，适用于 40-60x；设置 pixel_size_um 或 magnification 后，默认值 8000 改为一个圆盘的面积，其直径为 Mask 预期细胞直径的五分之一（20x 时为 452 px，0.325 um/px 时为 95 px）。某个视野中超过一半的细胞被该过滤器去除时，会打印一条警告。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

@@ -32,13 +32,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_mask_dim",
-      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
-      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
-      "translation": "각 merged/*.npy 배열의 마지막 축에서 병원체 레이블 마스크가 놓인 위치이며 핵 마스크 다음 평면입니다. 기본 이미지 채널 네 개(0~3) 에서는 6 이고 채널 수가 다르면 이동해야 합니다. None 이면 measure_crop 이 병원체 측정을 생략해 감염 상태를 점수화할 수 없습니다. 기본값 6."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "pathogen_plate_metadata",
       "source_sha256": "eb5f34deadc750b571a03f66a68976bcd5b12a48014ca6bd6bfc9ad726f1e097",
       "source": "Well locations of each pathogen condition, one inner list per entry in pathogen_types. Every item must be a row or column ID string such as 'c1' or 'r3'; anything else is silently ignored and those wells stay unannotated. Ranges like 'c2-c11' are not expanded - list each row/column. Do not leave it None while pathogen_types is set: annotation is not skipped, every row is labelled with the first pathogen_types entry. Defaults: None in the plot-from-db settings, [['c1','c2','c3'],['c4','c5','c6']] for recruitment analysis.",
@@ -92,6 +85,16 @@
       "source_sha256": "2bec12f8ea7dcf98c7bd83a7f08f11381c7ae2aba513a04c40f3aa00e3f6996b",
       "source": "Method used to score uncertainty for the annotation queue. 'entropy' incorporates all classes and is the preferred default for three or more classes; 'least_confidence' ranks samples by the highest class score; 'margin' ranks them by the difference between the two highest scores. With exactly two classes, margin and least_confidence produce identical rankings, including ties, and diverge only with three or more classes. These values are uncertainty scores rather than calibrated probabilities. Default 'entropy'.",
       "translation": "어노테이션 큐의 불확실성 점수 계산 방법입니다. 'entropy' 는 모든 클래스를 반영하며 클래스가 세 개 이상일 때 권장되는 기본값입니다. 'least_confidence' 는 가장 높은 클래스 점수를 기준으로 샘플의 순위를 정하고, 'margin' 은 가장 높은 두 점수의 차이를 기준으로 순위를 정합니다. 클래스가 정확히 두 개이면 margin 과 least_confidence 는 동률을 포함해 동일한 순위를 생성하며, 세 개 이상일 때만 달라집니다. 이 값들은 보정된 확률이 아니라 불확실성 점수입니다. 기본값 'entropy'."
+    }
+  ],
+  "retired_records": [
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_mask_dim",
+      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
+      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
+      "translation": "각 merged/*.npy 배열의 마지막 축에서 병원체 레이블 마스크가 놓인 위치이며 핵 마스크 다음 평면입니다. 기본 이미지 채널 네 개(0~3) 에서는 6 이고 채널 수가 다르면 이동해야 합니다. None 이면 measure_crop 이 병원체 측정을 생략해 감염 상태를 점수화할 수 없습니다. 기본값 6.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

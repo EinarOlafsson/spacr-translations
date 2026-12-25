@@ -13,13 +13,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "mask_eval_batch_size",
-      "source": "How many 256-pixel tiles Cellpose passes through the network at once in Mask Generation and OPS. 'auto_vram' measures the GPU working memory and resolves the largest tile batch that fits, up to mask_eval_batch_cap, before segmentation. CPU and external backends use at most 8. Use 0 for one tile per resident field, or a positive number to request the tile batch. The tile batch can move a few mask pixels; resume keeps the recorded value. Default 'auto_vram'.",
-      "source_sha256": "0bff4fb4c8c5f03723acb71f4d8faaa0ce94e9d77c6973bdf009a9b051bd8d19",
-      "translation": "마스크 생성과 OPS에서 Cellpose가 한 번에 신경망에 전달하는 256픽셀 타일 수입니다. 'auto_vram'은 GPU 작업 메모리를 측정하고 분할 전에 메모리에 들어가는 최대 타일 배치를 mask_eval_batch_cap 한도 내에서 결정합니다. CPU와 외부 백엔드는 최대 8을 사용합니다. 상주 시야당 타일 하나를 사용하려면 0을, 타일 배치를 지정하려면 양수를 사용하세요. 타일 배치에 따라 마스크 픽셀 몇 개가 달라질 수 있으며, 재개 시에는 기록된 값을 유지합니다. 기본값은 'auto_vram'입니다."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gpu_vram_budget_gb",
       "source": "GPU memory budget in GB for automatic mask batches in Mask Generation and OPS, including resident field arrays and network working memory. Empty uses SPACR_GPU_VRAM_GB when set, then the free card memory. The governor reserves its memory margin and CUDA context and divides the budget among mask workers. Set the same budget to reproduce batch sizes across cards; it can resolve fewer than mask_eval_batch_cap tiles. Default None. Alpha.",
       "source_sha256": "b04491fec06264fe535f4b7258d16ee4cc1fd7a4f842aaf3b3c2eeb4be325edb",
@@ -94,6 +87,16 @@
       "source": "ops_ph_channels {channels} must name {nuclear} and the cell channel {cell}",
       "source_sha256": "15dfbc983a90d0f5f9d02f3f73f6e51a79df0ee9bf1b79920d4151508de6c7fe",
       "translation": "ops_ph_channels {channels}에는 {nuclear} 및 세포 채널 {cell}이 지정되어야 합니다"
+    }
+  ],
+  "retired_records": [
+    {
+      "table": "setting_tooltips",
+      "key": "mask_eval_batch_size",
+      "source": "How many 256-pixel tiles Cellpose passes through the network at once in Mask Generation and OPS. 'auto_vram' measures the GPU working memory and resolves the largest tile batch that fits, up to mask_eval_batch_cap, before segmentation. CPU and external backends use at most 8. Use 0 for one tile per resident field, or a positive number to request the tile batch. The tile batch can move a few mask pixels; resume keeps the recorded value. Default 'auto_vram'.",
+      "source_sha256": "0bff4fb4c8c5f03723acb71f4d8faaa0ce94e9d77c6973bdf009a9b051bd8d19",
+      "translation": "마스크 생성과 OPS에서 Cellpose가 한 번에 신경망에 전달하는 256픽셀 타일 수입니다. 'auto_vram'은 GPU 작업 메모리를 측정하고 분할 전에 메모리에 들어가는 최대 타일 배치를 mask_eval_batch_cap 한도 내에서 결정합니다. CPU와 외부 백엔드는 최대 8을 사용합니다. 상주 시야당 타일 하나를 사용하려면 0을, 타일 배치를 지정하려면 양수를 사용하세요. 타일 배치에 따라 마스크 픽셀 몇 개가 달라질 수 있으며, 재개 시에는 기록된 값을 유지합니다. 기본값은 'auto_vram'입니다.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

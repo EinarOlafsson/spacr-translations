@@ -1041,13 +1041,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops_tables_parquet_threshold",
-      "source": "Ops tables parquet threshold",
-      "source_sha256": "7d7dc281913b9f3866a25c63f64b30b356ea79d81af238ecef2aa07b4b6c0d27",
-      "translation": "OPS 테이블 parquet 임계값"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops_tie",
       "source": "Ops tie",
       "source_sha256": "3bd7b567bf306d7f465af08226e5c9705d1fd4d2bfa75017114a7dcb6fd1ac1d",
@@ -1475,13 +1468,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "annotate_sample_n",
-      "source": "Above 0, the run only picks that many objects to annotate, stratified by annotate_sample_strata, and writes their order (1 to N) into the png_list column annotate_sample so the Annotate screen can show just those crops. The label column is created empty if missing and never overwritten. Default 0.",
-      "source_sha256": "1e888989ddbfb71688d4256c02eaeeb424cf4e15f315032baeae25b927d1aee3",
-      "translation": "0보다 크면 실행은 주석을 달 객체를 그 수만큼만 annotate_sample_strata로 층화하여 고르고, 그 순서(1부터 N)를 png_list 열 annotate_sample에 기록하여 Annotate 화면이 해당 크롭만 표시할 수 있게 합니다. 레이블 열이 없으면 빈 열로 만들어지며 절대 덮어쓰지 않습니다. 기본값 0."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "annotate_sample_seed",
       "source": "Seed of the annotation sample; the top-up draw uses the next seed and the final shuffle the one after. Ignored unless annotate_sample_n. Default 0.",
       "source_sha256": "97ccd3ad0ef86516016ffdfe7024860a81fd144d2092fbce1b8bf4d150a91a59",
@@ -1853,13 +1839,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_crop_masks",
-      "source": "Store each crop's mask with it (1 = the cell, 2 = its nucleus) as a second image page. Default False. Alpha.",
-      "source_sha256": "2b37acf8922e7935846afdf9c49e1eb64ae49513ea26af238b6a8bf9c8a52481",
-      "translation": "각 크롭의 마스크(1 = 세포, 2 = 그 핵)를 두 번째 이미지 페이지로 함께 저장합니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_crop_per_guide",
       "source": "How many cells of each targeting guide the ph_crops phase cuts per well, chosen at random with ops_crop_seed. Empty cuts every owned, linked cell. Default None. Alpha.",
       "source_sha256": "9330aa38b38e3d0923317f18ffa6d7d75426c5d28601e76ab5a45d1e045b92db",
@@ -1871,41 +1850,6 @@
       "source": "Seed of the random choice of cells per guide (ops_crop_per_guide). The same seed picks the same cells in every run. Default 0. Alpha.",
       "source_sha256": "68063a8d8dd14e5cb0201f127eb2d61e66b96730959ce4543b32c9dac9abf413",
       "translation": "가이드별 세포 무작위 선택(ops_crop_per_guide)의 시드입니다. 같은 시드는 모든 실행에서 같은 세포를 고릅니다. 기본값 0. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_crop_size",
-      "source": "Side of each crop in phenotype pixels, centred on the cell mask's centroid; pixels outside the cell are 0. Larger crops show more context and take more disk. Default 96. Alpha.",
-      "source_sha256": "638bfed43de0b2eca836afd2bafe695dc4926b23109041440db2cb523fabea74",
-      "translation": "세포 마스크 중심에 맞춘 각 크롭의 한 변 길이(표현형 픽셀 단위)입니다. 세포 밖 픽셀은 0입니다. 크롭이 클수록 주변 맥락이 더 보이고 디스크를 더 차지합니다. 기본값 96. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_metric",
-      "source": "How two masks are scored as copies: 'overlap_fraction' divides the shared pixels by the smaller mask, so a copy cut by a field's edge still matches the whole one; 'iou' divides by their union. Default 'overlap_fraction'. Alpha.",
-      "source_sha256": "9f968ac8697e517d70e215d9bfeca5de7c3a72b93cb7d684ef4d4b83f836c004",
-      "translation": "두 마스크를 사본으로 채점하는 방식입니다. 'overlap_fraction'은 공유 픽셀을 더 작은 마스크로 나누므로 시야 가장자리에서 잘린 사본도 온전한 사본과 일치합니다. 'iou'는 합집합으로 나눕니다. 기본값 'overlap_fraction'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_min_overlap",
-      "source": "Smallest score, in (0, 1], at which two masks of overlapping fields count as the same cell. Lower merges more neighbours into one cell; higher splits cut copies from their whole twin. Default 0.5. Alpha.",
-      "source_sha256": "6c588881d406ed6632d2b4dde21b104542387aab605ada980b6ac39f6c4f16c7",
-      "translation": "겹치는 시야의 두 마스크를 같은 세포로 보는 (0, 1] 범위의 최소 점수입니다. 낮으면 더 많은 이웃이 한 세포로 합쳐지고, 높으면 잘린 사본이 온전한 짝과 분리됩니다. 기본값 0.5. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_ownership",
-      "source": "Find every copy of a cell that two or more overlapping phenotype fields segmented (phase ph_ownership), by comparing the fields' cell masks through their transforms, and keep one copy per physical cell in the aggregate, merged/ and the crops. Off: outputs are identical to a run without it. Default False. Alpha.",
-      "source_sha256": "d73c105f1e899fb862257469eecb0361a17411f41eef274a5be2677ea9eef509",
-      "translation": "겹치는 둘 이상의 표현형 시야가 분할한 세포의 모든 사본을 찾고(ph_ownership 단계), 변환을 거쳐 시야의 세포 마스크를 비교하여 집계, merged/, 크롭에서 물리적 세포마다 사본 하나를 유지합니다. 끄면 출력은 이 기능 없이 실행한 것과 같습니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cross_field_policy",
-      "source": "What the aggregate does with the copies: 'one_per_cell' keeps one genotyped row per physical cell, its largest copy; 'owner_only' drops every copy that is not the owner, which on Funk plate A also drops many genotyped cells whose owner was never linked; 'flag_only' writes the ownership table and changes nothing else. Default 'one_per_cell'. Alpha.",
-      "source_sha256": "a934cb3d7a8696d415284a3925a68e299ed7bb5d587c0041a02864cfa22d3002",
-      "translation": "집계가 사본을 처리하는 방식입니다. 'one_per_cell'은 물리적 세포마다 가장 큰 사본인 유전자형 행 하나를 유지합니다. 'owner_only'는 소유자가 아닌 사본을 모두 제거하며, Funk 플레이트 A에서는 소유자가 연결되지 않은 많은 유전자형 세포도 제거합니다. 'flag_only'는 소유권 테이블만 기록하고 나머지는 바꾸지 않습니다. 기본값 'one_per_cell'. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -2014,13 +1958,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_eval_time_split",
-      "source": "Also score the references known in 2022 and the gene pairs added since: do the screen's most similar unknown pairs turn up later? Needs the time-split tables in ops_reference_dir. Default False. Alpha.",
-      "source_sha256": "85aae8d85ef27dec283bc6c849816a8beefa7550fa2a97f7ef9147745ff08ade",
-      "translation": "2022년에 알려진 기준과 그 이후 추가된 유전자 쌍도 채점합니다. 스크린에서 가장 유사한 미지의 쌍이 나중에 밝혀지는지 확인합니다. ops_reference_dir에 시간 분할 테이블이 필요합니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_fusion_blocks",
       "source": "The blocks of a fusion profile, in order: 'meas' (the TVN measurement profile) and 'emb' (the embedding profile). Empty uses both, measurement first. Default None. Alpha.",
       "source_sha256": "3c85787ef204596e55a0e42f08bf5f02e0c4c14ba59930cd307cca4468f3c369",
@@ -2084,13 +2021,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_merged_root",
-      "source": "Folder the ph_merged phase writes merged/ (one compressed array file per phenotype field: channels, nucleus, cell and cytoplasm masks, ownership flags) and the ph_crops phase writes its crop shards to. Point it at network storage to keep the working database on local disk. Empty uses dst_root. Default None. Alpha.",
-      "source_sha256": "e8686b2198dd5a9ee93e87592b919224dc8040949537ca0f7ba0e4adda118514",
-      "translation": "ph_merged 단계가 merged/(표현형 시야마다 압축 배열 파일 하나: 채널, 핵, 세포, 세포질 마스크, 소유권 플래그)를 기록하고 ph_crops 단계가 크롭 샤드를 기록하는 폴더입니다. 작업 데이터베이스를 로컬 디스크에 두려면 네트워크 저장소를 지정합니다. 비워 두면 dst_root를 사용합니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_merged_save_sbs",
       "source": "Reserved for also storing the sequencing stacks under merged/sbs; not built yet, so the phase only reports it. Default False. Alpha.",
       "source_sha256": "c317739d2264e364b766f73247fc4336000fa34f3e2286bc513f960f29838165",
@@ -2144,20 +2074,6 @@
       "source": "Measure the intensity and texture features on the CUDA card. It is faster; the values agree with the CPU measurement to float precision except skew and kurtosis, which can differ slightly. Default False. Alpha.",
       "source_sha256": "e74e248ed4f42fcce67b692b2d9b4376215e771d0dcad6dfb04c805e81e0a507",
       "translation": "강도와 질감 특징을 CUDA 카드에서 측정합니다. 더 빠르며, 값은 skew와 kurtosis를 제외하고 float 정밀도까지 CPU 측정과 일치합니다. skew와 kurtosis는 약간 다를 수 있습니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_channels",
-      "source": "For a plate whose phenotype channels were imaged in two acquisitions, the channels the second one contributes, comma-separated (for example AF750). They are read from the second acquisition's files and moved by the registration shift; the other channels come only from the first. Empty: one acquisition. Default None. Alpha.",
-      "source_sha256": "481f63dcecac51d4f7f152f91ebecbd0a40d454d4aac27f39fc6e45c57b508b8",
-      "translation": "표현형 채널을 두 번의 획득으로 촬영한 플레이트에서 두 번째 획득이 제공하는 채널로, 쉼표로 구분합니다(예: AF750). 두 번째 획득의 파일에서 읽고 정합 이동만큼 옮기며, 다른 채널은 첫 번째 획득에서만 가져옵니다. 비워 두면 획득은 하나입니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_fallback",
-      "source": "What replaces a field's shift that lies more than 12 px from the median of the well's earlier fields (once five are registered): 'well_median' uses that median; 'none' keeps the field's own shift. Default 'well_median'. Alpha.",
-      "source_sha256": "f26ba7737f0420ac49d14b9d3d23d7102ae900b9d64b7a24f0983d85d9f48ea8",
-      "translation": "시야의 이동이 웰의 이전 시야 중앙값에서 12 px보다 멀리 떨어졌을 때(다섯 개가 정합된 뒤) 무엇으로 대체할지입니다. 'well_median'은 그 중앙값을 사용하고, 'none'은 시야 자체의 이동을 유지합니다. 기본값 'well_median'. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -2333,13 +2249,6 @@
       "source": "Try again the phenotype fields an earlier run found missing or unreadable in the source (recorded in ops_missing_fields_<well>.parquet). Off, a resumed run skips them, so a well with fields absent from a public download still finishes. Default False. Alpha.",
       "source_sha256": "965a99d26909677fbd99b5441f436030ed42c830fcbb000f28089090e2d074ce",
       "translation": "이전 실행이 원본에서 없거나 읽을 수 없다고 판단한 표현형 시야(ops_missing_fields_<well>.parquet 에 기록됨)를 다시 시도합니다. 끄면 재개한 실행이 이를 건너뛰므로, 공개 다운로드에 없는 시야가 있는 웰도 끝까지 처리됩니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tables_parquet_threshold",
-      "source": "Above this many owned cells in a plate, the ph_tables phase writes the wide feature columns to one Parquet file per table and well, and measurements.db keeps only the key columns; a SQLite table of tens of millions of wide rows is slow to write and to join. Default 5,000,000. Alpha.",
-      "source_sha256": "b010ce5c65ec448b5ec499def8d577974bbf1d5a0a5d07b30a685fc67b2b503c",
-      "translation": "한 플레이트에서 소유된 세포가 이 수를 넘으면 ph_tables 단계는 넓은 특징 열을 테이블과 웰마다 Parquet 파일 하나에 기록하고, measurements.db 에는 키 열만 남깁니다. 넓은 행이 수천만 개인 SQLite 테이블은 쓰기와 결합이 느립니다. 기본값 5,000,000. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -3029,6 +2938,110 @@
       "source_sha256": "75d4bda083b57c74d1a982a4df6baa7b2bc6416dc049696d17289f83b0a1282d",
       "translation": "모든 품질 가중치에 더해지는 값으로, 품질이 0인 리드도 작은 투표권을 갖게 합니다. 높을수록 가중치가 단순 계수에 가까워집니다. 기본값 0.05. 알파.",
       "retired": true
+    },
+    {
+      "table": "setting_labels",
+      "key": "ops_tables_parquet_threshold",
+      "source": "Ops tables parquet threshold",
+      "source_sha256": "7d7dc281913b9f3866a25c63f64b30b356ea79d81af238ecef2aa07b4b6c0d27",
+      "translation": "OPS 테이블 parquet 임계값",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "annotate_sample_n",
+      "source": "Above 0, the run only picks that many objects to annotate, stratified by annotate_sample_strata, and writes their order (1 to N) into the png_list column annotate_sample so the Annotate screen can show just those crops. The label column is created empty if missing and never overwritten. Default 0.",
+      "source_sha256": "1e888989ddbfb71688d4256c02eaeeb424cf4e15f315032baeae25b927d1aee3",
+      "translation": "0보다 크면 실행은 주석을 달 객체를 그 수만큼만 annotate_sample_strata로 층화하여 고르고, 그 순서(1부터 N)를 png_list 열 annotate_sample에 기록하여 Annotate 화면이 해당 크롭만 표시할 수 있게 합니다. 레이블 열이 없으면 빈 열로 만들어지며 절대 덮어쓰지 않습니다. 기본값 0.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_crop_masks",
+      "source": "Store each crop's mask with it (1 = the cell, 2 = its nucleus) as a second image page. Default False. Alpha.",
+      "source_sha256": "2b37acf8922e7935846afdf9c49e1eb64ae49513ea26af238b6a8bf9c8a52481",
+      "translation": "각 크롭의 마스크(1 = 세포, 2 = 그 핵)를 두 번째 이미지 페이지로 함께 저장합니다. 기본값 False. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_crop_size",
+      "source": "Side of each crop in phenotype pixels, centred on the cell mask's centroid; pixels outside the cell are 0. Larger crops show more context and take more disk. Default 96. Alpha.",
+      "source_sha256": "638bfed43de0b2eca836afd2bafe695dc4926b23109041440db2cb523fabea74",
+      "translation": "세포 마스크 중심에 맞춘 각 크롭의 한 변 길이(표현형 픽셀 단위)입니다. 세포 밖 픽셀은 0입니다. 크롭이 클수록 주변 맥락이 더 보이고 디스크를 더 차지합니다. 기본값 96. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_metric",
+      "source": "How two masks are scored as copies: 'overlap_fraction' divides the shared pixels by the smaller mask, so a copy cut by a field's edge still matches the whole one; 'iou' divides by their union. Default 'overlap_fraction'. Alpha.",
+      "source_sha256": "9f968ac8697e517d70e215d9bfeca5de7c3a72b93cb7d684ef4d4b83f836c004",
+      "translation": "두 마스크를 사본으로 채점하는 방식입니다. 'overlap_fraction'은 공유 픽셀을 더 작은 마스크로 나누므로 시야 가장자리에서 잘린 사본도 온전한 사본과 일치합니다. 'iou'는 합집합으로 나눕니다. 기본값 'overlap_fraction'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_min_overlap",
+      "source": "Smallest score, in (0, 1], at which two masks of overlapping fields count as the same cell. Lower merges more neighbours into one cell; higher splits cut copies from their whole twin. Default 0.5. Alpha.",
+      "source_sha256": "6c588881d406ed6632d2b4dde21b104542387aab605ada980b6ac39f6c4f16c7",
+      "translation": "겹치는 시야의 두 마스크를 같은 세포로 보는 (0, 1] 범위의 최소 점수입니다. 낮으면 더 많은 이웃이 한 세포로 합쳐지고, 높으면 잘린 사본이 온전한 짝과 분리됩니다. 기본값 0.5. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_ownership",
+      "source": "Find every copy of a cell that two or more overlapping phenotype fields segmented (phase ph_ownership), by comparing the fields' cell masks through their transforms, and keep one copy per physical cell in the aggregate, merged/ and the crops. Off: outputs are identical to a run without it. Default False. Alpha.",
+      "source_sha256": "d73c105f1e899fb862257469eecb0361a17411f41eef274a5be2677ea9eef509",
+      "translation": "겹치는 둘 이상의 표현형 시야가 분할한 세포의 모든 사본을 찾고(ph_ownership 단계), 변환을 거쳐 시야의 세포 마스크를 비교하여 집계, merged/, 크롭에서 물리적 세포마다 사본 하나를 유지합니다. 끄면 출력은 이 기능 없이 실행한 것과 같습니다. 기본값 False. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_cross_field_policy",
+      "source": "What the aggregate does with the copies: 'one_per_cell' keeps one genotyped row per physical cell, its largest copy; 'owner_only' drops every copy that is not the owner, which on Funk plate A also drops many genotyped cells whose owner was never linked; 'flag_only' writes the ownership table and changes nothing else. Default 'one_per_cell'. Alpha.",
+      "source_sha256": "a934cb3d7a8696d415284a3925a68e299ed7bb5d587c0041a02864cfa22d3002",
+      "translation": "집계가 사본을 처리하는 방식입니다. 'one_per_cell'은 물리적 세포마다 가장 큰 사본인 유전자형 행 하나를 유지합니다. 'owner_only'는 소유자가 아닌 사본을 모두 제거하며, Funk 플레이트 A에서는 소유자가 연결되지 않은 많은 유전자형 세포도 제거합니다. 'flag_only'는 소유권 테이블만 기록하고 나머지는 바꾸지 않습니다. 기본값 'one_per_cell'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_eval_time_split",
+      "source": "Also score the references known in 2022 and the gene pairs added since: do the screen's most similar unknown pairs turn up later? Needs the time-split tables in ops_reference_dir. Default False. Alpha.",
+      "source_sha256": "85aae8d85ef27dec283bc6c849816a8beefa7550fa2a97f7ef9147745ff08ade",
+      "translation": "2022년에 알려진 기준과 그 이후 추가된 유전자 쌍도 채점합니다. 스크린에서 가장 유사한 미지의 쌍이 나중에 밝혀지는지 확인합니다. ops_reference_dir에 시간 분할 테이블이 필요합니다. 기본값 False. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_merged_root",
+      "source": "Folder the ph_merged phase writes merged/ (one compressed array file per phenotype field: channels, nucleus, cell and cytoplasm masks, ownership flags) and the ph_crops phase writes its crop shards to. Point it at network storage to keep the working database on local disk. Empty uses dst_root. Default None. Alpha.",
+      "source_sha256": "e8686b2198dd5a9ee93e87592b919224dc8040949537ca0f7ba0e4adda118514",
+      "translation": "ph_merged 단계가 merged/(표현형 시야마다 압축 배열 파일 하나: 채널, 핵, 세포, 세포질 마스크, 소유권 플래그)를 기록하고 ph_crops 단계가 크롭 샤드를 기록하는 폴더입니다. 작업 데이터베이스를 로컬 디스크에 두려면 네트워크 저장소를 지정합니다. 비워 두면 dst_root를 사용합니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_secondary_channels",
+      "source": "For a plate whose phenotype channels were imaged in two acquisitions, the channels the second one contributes, comma-separated (for example AF750). They are read from the second acquisition's files and moved by the registration shift; the other channels come only from the first. Empty: one acquisition. Default None. Alpha.",
+      "source_sha256": "481f63dcecac51d4f7f152f91ebecbd0a40d454d4aac27f39fc6e45c57b508b8",
+      "translation": "표현형 채널을 두 번의 획득으로 촬영한 플레이트에서 두 번째 획득이 제공하는 채널로, 쉼표로 구분합니다(예: AF750). 두 번째 획득의 파일에서 읽고 정합 이동만큼 옮기며, 다른 채널은 첫 번째 획득에서만 가져옵니다. 비워 두면 획득은 하나입니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ph_secondary_fallback",
+      "source": "What replaces a field's shift that lies more than 12 px from the median of the well's earlier fields (once five are registered): 'well_median' uses that median; 'none' keeps the field's own shift. Default 'well_median'. Alpha.",
+      "source_sha256": "f26ba7737f0420ac49d14b9d3d23d7102ae900b9d64b7a24f0983d85d9f48ea8",
+      "translation": "시야의 이동이 웰의 이전 시야 중앙값에서 12 px보다 멀리 떨어졌을 때(다섯 개가 정합된 뒤) 무엇으로 대체할지입니다. 'well_median'은 그 중앙값을 사용하고, 'none'은 시야 자체의 이동을 유지합니다. 기본값 'well_median'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tables_parquet_threshold",
+      "source": "Above this many owned cells in a plate, the ph_tables phase writes the wide feature columns to one Parquet file per table and well, and measurements.db keeps only the key columns; a SQLite table of tens of millions of wide rows is slow to write and to join. Default 5,000,000. Alpha.",
+      "source_sha256": "b010ce5c65ec448b5ec499def8d577974bbf1d5a0a5d07b30a685fc67b2b503c",
+      "translation": "한 플레이트에서 소유된 세포가 이 수를 넘으면 ph_tables 단계는 넓은 특징 열을 테이블과 웰마다 Parquet 파일 하나에 기록하고, measurements.db 에는 키 열만 남깁니다. 넓은 행이 수천만 개인 SQLite 테이블은 쓰기와 결합이 느립니다. 기본값 5,000,000. 알파.",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     }
   ]
 }

@@ -13,13 +13,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "auto_file_issues",
-      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
-      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62",
-      "translation": "Tilkynna keyrslu sem mistókst sem mál í opinberu spaCR-kóðageymslunni á GitHub. Skýrslan inniheldur rakninguna, stillingar keyrslunnar og hugbúnaðarútgáfur, en slóðir, innskráningar- og hýsilheiti og aðgangsupplýsingar eru fjarlægð. Þegar villutilkynningar eru stilltar á 'always' (sjálfgefið) er hún skráð sjálfkrafa, einu sinni fyrir hverja villu, þegar innskráð er á GitHub; með 'ask' opnast hún í forskoðun og er aðeins send þegar þú ýtir á Senda skýrslu. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "batch_covariate_column",
       "source": "Metadata column(s) naming the biological effects ComBat must preserve, for example 'condition' or 'condition,timepoint'. ComBat estimates the batch effect from residuals after fitting these terms, so unlisted effects may be removed with the plate effect. Include every treatment effect that must remain in the corrected data. See spacr.batch_correction.correct_batch_effects. Default None.",
       "source_sha256": "ef1da37a6df496997f04e8e080d89f814318b92e686117d56d8a1556051340c4",
@@ -293,24 +286,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_footprint",
-      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
-      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53",
-      "translation": "Hversu langt út fyrir mörk kjarna lestur má liggja og samt teljast lestur þess kjarna, í pixlum. Á viðmiðunarplötunni náðu 10 pixlar 98 % greindra bletta og 3 náðu 67 %, og víðari stillingin gaf 28 % fleiri hlutum strikamerki við örlítið meiri hreinleika, því lestrarnir liggja um jaðarinn frekar en innan hans. Of vítt fer að gefa nágranna lesturinn. Sjálfgefið 10."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_raster_overlap",
       "source": "How far neighbouring sequencing tiles overlap on the microscope's raster, in pixels. This is the acquisition's own setting, not a tuning knob: it tells the stitch where to look for a neighbour, and a value well away from the truth loses edges and leaves fields unplaced. Default 213, measured on the reference plate's 1,480 pixel tiles.",
       "source_sha256": "efc00c4ec356bc533da237d8283f341d9ea7ba9e2a34e0335f1093ea43a15cab",
       "translation": "Hversu mikið aðliggjandi raðgreiningarreitir skarast í rastanum smásjárinnar, í pixlum. Þetta er eigin stilling myndatökunnar, ekki stillingaratriði: hún segir saumuninni hvar á að leita að nágranna, og gildi fjarri réttu gildi tapar jöðrum og skilur sjónsvið eftir óstaðsett. Sjálfgefið 213, mælt á 1,480 pixla reitum viðmiðunarplötunnar."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_read_threshold",
-      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
-      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320",
-      "translation": "Hversu miklu bjartari en umhverfið blettur þarf að vera til að teljast lestur. Lægra gildi finnur fleiri lestra og meira rusl, sem birtist sem lækkandi samsvörunarhlutfall við safnið frekar en sem villa; hærra gildi tapar raunverulegum lestrum og skilur kjarna eftir með of fáa til að kjósa. Sjálfgefið 315, eigið gildi viðmiðunarkeyrslunnar fyrir þessa plötu."
     },
     {
       "table": "setting_tooltips",
@@ -325,13 +304,6 @@
       "source": "Cellpose flow_threshold for pathogen masks: a candidate mask is discarded when its recomputed flows disagree with the network prediction by more than this. Raise it to keep more, sometimes misshapen, parasites; lower it to keep only clean, well-formed objects. Typical range 0.0-3.0; above 3 practically every candidate is kept. Default 0.4, Cellpose's own default.",
       "source_sha256": "0a3f78719e3890bbd4dec0e03a665a47c180d20c6278b1c8a57c4fc193d31ff6",
       "translation": "Cellpose flow_threshold fyrir sýklagrímur: grímu sem kemur til greina er fleygt þegar endurreiknað flæði hennar víkur meira en þetta frá spá netsins. Hækkaðu það til að halda fleiri, stundum vansköpuðum, sníkjudýrum; lækkaðu það til að halda aðeins hreinum, vel mótuðum hlutum. Dæmigert bil 0.0-3.0; yfir 3 er nánast öllum kandídötum haldið. Sjálfgefið 0.4, eigið sjálfgildi Cellpose."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pathogen_model_name",
-      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
-      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5",
-      "translation": "Hvaða vogir hluta sýkla. 'cpsam' eða slóð að eigin vistunarpunkti úr Þjálfa Cellpose. Meðfylgjandi vistunarpunktarnir toxo_pv_lumen / toxo_cyto eru Cellpose-3 CPnet, sem CPSAM getur ekki hlaðið, svo þeim er vísað á 'cpsam' og greint frá því; með segmentation_backend 'cellpose3' keyrir Cellpose 3-heiti eða slóð að vistunarpunkti eins og hún er skrifuð. Eldri lykillinn 'pathogen_model' gengur enn framar þessum þegar hann er stilltur. Af stikunum þremur sem áður greindu líkön að virkar aðeins þvermál enn (eval endurkvarðar með 30/þvermál); model_type og diam_mean eru skráð 'not used in v4.0.1+' og falla niður. Sjálfgefið 'cpsam'."
     },
     {
       "table": "setting_tooltips",
@@ -430,13 +402,6 @@
       "source": "If measurements.db already holds the table named by db_table_name, load it instead of re-extracting regionprops from merged/*.npy. Saves most of the runtime when re-running only the infection QC or the plots, but it also skips track smoothing, so changes to max_displacement or track_outlier_zscore only take effect with this set to False. Default True.",
       "source_sha256": "fbbf8825498bec4058509211f8e38cdc27b25ae3f2d4d2eb133f885fc70df9a0",
       "translation": "Ef measurements.db geymir þegar töfluna sem db_table_name nefnir er henni hlaðið í stað þess að draga regionprops aftur út úr merged/*.npy. Sparar mestan keyrslutímann þegar aðeins QC sýkinga eða gröfin eru keyrð aftur, en sleppir einnig mýkingu ferla, svo breytingar á max_displacement eða track_outlier_zscore taka aðeins gildi þegar þetta er stillt á False. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "route_errors_through_ai",
-      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
-      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3",
-      "translation": "Senda rakningu keyrslu sem mistekst sjálfkrafa í AI Console og biðja um útskýringu. Rakningin og stillingarnar fara af tölvunni þinni þegar þetta er virkt; hafðu slökkt á þessu ef slóðir þínar eða skráarheiti eru sjálf viðkvæm. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -701,6 +666,46 @@
       "source_sha256": "57d7edf6c82f6ea3046df54a7618d0162493b810c6aa7c1ade2b9e463ceeb216",
       "translation": "Hversu mörg frumulíffærahólf þessi keyrsla hefur, frá 0 til 26. Hvert hólf er sjálfstæður hlutur með eigin rás, eigin forstillingu gerðar og eigið afrit af öllum greiningarstillingum, samkvæmt mynstrinu organelle(?:[b-z]|[a-z]{2})?_.*; hærri tala býr til stillingar fyrir annað hólf og lægri tala felur hólfin yfir nýju tölunni án þess að eyða þeim. Falið hólf heldur gildum sínum, er enn skrifað í stillingaskrána og kemur aftur nákvæmlega eins og það var þegar talan er hækkuð aftur, svo prófa má lægri tölu án þess að tapa vinnu. Sjálfgefið 0.",
       "retired": "2026-10-31: exact old source is no longer canonical after the N678 workflow-map, tooltip and runtime-caption corrections checked against the code; superseded by 2026-10-31-n678-workflow-map-and-caption-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "auto_file_issues",
+      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
+      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62",
+      "translation": "Tilkynna keyrslu sem mistókst sem mál í opinberu spaCR-kóðageymslunni á GitHub. Skýrslan inniheldur rakninguna, stillingar keyrslunnar og hugbúnaðarútgáfur, en slóðir, innskráningar- og hýsilheiti og aðgangsupplýsingar eru fjarlægð. Þegar villutilkynningar eru stilltar á 'always' (sjálfgefið) er hún skráð sjálfkrafa, einu sinni fyrir hverja villu, þegar innskráð er á GitHub; með 'ask' opnast hún í forskoðun og er aðeins send þegar þú ýtir á Senda skýrslu. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_footprint",
+      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
+      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53",
+      "translation": "Hversu langt út fyrir mörk kjarna lestur má liggja og samt teljast lestur þess kjarna, í pixlum. Á viðmiðunarplötunni náðu 10 pixlar 98 % greindra bletta og 3 náðu 67 %, og víðari stillingin gaf 28 % fleiri hlutum strikamerki við örlítið meiri hreinleika, því lestrarnir liggja um jaðarinn frekar en innan hans. Of vítt fer að gefa nágranna lesturinn. Sjálfgefið 10.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_read_threshold",
+      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
+      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320",
+      "translation": "Hversu miklu bjartari en umhverfið blettur þarf að vera til að teljast lestur. Lægra gildi finnur fleiri lestra og meira rusl, sem birtist sem lækkandi samsvörunarhlutfall við safnið frekar en sem villa; hærra gildi tapar raunverulegum lestrum og skilur kjarna eftir með of fáa til að kjósa. Sjálfgefið 315, eigið gildi viðmiðunarkeyrslunnar fyrir þessa plötu.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model_name",
+      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
+      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5",
+      "translation": "Hvaða vogir hluta sýkla. 'cpsam' eða slóð að eigin vistunarpunkti úr Þjálfa Cellpose. Meðfylgjandi vistunarpunktarnir toxo_pv_lumen / toxo_cyto eru Cellpose-3 CPnet, sem CPSAM getur ekki hlaðið, svo þeim er vísað á 'cpsam' og greint frá því; með segmentation_backend 'cellpose3' keyrir Cellpose 3-heiti eða slóð að vistunarpunkti eins og hún er skrifuð. Eldri lykillinn 'pathogen_model' gengur enn framar þessum þegar hann er stilltur. Af stikunum þremur sem áður greindu líkön að virkar aðeins þvermál enn (eval endurkvarðar með 30/þvermál); model_type og diam_mean eru skráð 'not used in v4.0.1+' og falla niður. Sjálfgefið 'cpsam'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "route_errors_through_ai",
+      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
+      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3",
+      "translation": "Senda rakningu keyrslu sem mistekst sjálfkrafa í AI Console og biðja um útskýringu. Rakningin og stillingarnar fara af tölvunni þinni þegar þetta er virkt; hafðu slökkt á þessu ef slóðir þínar eða skráarheiti eru sjálf viðkvæm. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

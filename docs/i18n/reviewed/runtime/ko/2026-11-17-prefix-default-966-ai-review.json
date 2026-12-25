@@ -16,13 +16,6 @@
       "translation": "스페이서 접두사 디코딩이 라이브러리와 함께 대조하는, 라이브러리 접두사당 디코이 접두사의 수: 염기를 섞은 12-mer로, 모든 접두사에서 편집 거리가 최소 둘 이상 떨어져 있습니다. 디코이와 가이드에 똑같이 가까운 리드는 어느 쪽에도 대응하지 않으며, 최상위 바코드가 디코이인 세포는 집계되지만 유전자형은 부여되지 않아, 각 사이트, 샘플 위치, 플레이트에 디코이 FDR이 생깁니다(site_summary.csv, fdr_<plate>_<well>.json). 4를 권장하며, 0은 디코이를 대조하지 않습니다. 기본값 4. 알파."
     },
     {
-      "key": "ops_prefix_threshold_tuning",
-      "source": "How the spacer-prefix decode sets its thresholds. 'none' uses the values you enter. 'per_well_decoy' chooses them per well from decoy calls only: half of the well's sites try every combination of ops_prefix_tuning_grid (read threshold, read quality, mismatches), the combination ops_decode_auto_objective picks is used for the whole well, and the other half reports its FDR. Needs ops_prefix_decoy_k above 0. Writes threshold_tuning_<plate>_<well>.csv, .png and .json and one log line per well. Default 'per_well_decoy'. Alpha.",
-      "source_sha256": "a9ba112dfc5b5329ed592aebdd28248212b33492615d3a84dd354bbdef7b9095",
-      "table": "setting_tooltips",
-      "translation": "스페이서 접두사 디코딩이 임계값을 정하는 방식. 'none'은 입력한 값을 사용합니다. 'per_well_decoy'는 디코이 호출만으로 샘플 위치마다 임계값을 선택합니다: 샘플 위치의 사이트 절반이 ops_prefix_tuning_grid(리드 임계값, 리드 품질, 불일치)의 모든 조합을 시도하고, ops_decode_auto_objective가 고른 조합이 샘플 위치 전체에 사용되며, 나머지 절반이 그 FDR을 보고합니다. ops_prefix_decoy_k가 0보다 커야 합니다. threshold_tuning_<plate>_<well>.csv, .png, .json과 샘플 위치마다 로그 한 줄을 씁니다. 기본값 'per_well_decoy'. 알파."
-    },
-    {
       "key": "ops_prefix_fdr_target_pct",
       "source": "The highest decoy FDR, in %, that 'per_well_decoy' tuning may accept (1.0 means 1 %). Default 1.0. Alpha.",
       "source_sha256": "44aca5d362af3f02de9477c07c76b1fe7c477da20c1a93179885e47c89dd712c",
@@ -31,5 +24,15 @@
     }
   ],
   "review_kind": "Claude AI translation and review (Claude Opus 5.5) on 2026-11-17 of the strings item 966 changes on the claude-966-1116 branch against the exact English source: the tooltips of ops_read_mode, ops_prefix_decoy_k, ops_prefix_threshold_tuning and ops_prefix_fdr_target_pct, and the returns block of spacr.ops_prefix.run_prefix_decode. Claude AI translation and review (Claude Opus 5.5). No human or native-speaker signoff.",
-  "schema": 1
+  "schema": 1,
+  "retired_records": [
+    {
+      "key": "ops_prefix_threshold_tuning",
+      "source": "How the spacer-prefix decode sets its thresholds. 'none' uses the values you enter. 'per_well_decoy' chooses them per well from decoy calls only: half of the well's sites try every combination of ops_prefix_tuning_grid (read threshold, read quality, mismatches), the combination ops_decode_auto_objective picks is used for the whole well, and the other half reports its FDR. Needs ops_prefix_decoy_k above 0. Writes threshold_tuning_<plate>_<well>.csv, .png and .json and one log line per well. Default 'per_well_decoy'. Alpha.",
+      "source_sha256": "a9ba112dfc5b5329ed592aebdd28248212b33492615d3a84dd354bbdef7b9095",
+      "table": "setting_tooltips",
+      "translation": "스페이서 접두사 디코딩이 임계값을 정하는 방식. 'none'은 입력한 값을 사용합니다. 'per_well_decoy'는 디코이 호출만으로 샘플 위치마다 임계값을 선택합니다: 샘플 위치의 사이트 절반이 ops_prefix_tuning_grid(리드 임계값, 리드 품질, 불일치)의 모든 조합을 시도하고, ops_decode_auto_objective가 고른 조합이 샘플 위치 전체에 사용되며, 나머지 절반이 그 FDR을 보고합니다. ops_prefix_decoy_k가 0보다 커야 합니다. threshold_tuning_<plate>_<well>.csv, .png, .json과 샘플 위치마다 로그 한 줄을 씁니다. 기본값 'per_well_decoy'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    }
+  ]
 }

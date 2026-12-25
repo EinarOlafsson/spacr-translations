@@ -138,6 +138,310 @@
       "source_sha256": "9c6e58005e4aee7703582963d699c4ad5a7a0e62a801e99f99c575cf300d1318",
       "translation": "在将逐视野数组分组为归一化批次之前打乱其顺序，使每个批次跨越多个板和孔，而不是只来自一个采集区块；这很重要，因为归一化百分位是按批次计算的。延时运行时强制为 False，以保持帧的顺序。默认值 True。",
       "retired": "English tooltip changed for measured VRAM mask batching; superseded by 2026-11-21-auto-vram-mask-batches-codex-ai-review.json against source dca15fa045b5ae395c45cd8e8802ab569d9b505e."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "outlier_detection",
+      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
+      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
+      "translation": "构建回归表后，丢弃孔数落在第 5–95 百分位范围 1.5x 之外的 gRNAs，然后重新计算每个 gRNA 的表。这会去除出现在异常少或异常多孔中、否则会主导系数的 gRNAs；如果您的文库有意设计为不均匀，请禁用此项。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_original_images",
+      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
+      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
+      "translation": "每个批次经 MIP 投影并合并到 stack/ 后，要么将原始输入图像移动到 src/orig/（True），要么将其删除，使像素仅保存在 stack/ 中（False）。在磁盘放不下原始副本的大型筛选中设为 False；删除不可撤销。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_h5",
+      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
+      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
+      "translation": "同时将每条注释读段（共有序列及其解析出的行/列/gRNA 条码和 ID）写入 annotated_reads.h5。unique_combinations.csv 和 qc.csv 中的每孔计数无论如何都会写入，因此除非需要读段级数据，否则请设为 False；True 会生成非常大的文件，压缩可能占据大部分运行时间。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated",
+      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
+      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
+      "translation": "在降维之前，丢弃与已保留特征的绝对 Pearson 相关系数超过截断值的数值特征。传入浮点数可自行设定截断值，True 使用 0.95，False 保留全部特征。启用后，近乎重复的测量族（area、perimeter、convex_area）不会主导嵌入。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_jobs",
+      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
+      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
+      "translation": "用于并行阶段的 CPU 工作进程数：测量、掩膜调整、DataLoader 加载，以及 sklearn/UMAP 调用（其中 -1 表示使用所有核心）。提高该值可缩短受 CPU 限制的步骤，直到 RAM 或磁盘 I/O 饱和为止。注意，测量与裁剪流程会用 cpu_count()-4 覆盖您的值。默认值因流程而异：cpu_count()-4、-1 或 None。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_dark",
+      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
+      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
+      "translation": "相机暗电平偏移（原始计数），在应用增益之前减去。除非您已根据暗场帧测得该值，否则请保持为零：它无法从图像本身识别，估计值可能会减去真实的背景信号。默认值 0.0。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "threshold",
+      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
+      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
+      "translation": "在标注网格加载之前应用于 'measurement' 的截断值，使您只标注关心的对象。接受数字或分位数代码 'q1'-'q9'（q3 = 该列的第 30 百分位）；当 measurement 为列表时，每个测量项一个条目。为空或 None 时加载所有对象且不过滤。使用数值截断时默认值 2000；在该设置为可选时默认值为空。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "cytoplasm",
+      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
+      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
+      "translation": "为每个细胞派生一个细胞质对象（去除细胞核、病原体和细胞器像素后的细胞掩膜），并将其写入单独的细胞质表，募集比率（如病原体/细胞质强度）即由此计算。需要细胞掩膜；只要设置了 cell_mask_dim，measure_crop 就会自动开启此项，因此您输入的值通常会被覆盖。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_low_variance_features",
+      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
+      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
+      "translation": "在模型拟合之前，删除跨对象方差低于 0.01 的数值特征；这些近乎恒定的列不携带区分信号，却仍耗费时间并稀释重要性排序。仅当您的特征数值尺度非常小、真实信号可能低于这一固定截断值时才关闭。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "focal_gamma",
+      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
+      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
+      "translation": "focal 损失权重 (1 - p_t)^gamma 中的聚焦指数，仅在 loss_type 为 focal 时应用。0 时退化为交叉熵；提高该值（通常在 1-5 之间）会降低已被自信分类的裁剪图的贡献，并提高困难样本的相对贡献。默认值 2.0。当类别不平衡导致训练被简单样本主导时请提高该值。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "tolerance",
+      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
+      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
+      "translation": "子抽样孔均值必须与全孔均值多接近，minimum_cell_simulation 才会认为该样本量足够；当您将 min_cells_per_well 保留为 None 时，正是由此设定其值。整数被视为百分比（2 表示 2%），浮点数被视为比例（0.02 表示相同含义）；其他任何值都会引发 ValueError。将其收紧到 0.01 会要求每孔更多细胞并删除更多孔；放宽到 0.05 可保留稀疏的孔，但每孔评分噪声更大。默认值 0.02。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
+      "translation": "在 organelle_log_min_sigma 和 organelle_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
+      "translation": "在 organelleb_log_min_sigma 和 organelleb_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
+      "translation": "在 organellec_log_min_sigma 和 organellec_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
+      "translation": "在 organelled_log_min_sigma 和 organelled_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_workers",
+      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
+      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
+      "translation": "使用的并行工作进程数。增加数量会更快，直到磁盘成为瓶颈；每个工作进程都持有自己的图块，因此内存占用会成倍增加。默认值为机器的核心数。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated_features",
+      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
+      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
+      "translation": "在机器学习特征表中，删除与已保留特征的绝对 Pearson 相关系数超过 0.95 的任何特征，在 channel_of_interest 过滤之后应用。保持开启，可避免冗余测量分散重要性评分并拖慢拟合；仅在需要每个原始列时才关闭。默认值 True。注意，UMAP 路径改用 remove_highly_correlated。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_intermediate",
+      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
+      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
+      "translation": "在构建 merged/ 数组之后保留中间的 stack/ 和 masks/ 文件夹。默认关闭：只保留 merged/（掩膜已嵌入 merged 中并记录在数据库中）。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_original_images",
+      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
+      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
+      "translation": "运行结束后将原始输入图像保留在 orig/ 中。默认开启，这样原始文件不会丢失。仅在需要节省磁盘空间时才设为 False：此时 merged/ 构建完成后会删除 orig/，且无法撤销；merged/ 保存的是投影后的像素数据，而不是原始文件。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "infection_intensity_qc",
+      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
+      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
+      "translation": "感染重新判定的总开关。为 False 时，基于掩膜的标签（细胞至少含有一个病原体）保持不变，其他所有 infection_* 设置均不起作用；True 时运行 infection_intensity_strategy 选择的方法。还必须设置 pathogen_channel。任何地方都不会应用默认值，因此在您设置之前，它的行为等同于 False。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_measurements",
+      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
+      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
+      "translation": "measure_crop 中测量部分的总开关：为每个细胞、细胞核、病原体、细胞器和细胞质对象计算形态和强度特征，并将其写入该板的 SQLite 数据库。如果只需要裁剪的 PNGs 或过滤后的掩膜，请设为 False；分割和裁剪仍会运行，但不会写入测量表。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_column",
+      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
+      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
+      "translation": "标识独立采集批次的元数据列，通常为 'plateID'。每个被分析的行都必须有值，并且每个批次中至少要有 batch_min_samples 行。仅当采集日期或仪器 ID 正是您要去除的干扰来源时才使用它们。默认值 'plateID'。API：spacr.batch_correction.correct_batch_effects。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_degree",
+      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
+      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
+      "translation": "拟合的照明曲面的阶数。4 给出十五项，足以描述灯源轮廓、暗角和倾斜。提高该值可让曲面跟随更精细的结构，超过约 6 时会开始吸收您要测量的细胞。默认值 4。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model",
+      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
+      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
+      "translation": "用于检测病原体对象的自定义 Cellpose 检查点路径，设置后覆盖 pathogen_model_name。它必须是 CPSAM 架构的检查点（由您自己的 Train Cellpose 运行生成）；Cellpose-3 的 CPnet 文件无法加载到 Cellpose 4 中。不存在的路径会使运行停止，而不是悄悄回退到原始权重。默认值 None。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_model",
+      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
+      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
+      "translation": "先前保存的照明模型路径。为空表示根据 src 中的视野重新估计一个；除非您在重新测量一块板、且必须重现先前运行所应用的完全相同的校正，否则这正是您需要的。默认值为空。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "treatment_loc",
+      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
+      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
+      "translation": "接受 treatments 中每个条目的板孔，每个处理一个内层列表，顺序相同，例如 [['r1','r2'],['r3']]。标识符必须以 'r'（行）或 'c'（列）开头；未列出的孔没有处理标签。由视觉评分注释步骤使用。无默认值，请与 treatments 一起提供。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "random_test",
+      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
+      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
+      "translation": "以固定值（42）作为测试模式图像集随机抽取的种子，使每次测试运行选取相同的子集，结果保持可比。无论哪种方式，选择都会被打乱；如果希望每次运行使用不同的随机子集，以检查行为是否特定于某个子集，请设为 False。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_method",
+      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
+      "translation": "分割后端，会根据 organelle_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_method",
+      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
+      "translation": "分割后端，会根据 organelleb_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_method",
+      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
+      "translation": "分割后端，会根据 organellec_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_method",
+      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
+      "translation": "分割后端，会根据 organelled_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "green_channel",
+      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
+      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
+      "translation": "仅限流式裁剪：合并数组中的哪个平面绘制到图片的绿色通道。请指定包含您希望显示为绿色的染色的平面；这是对源平面的选择，而不是数组中的位置。已写入磁盘的裁剪图在写入时就已着色，因此加载裁剪图时此项显示为灰色。默认值 1。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_fields",
+      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
+      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
+      "translation": "仅限流式流程（pipeline_style='v2'）：在分割一个 Cellpose 批次之前加载到 RAM 中的完整视野堆栈数量。较大的值使 GPU 更繁忙，并减少对板的读取遍数，内存代价约为每个完整视野堆栈一份。v1 流程完全忽略此项。默认值 8。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "z_stack",
+      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
+      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
+      "translation": "为 True 时，spaCR 要求数组包含显式的 z 维度，并会报错而不是推断该轴；这会启用 z_segmentation_mode、anisotropy 和 stitch_threshold。标准导入在整理原始文件时会通过最大强度投影压缩 z，因此其输出没有可供分割的 z 轴；请改为将体积数组直接提供给 spacr.zstack。为 False 时，不运行任何 z 堆栈代码，掩膜与二维运行的结果一致。默认值 False。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "train_channels",
+      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
+      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
+      "translation": "分类器可见的每个对象裁剪图的颜色平面，从 'r'、'g' 和 'b' 中选择。通道越少，输入张量越小，模型也无法使用被去掉的染色，因此仅当某通道对您的表型不携带任何信号时才去掉它。连接后的字母也会成为保存的模型文件名的一部分。默认值 ['r', 'g', 'b']。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pipeline_style",
+      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
+      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
+      "translation": "运行哪种掩膜流程。'v1' 是基于磁盘的流程链（重命名、逐通道文件夹、npy、npz、掩膜 npy、merged/），measure、annotate 及所有下游工具都依赖它，也是经过完整测试的路径。'v2' 从原始文件流式处理，每个视野写出一个 npy 并就地附加掩膜，磁盘占用约少 60-80%，但不生成 .npz。默认值 'v1'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_png",
+      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
+      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
+      "translation": "为每个分割对象写出一个 PNG 裁剪图到 <crop_mode>_png/，并在 measurements.db 的 png_list 表中登记每个路径。训练或应用分类器、使用 Annotate 应用以及 UMAP 图像图都需要它。关闭可只计算测量值，节省时间和磁盘空间。默认值 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_figure",
+      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
+      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
+      "translation": "将嵌入图（以及开启 plot_cluster_grids 时的聚类网格图）以矢量 PDFs 写入 <src>/results/<METHOD>_embedding.pdf 和 <METHOD>_grid.pdf。当需要用于论文的图或运行记录时启用；无论哪种方式，图都仍会显示在界面上。默认值 False。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -207,24 +511,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "outlier_detection",
-      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
-      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
-      "translation": "构建回归表后，丢弃孔数落在第 5–95 百分位范围 1.5x 之外的 gRNAs，然后重新计算每个 gRNA 的表。这会去除出现在异常少或异常多孔中、否则会主导系数的 gRNAs；如果您的文库有意设计为不均匀，请禁用此项。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "analyze_clusters",
       "source": "After clustering the embedding, rank every measured feature by cluster separation using random-forest importance and a per-feature ANOVA or Kruskal-Wallis test, then write results/cluster_results.csv. Enable this setting to identify morphology or intensity features associated with each cluster. It adds a full model fit over the feature table. Default False.",
       "source_sha256": "f10ccc9b2c17aa063ed7dc9e222bdc344456ffbc273d1368d9140f02768fbaf7",
       "translation": "对嵌入进行聚类后，使用随机森林重要性和逐特征 ANOVA 或 Kruskal-Wallis 检验，按聚类分离程度对每个测量特征排序，然后写入 results/cluster_results.csv。启用此设置可识别与每个聚类相关的形态或强度特征。它会在特征表上额外进行一次完整的模型拟合。默认值 False。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_original_images",
-      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
-      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
-      "translation": "每个批次经 MIP 投影并合并到 stack/ 后，要么将原始输入图像移动到 src/orig/（True），要么将其删除，使像素仅保存在 stack/ 中（False）。在磁盘放不下原始副本的大型筛选中设为 False；删除不可撤销。默认值 True。"
     },
     {
       "table": "setting_tooltips",
@@ -281,13 +571,6 @@
       "source": "Allow the importer to replace files in an existing destination project. Leave this off to stop before previously written images, masks, or measurements can be replaced. Default False.",
       "source_sha256": "e0d405c9257447c3a8dc375c1a7f6ff7e23fa6ac1aa9f7d81bf9d43fc0b2619c",
       "translation": "允许导入器替换现有目标项目中的文件。保持关闭可在先前写入的图像、掩膜或测量结果被替换之前停止。默认值 False。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_h5",
-      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
-      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
-      "translation": "同时将每条注释读段（共有序列及其解析出的行/列/gRNA 条码和 ID）写入 annotated_reads.h5。unique_combinations.csv 和 qc.csv 中的每孔计数无论如何都会写入，因此除非需要读段级数据，否则请设为 False；True 会生成非常大的文件，压缩可能占据大部分运行时间。默认值 True。"
     },
     {
       "table": "setting_tooltips",
@@ -389,13 +672,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated",
-      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
-      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
-      "translation": "在降维之前，丢弃与已保留特征的绝对 Pearson 相关系数超过截断值的数值特征。传入浮点数可自行设定截断值，True 使用 0.95，False 保留全部特征。启用后，近乎重复的测量族（area、perimeter、convex_area）不会主导嵌入。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "consolidate",
       "source": "Before processing, recursively scan src for images and copy them into a single <src>/consolidated folder, prefixing each filename with its subfolder names so nothing collides; src is then repointed there. Use it when one plate's images are split across per-well or per-channel subfolders. Copies, so disk use roughly doubles. Default False.",
       "source_sha256": "240a887eb339deee6bfcb13981da1449a8b0fe4ffab7fdf683eb088ebd8a462d",
@@ -445,13 +721,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "n_jobs",
-      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
-      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
-      "translation": "用于并行阶段的 CPU 工作进程数：测量、掩膜调整、DataLoader 加载，以及 sklearn/UMAP 调用（其中 -1 表示使用所有核心）。提高该值可缩短受 CPU 限制的步骤，直到 RAM 或磁盘 I/O 饱和为止。注意，测量与裁剪流程会用 cpu_count()-4 覆盖您的值。默认值因流程而异：cpu_count()-4、-1 或 None。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "column_csv",
       "source": "CSV mapping column barcodes to well names; it must have 'sequence' and 'name' columns. Reads are matched verbatim against it with no reverse-complementing, so the sequences must be in the same orientation as the reads - run barecodes_reverse_complement on the file if they are not. Unmatched reads get NA for columnID. Default the bundled spacr/resources/data/barcodes_column.csv; barcode QC (sequencing_qc) instead defaults this key to empty, where the reference is optional.",
       "source_sha256": "61b56f11b762851f953e8d9f99d240f539b9a2ff108da1085e0eb56f3748f830",
@@ -491,13 +760,6 @@
       "source": "CSV(s) of per-object or per-well phenotype scores, typically from generate_ml_scores. Each must contain dependent_variable. Pass one path per plate, position-aligned with plates_score. The score filename does not name the output folder: runs go under src/results, named for the inference or regression kind and then suffixed _1, _2, and so on. When src is unset, results is created beside the first count_data file. Default 'list of paths'.",
       "source_sha256": "fa9797b2313377572e5e953ba510953983b8b01d6bd7655d523af0aa4738fa9e",
       "translation": "逐对象或逐孔表型评分的 CSV（可多个），通常来自 generate_ml_scores。每个文件都必须包含 dependent_variable。每块板传入一个路径，并按位置与 plates_score 对齐。评分文件名不决定输出文件夹的名称：运行结果保存在 src/results 下，以推断或回归类型命名，再依次加上后缀 _1、_2 等。未设置 src 时，results 会创建在第一个 count_data 文件旁边。默认值 'list of paths'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
-      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
-      "translation": "相机暗电平偏移（原始计数），在应用增益之前减去。除非您已根据暗场帧测得该值，否则请保持为零：它无法从图像本身识别，估计值可能会减去真实的背景信号。默认值 0.0。"
     },
     {
       "table": "setting_tooltips",
@@ -851,13 +1113,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "threshold",
-      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
-      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
-      "translation": "在标注网格加载之前应用于 'measurement' 的截断值，使您只标注关心的对象。接受数字或分位数代码 'q1'-'q9'（q3 = 该列的第 30 百分位）；当 measurement 为列表时，每个测量项一个条目。为空或 None 时加载所有对象且不过滤。使用数值截断时默认值 2000；在该设置为可选时默认值为空。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "eps",
       "source": "DBSCAN neighbourhood radius, expressed in the units of the UMAP/t-SNE embedding and measured with the 'metric' setting: two points are neighbours if they lie within this distance. Raise it to merge fragments into fewer, larger clusters and leave less noise; lower it to split clusters and push more points to noise (-1). Ignored when clustering is 'kmeans'. Default 0.9.",
       "source_sha256": "530ff96b98c1ad2b8d3446d7a8b9e2cef19681329fa3c722aa19f0a2f9d52704",
@@ -970,13 +1225,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "cytoplasm",
-      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
-      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
-      "translation": "为每个细胞派生一个细胞质对象（去除细胞核、病原体和细胞器像素后的细胞掩膜），并将其写入单独的细胞质表，募集比率（如病原体/细胞质强度）即由此计算。需要细胞掩膜；只要设置了 cell_mask_dim，measure_crop 就会自动开启此项，因此您输入的值通常会被覆盖。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "target_unique_count",
       "source": "Desired mean number of distinct gRNAs per well. spaCR evaluates 1000 read-fraction thresholds, selects the threshold whose per-well mean unique-gRNA count has the smallest absolute difference from this value, and discards every gRNA call below that fraction. Decrease it for a stricter well assignment or increase it to retain more gRNAs per well. Default 5.",
       "source_sha256": "a49fe5b1e8ab368f79689f60504400e8eecb32e7d725dd8383683f1c4ca55337",
@@ -1086,13 +1334,6 @@
       "source": "Drop nuclei larger than this many pixels, counted the same way nucleus_min_size counts them. None -- the default -- disables it and preserves prior behavior. A minimum removes debris; only a maximum removes nuclei merged into a single mask, which pass every minimum and then bias downstream area and DNA-content measurements. The run prints how many objects each bound dropped.",
       "source_sha256": "aa93423d41d523e0e1069612d1ec77b7794d9180af6eb368f8334777f143e60b",
       "translation": "删除大于此像素数的细胞核，计数方式与 nucleus_min_size 相同。None（默认）禁用此项，保持以前的行为。最小值用于去除碎屑；只有最大值能去除合并为单个掩膜的细胞核，这类细胞核能通过所有最小限制，进而使下游的面积和 DNA 含量测量产生偏差。运行会打印每个界限删除了多少对象。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "remove_low_variance_features",
-      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
-      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
-      "translation": "在模型拟合之前，删除跨对象方差低于 0.01 的数值特征；这些近乎恒定的列不携带区分信号，却仍耗费时间并稀释重要性排序。仅当您的特征数值尺度非常小、真实信号可能低于这一固定截断值时才关闭。默认值 True。"
     },
     {
       "table": "setting_tooltips",
@@ -1390,13 +1631,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "focal_gamma",
-      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
-      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
-      "translation": "focal 损失权重 (1 - p_t)^gamma 中的聚焦指数，仅在 loss_type 为 focal 时应用。0 时退化为交叉熵；提高该值（通常在 1-5 之间）会降低已被自信分类的裁剪图的贡献，并提高困难样本的相对贡献。默认值 2.0。当类别不平衡导致训练被简单样本主导时请提高该值。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "seg_qc_size_ratio",
       "source": "Fold change in a field's median object diameter, measured against the plate median, that marks it as fused or fragmented when its object count has moved in the opposite direction. Merging two equal objects into one increases equivalent diameter by a factor of approximately 1.41, while dividing one object into two produces the reciprocal change; the default therefore reflects the expected geometric ratio. Default 1.4.",
       "source_sha256": "17720f8f57bba177bb11bc4fc2c5726b6ff2a2370381627d5c16ce5d950bb3ec",
@@ -1684,13 +1918,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "tolerance",
-      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
-      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
-      "translation": "子抽样孔均值必须与全孔均值多接近，minimum_cell_simulation 才会认为该样本量足够；当您将 min_cells_per_well 保留为 None 时，正是由此设定其值。整数被视为百分比（2 表示 2%），浮点数被视为比例（0.02 表示相同含义）；其他任何值都会引发 ValueError。将其收紧到 0.01 会要求每孔更多细胞并删除更多孔；放宽到 0.05 可保留稀疏的孔，但每孔评分噪声更大。默认值 0.02。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "bystander_reach_in_diameters",
       "source": "How close an uninfected cell must be to an infected one to count as a bystander, expressed in measured cell diameters rather than pixels or micrometres, so it means the same thing at 20x and 63x. The diameter is the median of the cells in the field, ignoring those clipped by its edge. Zero or less makes every uninfected cell distal, which turns the split off without a second setting. Ignored unless bystander_measurements is enabled. Default 1.0.",
       "source_sha256": "112b87f695c078ca5a6a9382f35daef64221ea352310994058301de338da3427",
@@ -1737,34 +1964,6 @@
       "source": "How infected vs uninfected is decided once infection_intensity_qc is True: 'xgboost' trains a classifier on intensity extremes, 'histogram' picks one intensity threshold, and 'pca'/'umap'/'tsne' cluster a 2D embedding. Unknown values fall back to histogram, as does xgboost when the package is missing or a class is too small. Default 'xgboost'.",
       "source_sha256": "d63639ff299f2fa36399b297e5cf1ed5a46f66d230484d953aa6369c96150758",
       "translation": "当 infection_intensity_qc 为 True 时，如何判定感染与未感染：'xgboost' 在强度极端值上训练分类器，'histogram' 选取一个强度阈值，'pca'/'umap'/'tsne' 对 2D 嵌入进行聚类。未知值会回退到 histogram；当缺少 xgboost 软件包或某个类别过小时，xgboost 也会回退到 histogram。默认值 'xgboost'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelle_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
-      "translation": "在 organelle_log_min_sigma 和 organelle_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
-      "translation": "在 organelleb_log_min_sigma 和 organelleb_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
-      "translation": "在 organellec_log_min_sigma 和 organellec_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
-      "translation": "在 organelled_log_min_sigma 和 organelled_log_max_sigma 之间评估的高斯尺度数。尺度越多，可分辨的斑点大小范围越广，但滤波器每个尺度运行一次，因此运行时间线性增长。默认值 10；当斑点大小均一且需要速度时，可降到 3-5。"
     },
     {
       "table": "setting_tooltips",
@@ -1821,13 +2020,6 @@
       "source": "How many mismatched bases a barcode may carry and still be matched. 0, the default and prior behavior, requires an exact match, so a single sequencing error anywhere in a barcode discards the read. A read that falls within the mismatch budget of two barcodes remains unassigned because its source barcode cannot be resolved without risking guide misattribution.",
       "source_sha256": "75c6afa164d446126238e1cf83157a969a56946e4e1929c5be6ed2c329f65013",
       "translation": "条码可含有多少个错配碱基仍能被匹配。0 是默认值，也是以前的行为，要求完全匹配，因此条码中任何位置的单个测序错误都会导致读段被丢弃。落在两个条码错配容限内的读段不会被分配，因为无法在不冒向导误归因风险的情况下确定其来源条码。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "n_workers",
-      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
-      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
-      "translation": "使用的并行工作进程数。增加数量会更快，直到磁盘成为瓶颈；每个工作进程都持有自己的图块，因此内存占用会成倍增加。默认值为机器的核心数。"
     },
     {
       "table": "setting_tooltips",
@@ -1999,13 +2191,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated_features",
-      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
-      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
-      "translation": "在机器学习特征表中，删除与已保留特征的绝对 Pearson 相关系数超过 0.95 的任何特征，在 channel_of_interest 过滤之后应用。保持开启，可避免冗余测量分散重要性评分并拖慢拟合；仅在需要每个原始列时才关闭。默认值 True。注意，UMAP 路径改用 remove_highly_correlated。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "console_aware",
       "source": "Include new console output and complete tracebacks as context when a question is sent through the AI Console. This adds execution details without manual copying. The attached console content is sent to the configured provider; disable this setting when output may contain sensitive information. Default True.",
       "source_sha256": "aca13582d24655ad3fef9f6d9e439bb6c444b2ca57700a81d70682efe0122282",
@@ -2094,20 +2279,6 @@
       "source": "Isomap shortest-path solver: auto chooses, FW uses Floyd-Warshall, and D uses Dijkstra. Used only by Isomap. Default 'auto'.",
       "source_sha256": "aa81fc07acdb095dc1eb3d7e6259a6d1419114e5e1699319fce90989d20a95c1",
       "translation": "Isomap 最短路径求解器：auto 自动选择，FW 使用 Floyd-Warshall，D 使用 Dijkstra。仅由 Isomap 使用。默认值 'auto'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_intermediate",
-      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
-      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
-      "translation": "在构建 merged/ 数组之后保留中间的 stack/ 和 masks/ 文件夹。默认关闭：只保留 merged/（掩膜已嵌入 merged 中并记录在数据库中）。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_original_images",
-      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
-      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
-      "translation": "运行结束后将原始输入图像保留在 orig/ 中。默认开启，这样原始文件不会丢失。仅在需要节省磁盘空间时才设为 False：此时 merged/ 构建完成后会删除 orig/，且无法撤销；merged/ 保存的是投影后的像素数据，而不是原始文件。"
     },
     {
       "table": "setting_tooltips",
@@ -2342,20 +2513,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "infection_intensity_qc",
-      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
-      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
-      "translation": "感染重新判定的总开关。为 False 时，基于掩膜的标签（细胞至少含有一个病原体）保持不变，其他所有 infection_* 设置均不起作用；True 时运行 infection_intensity_strategy 选择的方法。还必须设置 pathogen_channel。任何地方都不会应用默认值，因此在您设置之前，它的行为等同于 False。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_measurements",
-      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
-      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
-      "translation": "measure_crop 中测量部分的总开关：为每个细胞、细胞核、病原体、细胞器和细胞质对象计算形态和强度特征，并将其写入该板的 SQLite 数据库。如果只需要裁剪的 PNGs 或过滤后的掩膜，请设为 False；分割和裁剪仍会运行，但不会写入测量表。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "dot_size",
       "source": "Matplotlib marker area, in points squared, for each object plotted in the UMAP/tSNE embedding. Increase it when a few hundred points make the scatter look empty; drop it to roughly 5-10 when tens of thousands of points overplot and hide cluster structure. Default 50.",
       "source_sha256": "e16aef68fd8c8c418f55d583e7643c89a2302067da5a789da369f1aaf8b0f623",
@@ -2521,13 +2678,6 @@
       "source": "Metadata column searched for positive_control_id and negative_control_id values when labelling rows for machine-learning training, normally 'columnID' or 'rowID'. Set 'rowID' when controls are arranged along plate rows instead of columns. annotation_column overrides this setting when specified. Default 'columnID'.",
       "source_sha256": "ed6014cafcf3d9c21ececfbb563d7bc95601ffe89917a70f00f6510172ba253d",
       "translation": "为机器学习训练标记行时，搜索 positive_control_id 和 negative_control_id 值的元数据列，通常为 'columnID' 或 'rowID'。当对照沿板的行而非列排列时，设为 'rowID'。指定 annotation_column 时会覆盖此设置。默认值 'columnID'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_column",
-      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
-      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
-      "translation": "标识独立采集批次的元数据列，通常为 'plateID'。每个被分析的行都必须有值，并且每个批次中至少要有 batch_min_samples 行。仅当采集日期或仪器 ID 正是您要去除的干扰来源时才使用它们。默认值 'plateID'。API：spacr.batch_correction.correct_batch_effects。"
     },
     {
       "table": "setting_tooltips",
@@ -3007,13 +3157,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_degree",
-      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
-      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
-      "translation": "拟合的照明曲面的阶数。4 给出十五项，足以描述灯源轮廓、暗角和倾斜。提高该值可让曲面跟随更精细的结构，超过约 6 时会开始吸收您要测量的细胞。默认值 4。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "queue_by_uncertainty",
       "source": "Order the Annotate grid by increasing classifier confidence rather than database order. Samples near the decision boundary generally provide more information for active learning than samples assigned 99% confidence. Requires model scores in png_list; when none are available, the grid uses page order and reports the fallback. Previously annotated crops are excluded. Default False.",
       "source_sha256": "983dc64cc2daf4d3e95f0755382703a19bfbdd67a857706ac19a786aee45f3e4",
@@ -3119,13 +3262,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_model",
-      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
-      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
-      "translation": "用于检测病原体对象的自定义 Cellpose 检查点路径，设置后覆盖 pathogen_model_name。它必须是 CPSAM 架构的检查点（由您自己的 Train Cellpose 运行生成）；Cellpose-3 的 CPnet 文件无法加载到 Cellpose 4 中。不存在的路径会使运行停止，而不是悄悄回退到原始权重。默认值 None。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_unet_model_path",
       "source": "Path to a serialised PyTorch model used when organelle_method='unet'. It must be a torch.load-able whole module, not a state_dict, and take z-scored (B,1,H,W) input returning (B,1,H,W) logits; extra output channels are silently ignored except the first. A missing or invalid path raises before segmentation starts. Default None.",
       "source_sha256": "80813f0a9cff078e1107c20bcc128ef822aae4fd24274f00fb6587b9c75904c9",
@@ -3172,13 +3308,6 @@
       "source": "Path to a trained spaCR classifier saved as a whole PyTorch object (loaded with torch.load(weights_only=False), not a state_dict). Used when applying a model to a dataset tar and when generating activation maps. deep_spacr overwrites it with the freshly trained model whenever train is True, so set it only to score with an existing model. Default ''.",
       "source_sha256": "8688e1a536af0d0502be6eca9efba792d781258c9a8cfa2986d8a54769875d1d",
       "translation": "以完整 PyTorch 对象保存的已训练 spaCR 分类器路径（用 torch.load(weights_only=False) 加载，而不是 state_dict）。在将模型应用于数据集 tar 以及生成激活图时使用。只要 train 为 True，deep_spacr 就会用新训练的模型覆盖它，因此仅在使用现有模型评分时才设置此项。默认值 ''。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_model",
-      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
-      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
-      "translation": "先前保存的照明模型路径。为空表示根据 src 中的视野重新估计一个；除非您在重新测量一块板、且必须重现先前运行所应用的完全相同的校正，否则这正是您需要的。默认值为空。"
     },
     {
       "table": "setting_tooltips",
@@ -3277,13 +3406,6 @@
       "source": "Plate name stamped onto count and score rows that carry no plate of their own, and used as the first field of the plate_row_column key that joins the two tables. It is ignored with a warning when the input already contains more than one distinct plate, so it matters only for single-plate inputs. Default 'plate1'.",
       "source_sha256": "b5bf9d9ff0d3204458b2d735d9974c6eaead77f783e1e225d30fc180c69fb694",
       "translation": "标注到没有自身板信息的计数行和评分行上的板名称，并作为连接两个表的 plate_row_column 键的第一个字段。当输入已包含多个不同的板时，它会被忽略并给出警告，因此它只对单板输入有意义。默认值 'plate1'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "treatment_loc",
-      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
-      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
-      "translation": "接受 treatments 中每个条目的板孔，每个处理一个内层列表，顺序相同，例如 [['r1','r2'],['r3']]。标识符必须以 'r'（行）或 'c'（列）开头；未列出的孔没有处理标签。由视觉评分注释步骤使用。无默认值，请与 treatments 一起提供。"
     },
     {
       "table": "setting_tooltips",
@@ -3896,13 +4018,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "random_test",
-      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
-      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
-      "translation": "以固定值（42）作为测试模式图像集随机抽取的种子，使每次测试运行选取相同的子集，结果保持可比。无论哪种方式，选择都会被打乱；如果希望每次运行使用不同的随机子集，以检查行为是否特定于某个子集，请设为 False。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "cellpose_all",
       "source": "Segment microscopy images with Cellpose and extract object measurements in sequence. Review the generated masks before interpreting the measurement tables.",
       "source_sha256": "4b5cf53c49e73c4919e9492b81702a4bf140bf35e53bc1644c41558af587551a",
@@ -3914,34 +4029,6 @@
       "source": "Segment plaque images and quantify plaque area, intensity and shape across fields or conditions. Inspect segmentation quality before comparing summary measurements.",
       "source_sha256": "a8e7dd4eff26712052081e88f4d9ef05ddbd19c1ce960952e4f165299f6784b9",
       "translation": "分割噬斑图像，并在各视野或条件之间量化噬斑面积、强度和形状。在比较汇总测量值之前，请检查分割质量。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelle_method",
-      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
-      "translation": "分割后端，会根据 organelle_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_method",
-      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
-      "translation": "分割后端，会根据 organelleb_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_method",
-      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
-      "translation": "分割后端，会根据 organellec_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_method",
-      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
-      "translation": "分割后端，会根据 organelled_morphology 进行校验：'otsu'（单一全局阈值）、'adaptive'（局部阈值）、'log'/'dog'（斑点检测）、'ridge'（管状度滤波器，仅限 network）、'hysteresis'（双阈值，仅限 network）、'cellpose'（预训练模型）、'unet'（您自己的模型，仅限 network）。经典方法在 CPU 上使用 n_jobs 个工作进程运行；cellpose 和 unet 在 GPU 上运行。默认值 'otsu'。"
     },
     {
       "table": "setting_tooltips",
@@ -4253,24 +4340,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "green_channel",
-      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
-      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
-      "translation": "仅限流式裁剪：合并数组中的哪个平面绘制到图片的绿色通道。请指定包含您希望显示为绿色的染色的平面；这是对源平面的选择，而不是数组中的位置。已写入磁盘的裁剪图在写入时就已着色，因此加载裁剪图时此项显示为灰色。默认值 1。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "red_channel",
       "source": "Streamed crops only: which plane of the merged array is drawn in the picture's red channel. Any plane may be named, not only the first three, so planes 1, 2 and 4 of a five-plane array is a mapping rather than a slice. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 2, spaCR's shipped mapping.",
       "source_sha256": "4e525dd1ffe27a90782be0c10fb087ab016217bd5c47bb1c53e96b16ca523fab",
       "translation": "仅限流式裁剪：合并数组中的哪个平面绘制到图片的红色通道。可以指定任何平面，不只是前三个，因此五平面数组的平面 1、2 和 4 是一种映射，而不是切片。已写入磁盘的裁剪图在写入时就已着色，因此加载裁剪图时此项显示为灰色。默认值 2，即 spaCR 随附的映射。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_fields",
-      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
-      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
-      "translation": "仅限流式流程（pipeline_style='v2'）：在分割一个 Cellpose 批次之前加载到 RAM 中的完整视野堆栈数量。较大的值使 GPU 更繁忙，并减少对板的读取遍数，内存代价约为每个完整视野堆栈一份。v1 流程完全忽略此项。默认值 8。"
     },
     {
       "table": "setting_tooltips",
@@ -4624,13 +4697,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "z_stack",
-      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
-      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
-      "translation": "为 True 时，spaCR 要求数组包含显式的 z 维度，并会报错而不是推断该轴；这会启用 z_segmentation_mode、anisotropy 和 stitch_threshold。标准导入在整理原始文件时会通过最大强度投影压缩 z，因此其输出没有可供分割的 z 轴；请改为将体积数组直接提供给 spacr.zstack。为 False 时，不运行任何 z 堆栈代码，掩膜与二维运行的结果一致。默认值 False。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "fill_na",
       "source": "When a barcode does not match any entry in its reference CSV, count it under its raw sequence instead of dropping it. When disabled, grouping discards unmatched reads without warning; a reference in the incorrect orientation can therefore produce a reduced table rather than an empty one. Enable this setting to quantify the unmapped fraction. Default False.",
       "source_sha256": "078812267f5c3c1b06936e0ecb667c32d58e16a74d641868441f59999b5a6896",
@@ -4701,13 +4767,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "train_channels",
-      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
-      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
-      "translation": "分类器可见的每个对象裁剪图的颜色平面，从 'r'、'g' 和 'b' 中选择。通道越少，输入张量越小，模型也无法使用被去掉的染色，因此仅当某通道对您的表型不携带任何信号时才去掉它。连接后的字母也会成为保存的模型文件名的一部分。默认值 ['r', 'g', 'b']。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "score_column",
       "source": "Which column of the prediction CSV holds the CNN score that Explain CV and the hit-investigation montages read. The regression module no longer has this setting: it fits dependent_variable and simulates the minimum cell count on that same column, so one measurement cannot be named two ways there. Default 'cv_predictions'. Investigate Hit starts blank because no score field can be inferred universally; select the prediction column before building its montages.",
       "source_sha256": "1458265208b90cfc23a55074f4608f7eecaec3527145dd76d629d93994ef1452",
@@ -4719,13 +4778,6 @@
       "source": "Which guide_min_wells family supplies results_significant.csv and the returned 'significant' table. Default None chooses the smallest requested threshold.",
       "source_sha256": "9e51e184768a5d93ddadd66c149764684288fc6eed53bc3b375e7401a7828044",
       "translation": "由哪个 guide_min_wells 族提供 results_significant.csv 和返回的 'significant' 表。默认值 None 选择所请求的最小阈值。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pipeline_style",
-      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
-      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
-      "translation": "运行哪种掩膜流程。'v1' 是基于磁盘的流程链（重命名、逐通道文件夹、npy、npz、掩膜 npy、merged/），measure、annotate 及所有下游工具都依赖它，也是经过完整测试的路径。'v2' 从原始文件流式处理，每个视野写出一个 npy 并就地附加掩膜，磁盘占用约少 60-80%，但不生成 .npz。默认值 'v1'。"
     },
     {
       "table": "setting_tooltips",
@@ -4806,24 +4858,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "save_png",
-      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
-      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
-      "translation": "为每个分割对象写出一个 PNG 裁剪图到 <crop_mode>_png/，并在 measurements.db 的 png_list 表中登记每个路径。训练或应用分类器、使用 Annotate 应用以及 UMAP 图像图都需要它。关闭可只计算测量值，节省时间和磁盘空间。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "illumination_qc",
       "source": "Write the QC figure beside the model: the estimated field as an image, the intensity-versus-position trend before and after, and the percentage of the position bias the correction removed. The figure has low computational cost and provides direct verification of the correction. Default True.",
       "source_sha256": "537b245e3917f06e4bcf3ae61b951cf506b3f2eda66af66d80ac6968bf072709",
       "translation": "在模型旁边写出 QC 图：以图像形式显示估计的照明场、校正前后强度随位置的变化趋势，以及校正去除的位置偏差百分比。该图计算成本低，可直接验证校正效果。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_figure",
-      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
-      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
-      "translation": "将嵌入图（以及开启 plot_cluster_grids 时的聚类网格图）以矢量 PDFs 写入 <src>/results/<METHOD>_embedding.pdf 和 <METHOD>_grid.pdf。当需要用于论文的图或运行记录时启用；无论哪种方式，图都仍会显示在界面上。默认值 False。"
     },
     {
       "table": "setting_tooltips",

@@ -30,13 +30,6 @@
       "translation": "Utsnittets mask_dtype måste vara bool eller uint8."
     },
     {
-      "key": "Crop uint8 masks must contain integers from 0 to 255.",
-      "source": "Crop uint8 masks must contain integers from 0 to 255.",
-      "source_sha256": "a1261c7696a69479594ad7cf7d709200f4d7478b585763f24425b8d69bb21867",
-      "table": "ui",
-      "translation": "Utsnittsmasker av typen uint8 måste innehålla heltal från 0 till 255."
-    },
-    {
       "key": "Measure needs the retained merged field files and plane layout beside the OME-Zarr image stores. Restore merged/ from the Mask Generation output.",
       "source": "Measure needs the retained merged field files and plane layout beside the OME-Zarr image stores. Restore merged/ from the Mask Generation output.",
       "source_sha256": "7bdcf31b8ff43c3db1b54a9b16f9b77b5a215c359e2284d889e7bd5cbadc15c2",
@@ -142,13 +135,6 @@
       "translation": "Spara annoteringar i OME-Zarr-utsnittstabellen i Annotera, eller välj en annoteringskolumn som finns i ssCell_Crops."
     },
     {
-      "key": "Spatial OME-Zarr export cannot represent timepoints. Timelapse processing will use the retained merged NPY files.",
-      "source": "Spatial OME-Zarr export cannot represent timepoints. Timelapse processing will use the retained merged NPY files.",
-      "source_sha256": "ce9a8798a02b14ffdf20d934377ebd3e59d95b65906e9aa679f27d733fa4b318",
-      "table": "ui",
-      "translation": "Spatial OME-Zarr-export kan inte representera tidpunkter. Tidsseriebearbetning använder de bevarade sammanfogade NPY-filerna."
-    },
-    {
       "key": "The crop dataset index is incomplete. Regenerate it from the source project.",
       "source": "The crop dataset index is incomplete. Regenerate it from the source project.",
       "source_sha256": "353de1c7b28d10ca519dabf8aa0b84aa809e484a135e809bde7bd07744f85b8c",
@@ -212,34 +198,6 @@
       "translation": "ops_ph_image_format måste vara ome-zarr eller npz; fick {value}"
     },
     {
-      "key": "crop_margin_px must be 0 or more; got {value}",
-      "source": "crop_margin_px must be 0 or more; got {value}",
-      "source_sha256": "a08d069a34f3ef607b1280cae330073cc363b9ba2626272cc6dde0522dca5289",
-      "table": "ui",
-      "translation": "crop_margin_px måste vara 0 eller större; fick {value}"
-    },
-    {
-      "key": "ops_crop_image_format",
-      "source": "Format for phenotype cell crops. ome-zarr keeps native pixels and optional cell/nucleus masks in committed per-well pools; tiff-tar keeps the legacy TIFF shards. Saved settings from before schema 949 retain tiff-tar. Default ome-zarr. Alpha.",
-      "source_sha256": "ae37622fad21f87dce46dd3debeac7faa0bea50dfbb09a947f66743257d66b8d",
-      "table": "setting_tooltips",
-      "translation": "Format för fenotypcellernas utsnitt. ome-zarr bevarar ursprungliga pixlar och valfria cell-/kärnmasker i fastställda pooler per brunn; tiff-tar behåller de äldre TIFF-delarkiven. Sparade inställningar från före schema 949 behåller tiff-tar. Standard ome-zarr. Alfa."
-    },
-    {
-      "key": "ops_ph_image_format",
-      "source": "Format for phenotype masks and merged field images. ome-zarr keeps the images and named label masks in plate stores; npz keeps the legacy files. Saved settings from before schema 949 retain npz. Default ome-zarr. Alpha.",
-      "source_sha256": "f0f3f91cecc609439b628f54a075812da332a121fc3fd26e3d2595602ec2cbb0",
-      "table": "setting_tooltips",
-      "translation": "Format för fenotypmasker och sammanfogade fältbilder. ome-zarr bevarar bilderna och namngivna etikettmasker i plattlager; npz behåller de äldre filerna. Sparade inställningar från före schema 949 behåller npz. Standard ome-zarr. Alfa."
-    },
-    {
-      "key": "crop_image_format",
-      "source": "The format Measure writes object crops in. 'ome-zarr' stores each bounding box plus crop_margin_px at full bit depth, with every channel and the object mask, in crops/plate=<plate>/well=<well>.zarr and lists it in measurements.db table ssCell_Crops. Stored intensities are not stretched. 'png' writes the legacy PNG folders. Default 'ome-zarr'; older saved settings keep their recorded format. Alpha.",
-      "source_sha256": "f51965cc8f92641b3dbc8028772284897ac4de25d466979095ec6a257b5a6a19",
-      "table": "setting_tooltips",
-      "translation": "Formatet som Mätning skriver objektutsnitt i. 'ome-zarr' lagrar varje begränsningsruta plus crop_margin_px med fullt bitdjup, alla kanaler och objektmasken i crops/plate=<plate>/well=<well>.zarr och listar den i measurements.db i tabellen ssCell_Crops. Lagrade intensiteter sträcks inte. 'png' skriver de äldre PNG-mapparna. Standard 'ome-zarr'; äldre sparade inställningar behåller sitt registrerade format. Alfa."
-    },
-    {
       "key": "crop_source",
       "source": "Select where image crops come from. 'ome-zarr' reads stored crop pools. 'png' loads exported crops, and 'merged' cuts crops from merged arrays using the measurements database. 'auto' checks the spaCR store, OME-Zarr crops, exported PNGs and merged arrays in that order. spaCR reports any fallback. Default 'ome-zarr'. Older saved settings retain their selected source.",
       "source_sha256": "1c2be6d2863d11069fa0e71c65f38a9f0d3a8109dca81dc4b3ed0e4ab724fa34",
@@ -252,27 +210,6 @@
       "source_sha256": "0562abbb62d2dc9b6cd85a56d95c4e5a9308a55eea7e1305e8b09db8b473a57c",
       "table": "setting_tooltips",
       "translation": "Källa för klassificeringsbilder. 'ome-zarr' läser lagrade objektutsnitt via den gemensamma inläsaren. 'load_images' läser exporterade utsnittsfiler; 'stream_images' skär ut utsnitt från sammanfogade bild- och maskarrayer. 'auto' kontrollerar spaCR-lagret, OME-Zarr-utsnitt, exporterade PNG-filer och sammanfogade arrayer i den ordningen. Standard 'ome-zarr'; äldre sparade inställningar behåller sin valda källa."
-    },
-    {
-      "key": "mask_image_format",
-      "source": "Mask Generation field output and Measure field source. 'ome-zarr' writes one OME-Zarr 0.5 plate store under images/, with named channels and mask labels. 'tiff' writes merged_tiff/<field>.tif and <field>_<object>_mask.tif; 'npy' writes only merged/*.npy. Measure reads committed spatial OME-Zarr fields in 'ome-zarr' mode, with NPY fallback; other modes and timelapse read NPY. Retained NPY names and plane layout remain required. Default 'ome-zarr'; older saved settings keep their format. Alpha.",
-      "source_sha256": "51d267204f1c4c5e24dc925b7e4652dcd184d92e23f23012bcd10bc5d56684ef",
-      "table": "setting_tooltips",
-      "translation": "Fältutdata från Maskgenerering och fältkälla för Mätning. 'ome-zarr' skriver ett OME-Zarr 0.5-plattlager under images/ med namngivna kanaler och masketiketter. 'tiff' skriver merged_tiff/<field>.tif och <field>_<object>_mask.tif; 'npy' skriver endast merged/*.npy. Mätning läser fastställda spatiala OME-Zarr-fält i läget 'ome-zarr', med NPY som reservkälla; andra lägen och tidsserier läser NPY. Bevarade NPY-namn och planlayout krävs fortfarande. Standard 'ome-zarr'; äldre sparade inställningar behåller sitt format. Alfa."
-    },
-    {
-      "key": "crop_margin_px",
-      "source": "Pixels kept around each object's bounding box in OME-Zarr crops, clipped at the image edge. Default 0. In OPS, a number cuts each ph_crops crop the same way, the cell's bounding box plus this margin, and ops_crop_size is then not used; empty (the OPS default) keeps the fixed ops_crop_size square centred on the cell. Alpha.",
-      "source_sha256": "268b5866cd2660ceac0675713dd6d2fdc6595c299a9ec7fe69a6eef37617e8db",
-      "table": "setting_tooltips",
-      "translation": "Pixlar som behålls runt varje objekts begränsningsruta i OME-Zarr-utsnitt, klippt vid bildkanten. Standard 0. I OPS skär ett tal ut varje ph_crops-utsnitt på samma sätt, cellens begränsningsruta plus denna marginal, och ops_crop_size används då inte; ett tomt värde (standard i OPS) behåller den fasta ops_crop_size-kvadraten centrerad på cellen. Alfa."
-    },
-    {
-      "key": "crop_zero_outside",
-      "source": "Store OME-Zarr crops with every pixel outside the object set to 0. Off by default: the pixels around the object are kept, and a reader can still hide them with the stored mask. In OPS it applies to the bounding-box crops that crop_margin_px selects; the fixed ops_crop_size square always has 0 outside the cell. Alpha.",
-      "source_sha256": "7379cb89609ebb33563e91fac57a0fbeb2099b30e7b8cf166523d8932fb9e641",
-      "table": "setting_tooltips",
-      "translation": "Lagra OME-Zarr-utsnitt med varje pixel utanför objektet satt till 0. Av som standard: pixlarna runt objektet bevaras, och en inläsare kan fortfarande dölja dem med den lagrade masken. I OPS gäller detta utsnitten efter begränsningsruta som crop_margin_px väljer; den fasta ops_crop_size-kvadraten har alltid 0 utanför cellen. Alfa."
     },
     {
       "key": "ops_crop_image_format",
@@ -301,22 +238,98 @@
       "source_sha256": "a78466491af9a87b965ec975c12647f6d7ec04d99389dc650165b6cdf206507e",
       "table": "setting_labels",
       "translation": "Fenotypbildformat"
+    }
+  ],
+  "schema": 1,
+  "review_kind": "Codex (OpenAI) AI translation and review on 2026-11-21 of the assigned train 7 OME-Zarr defaults and storage-reading runtime rows and API blocks. No human or native-speaker signoff.",
+  "retired_records": [
+    {
+      "key": "Crop uint8 masks must contain integers from 0 to 255.",
+      "source": "Crop uint8 masks must contain integers from 0 to 255.",
+      "source_sha256": "a1261c7696a69479594ad7cf7d709200f4d7478b585763f24425b8d69bb21867",
+      "table": "ui",
+      "translation": "Utsnittsmasker av typen uint8 måste innehålla heltal från 0 till 255.",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "key": "Spatial OME-Zarr export cannot represent timepoints. Timelapse processing will use the retained merged NPY files.",
+      "source": "Spatial OME-Zarr export cannot represent timepoints. Timelapse processing will use the retained merged NPY files.",
+      "source_sha256": "ce9a8798a02b14ffdf20d934377ebd3e59d95b65906e9aa679f27d733fa4b318",
+      "table": "ui",
+      "translation": "Spatial OME-Zarr-export kan inte representera tidpunkter. Tidsseriebearbetning använder de bevarade sammanfogade NPY-filerna.",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "key": "crop_margin_px must be 0 or more; got {value}",
+      "source": "crop_margin_px must be 0 or more; got {value}",
+      "source_sha256": "a08d069a34f3ef607b1280cae330073cc363b9ba2626272cc6dde0522dca5289",
+      "table": "ui",
+      "translation": "crop_margin_px måste vara 0 eller större; fick {value}",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "key": "ops_crop_image_format",
+      "source": "Format for phenotype cell crops. ome-zarr keeps native pixels and optional cell/nucleus masks in committed per-well pools; tiff-tar keeps the legacy TIFF shards. Saved settings from before schema 949 retain tiff-tar. Default ome-zarr. Alpha.",
+      "source_sha256": "ae37622fad21f87dce46dd3debeac7faa0bea50dfbb09a947f66743257d66b8d",
+      "table": "setting_tooltips",
+      "translation": "Format för fenotypcellernas utsnitt. ome-zarr bevarar ursprungliga pixlar och valfria cell-/kärnmasker i fastställda pooler per brunn; tiff-tar behåller de äldre TIFF-delarkiven. Sparade inställningar från före schema 949 behåller tiff-tar. Standard ome-zarr. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_ph_image_format",
+      "source": "Format for phenotype masks and merged field images. ome-zarr keeps the images and named label masks in plate stores; npz keeps the legacy files. Saved settings from before schema 949 retain npz. Default ome-zarr. Alpha.",
+      "source_sha256": "f0f3f91cecc609439b628f54a075812da332a121fc3fd26e3d2595602ec2cbb0",
+      "table": "setting_tooltips",
+      "translation": "Format för fenotypmasker och sammanfogade fältbilder. ome-zarr bevarar bilderna och namngivna etikettmasker i plattlager; npz behåller de äldre filerna. Sparade inställningar från före schema 949 behåller npz. Standard ome-zarr. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "crop_image_format",
+      "source": "The format Measure writes object crops in. 'ome-zarr' stores each bounding box plus crop_margin_px at full bit depth, with every channel and the object mask, in crops/plate=<plate>/well=<well>.zarr and lists it in measurements.db table ssCell_Crops. Stored intensities are not stretched. 'png' writes the legacy PNG folders. Default 'ome-zarr'; older saved settings keep their recorded format. Alpha.",
+      "source_sha256": "f51965cc8f92641b3dbc8028772284897ac4de25d466979095ec6a257b5a6a19",
+      "table": "setting_tooltips",
+      "translation": "Formatet som Mätning skriver objektutsnitt i. 'ome-zarr' lagrar varje begränsningsruta plus crop_margin_px med fullt bitdjup, alla kanaler och objektmasken i crops/plate=<plate>/well=<well>.zarr och listar den i measurements.db i tabellen ssCell_Crops. Lagrade intensiteter sträcks inte. 'png' skriver de äldre PNG-mapparna. Standard 'ome-zarr'; äldre sparade inställningar behåller sitt registrerade format. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "mask_image_format",
+      "source": "Mask Generation field output and Measure field source. 'ome-zarr' writes one OME-Zarr 0.5 plate store under images/, with named channels and mask labels. 'tiff' writes merged_tiff/<field>.tif and <field>_<object>_mask.tif; 'npy' writes only merged/*.npy. Measure reads committed spatial OME-Zarr fields in 'ome-zarr' mode, with NPY fallback; other modes and timelapse read NPY. Retained NPY names and plane layout remain required. Default 'ome-zarr'; older saved settings keep their format. Alpha.",
+      "source_sha256": "51d267204f1c4c5e24dc925b7e4652dcd184d92e23f23012bcd10bc5d56684ef",
+      "table": "setting_tooltips",
+      "translation": "Fältutdata från Maskgenerering och fältkälla för Mätning. 'ome-zarr' skriver ett OME-Zarr 0.5-plattlager under images/ med namngivna kanaler och masketiketter. 'tiff' skriver merged_tiff/<field>.tif och <field>_<object>_mask.tif; 'npy' skriver endast merged/*.npy. Mätning läser fastställda spatiala OME-Zarr-fält i läget 'ome-zarr', med NPY som reservkälla; andra lägen och tidsserier läser NPY. Bevarade NPY-namn och planlayout krävs fortfarande. Standard 'ome-zarr'; äldre sparade inställningar behåller sitt format. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "crop_margin_px",
+      "source": "Pixels kept around each object's bounding box in OME-Zarr crops, clipped at the image edge. Default 0. In OPS, a number cuts each ph_crops crop the same way, the cell's bounding box plus this margin, and ops_crop_size is then not used; empty (the OPS default) keeps the fixed ops_crop_size square centred on the cell. Alpha.",
+      "source_sha256": "268b5866cd2660ceac0675713dd6d2fdc6595c299a9ec7fe69a6eef37617e8db",
+      "table": "setting_tooltips",
+      "translation": "Pixlar som behålls runt varje objekts begränsningsruta i OME-Zarr-utsnitt, klippt vid bildkanten. Standard 0. I OPS skär ett tal ut varje ph_crops-utsnitt på samma sätt, cellens begränsningsruta plus denna marginal, och ops_crop_size används då inte; ett tomt värde (standard i OPS) behåller den fasta ops_crop_size-kvadraten centrerad på cellen. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "crop_zero_outside",
+      "source": "Store OME-Zarr crops with every pixel outside the object set to 0. Off by default: the pixels around the object are kept, and a reader can still hide them with the stored mask. In OPS it applies to the bounding-box crops that crop_margin_px selects; the fixed ops_crop_size square always has 0 outside the cell. Alpha.",
+      "source_sha256": "7379cb89609ebb33563e91fac57a0fbeb2099b30e7b8cf166523d8932fb9e641",
+      "table": "setting_tooltips",
+      "translation": "Lagra OME-Zarr-utsnitt med varje pixel utanför objektet satt till 0. Av som standard: pixlarna runt objektet bevaras, och en inläsare kan fortfarande dölja dem med den lagrade masken. I OPS gäller detta utsnitten efter begränsningsruta som crop_margin_px väljer; den fasta ops_crop_size-kvadraten har alltid 0 utanför cellen. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     },
     {
       "key": "ops_crop_channels names {absent}, which ops_ph_channels {channels} does not hold",
       "source": "ops_crop_channels names {absent}, which ops_ph_channels {channels} does not hold",
       "source_sha256": "16f2c063ed03d609d1dfd1a8e2da3f8f6f9ceb6df554a0372ebf55136585363e",
       "table": "ui",
-      "translation": "ops_crop_channels anger {absent}, som inte finns i ops_ph_channels {channels}"
+      "translation": "ops_crop_channels anger {absent}, som inte finns i ops_ph_channels {channels}",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     },
     {
       "key": "{plate} ph_crops: {count} crops",
       "source": "{plate} ph_crops: {count} crops",
       "source_sha256": "770fd2f77f0e50de86df9abb4247aa97eef27ac4c15ad3fe9beb011ef28da3ec",
       "table": "ui",
-      "translation": "{plate} ph_crops: {count} bildutsnitt"
+      "translation": "{plate} ph_crops: {count} bildutsnitt",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     }
-  ],
-  "schema": 1,
-  "review_kind": "Codex (OpenAI) AI translation and review on 2026-11-21 of the assigned train 7 OME-Zarr defaults and storage-reading runtime rows and API blocks. No human or native-speaker signoff."
+  ]
 }

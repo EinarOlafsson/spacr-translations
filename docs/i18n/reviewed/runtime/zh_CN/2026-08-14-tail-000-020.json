@@ -35,13 +35,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "channels",
-      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
-      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
-      "translation": "保留在 merged/*.npy 中并由 measure_crop 测量的从零开始编号的图像数据通道；每个条目都会产生各自的 <object>_channel_<n>_* 强度列。列表长度决定掩模所在位置，因此更改它时必须相应移动 cell/nucleus/pathogen_mask_dim。若列表与检测到的图像数据通道文件夹数量不一致，预处理会静默地将其重置为 range(n)。默认值为 [0,1,2,3]。External Masks 以 [] 开始；在该模块中，空列表表示所有检测到的强度通道，而不是不使用任何通道。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "control_sgrnas",
       "source_sha256": "4e20ed4179f55b4600ef05f500fd0e74ea8cf98720dbc1db070bbabedcd4d6a3",
       "source": "gRNA names treated as controls when computing the mixed-condition fraction; every fraction is measured relative to these controls. An incorrect or incomplete list shifts every fraction on the plate in the same direction without raising an exception. Verify the list against the screening library. Default None.",
@@ -81,6 +74,16 @@
       "source_sha256": "77cf66911bed70b5d009006312bd6888bbec98dcdbb1ccd07a4d8dc7dd6b5bb9",
       "source": "Name of the column in score_data that is modelled as the response, e.g. 'pred'/'predictions' from the ML scoring step or a measured feature such as 'pathogen_nucleus_shortest_distance'. It is aggregated per well by agg_type and then optionally transformed. The run aborts if the column is absent from the score CSV. Default 'pred'.",
       "translation": "score_data 中作为响应变量建模的列名，例如机器学习评分步骤产生的 'pred'/'predictions'，或 'pathogen_nucleus_shortest_distance' 等测量特征。该列按 agg_type 逐微孔聚合，之后可选择进行变换。如果评分 CSV 中缺少该列，运行会中止。默认值为 'pred'。"
+    }
+  ],
+  "retired_records": [
+    {
+      "table": "setting_tooltips",
+      "key": "channels",
+      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
+      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
+      "translation": "保留在 merged/*.npy 中并由 measure_crop 测量的从零开始编号的图像数据通道；每个条目都会产生各自的 <object>_channel_<n>_* 强度列。列表长度决定掩模所在位置，因此更改它时必须相应移动 cell/nucleus/pathogen_mask_dim。若列表与检测到的图像数据通道文件夹数量不一致，预处理会静默地将其重置为 range(n)。默认值为 [0,1,2,3]。External Masks 以 [] 开始；在该模块中，空列表表示所有检测到的强度通道，而不是不使用任何通道。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

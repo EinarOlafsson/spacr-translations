@@ -95,13 +95,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "auto_file_issues",
-      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
-      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62",
-      "translation": "Notificar una ejecución fallida como una incidencia en el repositorio público de spaCR en GitHub. El informe incluye el rastreo de la excepción, la configuración de la ejecución y las versiones del software, con las rutas, los nombres de usuario y de equipo y las credenciales ocultos. Si la notificación de incidencias está en 'always' (valor predeterminado), se envía automáticamente una vez por error cuando se ha iniciado sesión en GitHub; con 'ask', se abre una vista previa y solo se envía al pulsar Enviar informe. Valor predeterminado: True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "cell_flow_threshold",
       "source": "Cellpose flow_threshold: the maximum allowed error between a candidate mask's recomputed flows and the network's predicted flows. Masks above it are discarded, so lowering it strips ragged or implausible cells but also loses real ones; raising it keeps more. Usable range about 0-3; above 3 practically every candidate is kept. Default 0.4, Cellpose's own default.",
       "source_sha256": "1f20d8a299a118ec408e518911237c7bdc1ff3fda5f1739c413ec1ca763b9ebe",
@@ -158,24 +151,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_footprint",
-      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
-      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53",
-      "translation": "Distancia máxima, en píxeles, a la que una lectura puede encontrarse fuera del borde de un núcleo y seguir contando como lectura de ese núcleo. En la placa de referencia, 10 píxeles incluían el 98 % de los puntos detectados y 3 incluían el 67 %; el ajuste más amplio asignó un código de barras a un 28 % más de objetos, con una pureza ligeramente mayor, porque las lecturas se sitúan alrededor del borde en lugar de dentro. Un valor demasiado amplio empieza a asignar lecturas a núcleos vecinos. Valor predeterminado: 10."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_raster_overlap",
       "source": "How far neighbouring sequencing tiles overlap on the microscope's raster, in pixels. This is the acquisition's own setting, not a tuning knob: it tells the stitch where to look for a neighbour, and a value well away from the truth loses edges and leaves fields unplaced. Default 213, measured on the reference plate's 1,480 pixel tiles.",
       "source_sha256": "efc00c4ec356bc533da237d8283f341d9ea7ba9e2a34e0335f1093ea43a15cab",
       "translation": "Solapamiento, en píxeles, entre teselas de secuenciación vecinas en la cuadrícula de adquisición del microscopio. Es un ajuste propio de la adquisición, no un parámetro que deba optimizarse: indica al proceso de unión dónde buscar la tesela vecina; un valor muy alejado del real pierde conexiones y deja campos sin colocar. Valor predeterminado: 213, medido en las teselas de 1,480 píxeles de la placa de referencia."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_read_threshold",
-      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
-      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320",
-      "translation": "Cuánto más brillante que su entorno debe ser un punto para contar como lectura. Reducir el valor encuentra más lecturas y más residuos, lo que se refleja en una menor tasa de coincidencia con la biblioteca, no en un error; aumentarlo pierde lecturas reales y deja núcleos con muy pocas para alcanzar un consenso. Valor predeterminado: 315, el valor utilizado en la ejecución de referencia para esta placa."
     },
     {
       "table": "setting_tooltips",
@@ -193,13 +172,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_model_name",
-      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
-      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5",
-      "translation": "Pesos utilizados para segmentar patógenos. 'cpsam' o la ruta a un punto de control propio creado con Entrenar Cellpose. Los puntos de control incluidos toxo_pv_lumen / toxo_cyto son CPnet de Cellpose-3, que CPSAM no puede cargar, por lo que se sustituyen por 'cpsam' y se informa de ello; con segmentation_backend en 'cellpose3', un nombre de modelo de Cellpose 3 o una ruta a un punto de control se ejecuta tal como se indica. La clave antigua 'pathogen_model' sigue prevaleciendo sobre esta cuando está definida. De los tres parámetros que antes distinguían los modelos, solo diameter sigue teniendo efecto (eval reescala por 30/diameter); model_type y diam_mean se registran como 'no used in v4.0.1+' y se omiten. Valor predeterminado: 'cpsam'."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "phenotype_source",
       "source": "The folder holding the high-magnification phenotype acquisition of the same wells. Given one, the run aligns a few of its fields to the stitched sequencing well, fits the acquisition raster to those, and records where every phenotype field lands and which sequencing tile covers it. Empty skips that step and decodes the sequencing acquisition alone. Default None.",
       "source_sha256": "b192dcf04f65557cdc8eac339b97f06fed7b0fc80bc962f04f13cee6a03244e4",
@@ -211,13 +183,6 @@
       "source": "If measurements.db already holds the table named by db_table_name, load it instead of re-extracting regionprops from merged/*.npy. Saves most of the runtime when re-running only the infection QC or the plots, but it also skips track smoothing, so changes to max_displacement or track_outlier_zscore only take effect with this set to False. Default True.",
       "source_sha256": "fbbf8825498bec4058509211f8e38cdc27b25ae3f2d4d2eb133f885fc70df9a0",
       "translation": "Si measurements.db ya contiene la tabla indicada por db_table_name, cargarla en lugar de volver a extraer regionprops de merged/*.npy. Ahorra la mayor parte del tiempo de ejecución al repetir únicamente el control de calidad (QC) de infección o los gráficos, pero también omite el suavizado de trayectorias, por lo que los cambios en max_displacement o track_outlier_zscore solo tienen efecto si este ajuste es False. Valor predeterminado: True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "route_errors_through_ai",
-      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
-      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3",
-      "translation": "Enviar automáticamente el rastreo de la excepción de una ejecución fallida a la Consola de IA y solicitar una explicación. Cuando está activado, el rastreo y la configuración salen de su equipo; déjelo desactivado si las propias rutas o los nombres de archivo contienen información sensible. Valor predeterminado: True."
     },
     {
       "table": "setting_tooltips",
@@ -264,6 +229,46 @@
       "source_sha256": "c3b25dddcf457a9476d361fd03d10570d5bf1fd3a738e5e54e55e40e8196d07a",
       "translation": "Escribir todas las lecturas que sustentan los códigos de barras en la tabla ops_reads: una fila por lectura y ciclo, con la base determinada, su margen y las cuatro intensidades utilizadas para determinarla. Así se puede rastrear un código de barras sospechoso hasta sus píxeles. Está desactivado por defecto porque genera muchos datos: un pocillo completo de la placa de referencia ocupa unos treinta millones de filas; actívelo para uno o dos pocillos en lugar de para una placa entera. Valor predeterminado: False.",
       "retired": "2026-10-11: English source changed in the N678 factual-language review (a625a7dac..7a27b4d2b); superseded by 2026-10-11-n678-captions.json"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "auto_file_issues",
+      "source": "Report a failed run as an issue on the public spaCR GitHub repository. The report carries the traceback, the run's settings and software versions, with paths, login and host names and credentials redacted. With issue reporting set to 'always' (the default) it is filed automatically, once per error, when GitHub is signed in; with 'ask' it opens in a preview and is sent only when you press Send report. Default True.",
+      "source_sha256": "81f3e1069f2d4fca78134055eecae661ba4987a6981209ec568a6273d22e7b62",
+      "translation": "Notificar una ejecución fallida como una incidencia en el repositorio público de spaCR en GitHub. El informe incluye el rastreo de la excepción, la configuración de la ejecución y las versiones del software, con las rutas, los nombres de usuario y de equipo y las credenciales ocultos. Si la notificación de incidencias está en 'always' (valor predeterminado), se envía automáticamente una vez por error cuando se ha iniciado sesión en GitHub; con 'ask', se abre una vista previa y solo se envía al pulsar Enviar informe. Valor predeterminado: True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_footprint",
+      "source": "How far beyond a nucleus's boundary a read may lie and still be counted as that nucleus's read, in pixels. On the reference plate 10 pixels held 98 % of the detected spots and 3 held 67 %, and the wider setting assigned 28 % more objects a barcode at slightly higher purity, because the reads sit around the rim rather than inside. Too wide starts giving a read to a neighbour. Default 10.",
+      "source_sha256": "5a22332a20cb91e21c7cca30d20a5afb12b426838315e5601491dfca7643cc53",
+      "translation": "Distancia máxima, en píxeles, a la que una lectura puede encontrarse fuera del borde de un núcleo y seguir contando como lectura de ese núcleo. En la placa de referencia, 10 píxeles incluían el 98 % de los puntos detectados y 3 incluían el 67 %; el ajuste más amplio asignó un código de barras a un 28 % más de objetos, con una pureza ligeramente mayor, porque las lecturas se sitúan alrededor del borde en lugar de dentro. Un valor demasiado amplio empieza a asignar lecturas a núcleos vecinos. Valor predeterminado: 10.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_read_threshold",
+      "source": "How much brighter than its surroundings a spot must be to be counted as a read. Lower finds more reads and more debris, which shows up as a falling library-match rate rather than as an error; higher loses real reads and leaves nuclei with too few to vote. Default 315, the reference run's own value for this plate.",
+      "source_sha256": "845a85fe5f9c58556530f2d7e3638f73ecbf7ea0a4d5de86cc63611e66660320",
+      "translation": "Cuánto más brillante que su entorno debe ser un punto para contar como lectura. Reducir el valor encuentra más lecturas y más residuos, lo que se refleja en una menor tasa de coincidencia con la biblioteca, no en un error; aumentarlo pierde lecturas reales y deja núcleos con muy pocas para alcanzar un consenso. Valor predeterminado: 315, el valor utilizado en la ejecución de referencia para esta placa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model_name",
+      "source": "Which weights segment pathogens. 'cpsam' or a path to your own Train Cellpose checkpoint. The bundled toxo_pv_lumen / toxo_cyto checkpoints are Cellpose-3 CPnet, which CPSAM cannot load, so they map to 'cpsam' and are reported; with segmentation_backend 'cellpose3' a Cellpose 3 name or checkpoint path runs as written. The older 'pathogen_model' key still overrides this one when set. Of the three parameters that used to distinguish models only diameter still acts (eval rescales by 30/diameter); model_type and diam_mean are logged 'not used in v4.0.1+' and dropped. Default 'cpsam'.",
+      "source_sha256": "edd77ffdd67ac22d1f2475ccff81df4243b85c717c39f4265bccef8968fe45f5",
+      "translation": "Pesos utilizados para segmentar patógenos. 'cpsam' o la ruta a un punto de control propio creado con Entrenar Cellpose. Los puntos de control incluidos toxo_pv_lumen / toxo_cyto son CPnet de Cellpose-3, que CPSAM no puede cargar, por lo que se sustituyen por 'cpsam' y se informa de ello; con segmentation_backend en 'cellpose3', un nombre de modelo de Cellpose 3 o una ruta a un punto de control se ejecuta tal como se indica. La clave antigua 'pathogen_model' sigue prevaleciendo sobre esta cuando está definida. De los tres parámetros que antes distinguían los modelos, solo diameter sigue teniendo efecto (eval reescala por 30/diameter); model_type y diam_mean se registran como 'no used in v4.0.1+' y se omiten. Valor predeterminado: 'cpsam'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "route_errors_through_ai",
+      "source": "Send a failing run's traceback to the AI Console automatically and request an explanation. The traceback and the settings leave your machine when this is on; leave it off if your paths or filenames are themselves sensitive. Default True.",
+      "source_sha256": "08c2d5211c74b3254e6d9a57f666baeb2c701fca240723e1b87724cc61e7d6a3",
+      "translation": "Enviar automáticamente el rastreo de la excepción de una ejecución fallida a la Consola de IA y solicitar una explicación. Cuando está activado, el rastreo y la configuración salen de su equipo; déjelo desactivado si las propias rutas o los nombres de archivo contienen información sensible. Valor predeterminado: True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

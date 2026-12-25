@@ -187,20 +187,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_maps",
-      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
-      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
-      "translation": "存放该板平场图的文件夹，包含 flat_info.json 和每个通道一个 flat_*_<channel>.npy。留空时使用 dst_root 中的 flatfield 文件夹，由 ph_flatfield 阶段填充。平场图从不被覆盖。默认值为 None。Alpha。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ownership",
-      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
-      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
-      "translation": "在两个重叠视野中成像的细胞保留哪一份副本。'closer_match' 保留测序匹配更近的副本，与 spaCR 1.5.1.8 之前相同；它往往是被视野边缘截断的副本。'a1b' 保留测序细胞核位于最深处的那个视野中的副本，'a1' 则保留表型细胞核位于最深处的那个视野中的副本。两者都会排除接触视野边缘的细胞，这需要 ph_masks 阶段。默认值为 'closer_match'。Alpha。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_funk_features",
       "source": "Also measure Funk et al. 2022's features: the mass displacement of every channel and the correlation of every channel pair in the nucleus and the cell, and the form factor of both, as their OpticalPooledScreens code defines them. Adds about 30 columns. Default False. Alpha.",
       "source_sha256": "a47143b0d938104b509ba1b533a1820bf5053c5cab13b47e065fd658b11c76a5",
@@ -233,20 +219,6 @@
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",
       "translation": "（已弃用）measure_crop 期间应用的最小细胞核大小（像素^2）：更小的标签会在测量任何特征之前从细胞核掩膜中删除，因此永远不会进入数据库。0 或 None 表示禁用。默认值 2000，适用于 40-60x；设置 pixel_size_um 或 magnification 后，默认值为一个圆盘的面积，其直径为 Mask 预期细胞核直径的五分之一（20x 时为 113 px，0.325 um/px 时为 30 px）。某个视野失去超过一半的细胞核时，会打印一条警告。建议改用 object_filters 中针对 nucleus 的 'area' 行，它在分割时进行过滤。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pixel_size_um",
-      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
-      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
-      "translation": "图像像素尺寸，以每像素微米计，例如 20x 物镜后 6.5 um 相机像素对应 0.325。设置后，留空的 cell_diameter、nucleus_diameter 或 pathogen_diameter 为典型对象大小除以像素尺寸（细胞 18 um、细胞核 10 um、病原体 6.5 um：在 0.325 um/px 时分别为 55、31 和 20 px），面积限制为 diameter^2/4 到 diameter^2*10，并且 Measure 会按比例调整 cell_min_size、nucleus_min_size 和 pathogen_min_size 的默认值。您输入的直径按原样使用。None 使用放大倍数默认值（20x 时为 120 和 60 px）。默认值为 None。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_division_analysis",
-      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
-      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
-      "translation": "追踪完成后，考察被追踪细胞在分裂前的行为。每次分裂都对齐到子细胞出现前的最后一帧，并将形态、强度和运动与同一影片中并非即将分裂的对照细胞进行比较（时间相同、起始大小相近、窗口内及窗口刚结束后均未分裂）。将同一批细胞对齐到一个随机的较早时间，作为第二个对照，它应当显示不出任何效应。将效应量（Hedges' g，自助法 95% 区间）、轨迹、大小控制和三张图写入 tracks/division/<tracks file>/。默认值 False。"
     }
   ],
   "retired_records": [
@@ -265,6 +237,38 @@
       "source_sha256": "e75f2dc63492af1b3ba91227d3bf27b0659a499b8a36324b7f816d9987b5d5ee",
       "translation": "校正表型视野中不均匀的照明。'none' 按采集时的原样测量像素。'analytic' 根据每个细胞的平均平场增益（ph_masks 阶段）校正已测得的强度特征，每块板约需一分钟。'exact' 在测量前对每个像素做除法，因此需要再次读取原始图像。默认值为 'none'。Alpha。",
       "retired": "English source changed at settings version 952"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_maps",
+      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
+      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
+      "translation": "存放该板平场图的文件夹，包含 flat_info.json 和每个通道一个 flat_*_<channel>.npy。留空时使用 dst_root 中的 flatfield 文件夹，由 ph_flatfield 阶段填充。平场图从不被覆盖。默认值为 None。Alpha。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ownership",
+      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
+      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
+      "translation": "在两个重叠视野中成像的细胞保留哪一份副本。'closer_match' 保留测序匹配更近的副本，与 spaCR 1.5.1.8 之前相同；它往往是被视野边缘截断的副本。'a1b' 保留测序细胞核位于最深处的那个视野中的副本，'a1' 则保留表型细胞核位于最深处的那个视野中的副本。两者都会排除接触视野边缘的细胞，这需要 ph_masks 阶段。默认值为 'closer_match'。Alpha。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pixel_size_um",
+      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
+      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
+      "translation": "图像像素尺寸，以每像素微米计，例如 20x 物镜后 6.5 um 相机像素对应 0.325。设置后，留空的 cell_diameter、nucleus_diameter 或 pathogen_diameter 为典型对象大小除以像素尺寸（细胞 18 um、细胞核 10 um、病原体 6.5 um：在 0.325 um/px 时分别为 55、31 和 20 px），面积限制为 diameter^2/4 到 diameter^2*10，并且 Measure 会按比例调整 cell_min_size、nucleus_min_size 和 pathogen_min_size 的默认值。您输入的直径按原样使用。None 使用放大倍数默认值（20x 时为 120 和 60 px）。默认值为 None。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "timelapse_division_analysis",
+      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
+      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
+      "translation": "追踪完成后，考察被追踪细胞在分裂前的行为。每次分裂都对齐到子细胞出现前的最后一帧，并将形态、强度和运动与同一影片中并非即将分裂的对照细胞进行比较（时间相同、起始大小相近、窗口内及窗口刚结束后均未分裂）。将同一批细胞对齐到一个随机的较早时间，作为第二个对照，它应当显示不出任何效应。将效应量（Hedges' g，自助法 95% 区间）、轨迹、大小控制和三张图写入 tracks/division/<tracks file>/。默认值 False。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

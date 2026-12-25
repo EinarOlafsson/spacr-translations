@@ -178,6 +178,358 @@
       "source_sha256": "9c6e58005e4aee7703582963d699c4ad5a7a0e62a801e99f99c575cf300d1318",
       "translation": "Stokka röð fylkja hvers sjónsviðs áður en þeim er hópað í stöðlunarlotur, svo hver lota nái yfir plötur og brunna í stað einnar myndatökublokkar - þetta skiptir máli því hundraðshlutamörk stöðlunar eru reiknuð fyrir hverja lotu. Þvingað í False fyrir tímaraðarkeyrslur til að halda römmum í röð. Sjálfgefið True.",
       "retired": "English tooltip changed for measured VRAM mask batching; superseded by 2026-11-21-auto-vram-mask-batches-codex-ai-review.json against source dca15fa045b5ae395c45cd8e8802ab569d9b505e."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "outlier_detection",
+      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
+      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
+      "translation": "Eftir að aðhvarfstaflan er byggð eru felldar út gRNAs þar sem fjöldi brunna fellur utan 1.5x dreifingar 5.–95. hundraðshlutamarks, og töflurnar fyrir hverja gRNA eru reiknaðar aftur. Þetta fjarlægir gRNAs sem eru í ótrúverðuglega fáum eða mörgum brunnum og myndu annars ráða stuðlunum; slökktu á þessu ef safnið þitt er viljandi ójafnt. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_original_images",
+      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
+      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
+      "translation": "Eftir að hver lota hefur verið MIP-vörpuð og sameinuð í stack/ eru upprunalegu inntaksmyndirnar annaðhvort færðar í src/orig/ (True) eða þeim eytt svo pixlarnir séu aðeins í stack/ (False). Stilltu á False í stórum skimunum þar sem tvítekið hrátt afrit kemst ekki fyrir á diski; eyðingin er óafturkræf. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_arrays",
+      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
+      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
+      "translation": "Vista einnig hvern hlut sem hrátt .npy-fylki - allar rásir, skorið að afmörkunarramma hans, óstaðlað - í möppu region_array/. Virkjaðu þegar þú þarft fulla bitadýpt eða rásir umfram png_dims fyrir sérsniðna greiningu; þetta tekur mun meira diskpláss en PNG-myndir. Krefst þess að save_png sé einnig True. Sjálfgefið False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_h5",
+      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
+      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
+      "translation": "Skrifa einnig hvern merktan lestur (samhljóða röð ásamt greindum strikamerkjum og auðkennum raðar/dálks/gRNA) í annotated_reads.h5. Talningar á brunn í unique_combinations.csv og qc.csv eru skrifaðar hvort sem er, svo stilltu á False nema þú þurfir gögn á lestrarstigi; True býr til mjög stóra skrá og þjöppun getur ráðið keyrslutímanum. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated",
+      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
+      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
+      "translation": "Fyrir víddarminnkun eru felldir út tölulegir eiginleikar þar sem algild Pearson-fylgni við eiginleika sem þegar er haldið fer yfir viðmiðunarmörk. Gefðu fleytitölu til að ákveða mörkin sjálf(ur), True til að nota 0.95, eða False til að halda öllu. Virkjaðu þetta svo hópar nær tvítekinna mælinga (area, perimeter, convex_area) ráði ekki greypingunni. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_jobs",
+      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
+      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
+      "translation": "CPU-vinnsluferli fyrir samhliða þrep: mælingar, aðlögun gríma, hleðslu DataLoader og sklearn/UMAP-köll þar sem -1 þýðir alla kjarna. Hækkaðu gildið til að stytta CPU-bundin skref þar til RAM eða disk-I/O mettast. Athugaðu að mæli- og skurðarferlið hnekkir gildinu þínu með cpu_count()-4. Sjálfgefið er breytilegt eftir ferli: cpu_count()-4, -1 eða None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_dark",
+      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
+      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
+      "translation": "Myrkurhliðrun myndavélar í hráum talningum, dregin frá áður en mögnuninni er beitt. Hafðu á núlli nema þú hafir mælt hana úr myrkurramma: ekki er hægt að ákvarða hana út frá myndunum sjálfum, og metið gildi getur dregið frá raunverulegt bakgrunnsmerki. Sjálfgefið 0.0.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "threshold",
+      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
+      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
+      "translation": "Viðmiðunarmörk sem beitt er á 'measurement' áður en merkinganetið hleðst, svo þú merkir aðeins hlutina sem skipta þig máli. Tekur við tölu eða hlutfallsmarkskóða 'q1'-'q9' (q3 = 30. hundraðshlutamark þess dálks), eða einni færslu á hverja mælingu þegar measurement er listi. Autt eða None hleður hverjum hlut ósíuðum. Sjálfgefið 2000 þar sem töluleg mörk eru notuð; autt þar sem stillingin er valfrjáls.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "cytoplasm",
+      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
+      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
+      "translation": "Leiða af umfrymishlut fyrir hverja frumu (frumugrímuna að frádregnum pixlum kjarna, sýkils og frumulíffæra) og skrifa hann í eigin umfrymistöflu, sem nýliðunarhlutföll á borð við styrk sýkils/umfrymis eru reiknuð út frá. Krefst frumugrímu; measure_crop kveikir sjálfkrafa á þessu hvenær sem cell_mask_dim er stillt, svo gildinu sem þú slærð inn er yfirleitt hnekkt. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_low_variance_features",
+      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
+      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
+      "translation": "Fella út tölulega eiginleika þar sem dreifni milli hluta fer undir 0.01 fyrir mátun líkans -- nær fastir dálkar sem bera ekkert aðgreinandi merki en kosta samt tíma og þynna út röðun mikilvægis. Slökktu aðeins þegar eiginleikar þínir eru á mjög litlum tölukvarða, þar sem raunverulegt merki getur fallið undir þessi föstu mörk. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "focal_gamma",
+      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
+      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
+      "translation": "Fókusveldisvísir í vægi focal-taps (1 - p_t)^gamma, aðeins beitt þegar loss_type er focal. 0 breytir því í krossóreiðu; hækkun, yfirleitt innan 1-5, minnkar framlag myndskurða sem eru flokkaðir af öryggi og eykur hlutfallslegt framlag erfiðra sýna. Sjálfgefið 2.0. Hækkaðu þegar ójafnvægi flokka veldur því að auðveld dæmi ráða þjálfuninni.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "tolerance",
+      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
+      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
+      "translation": "Hve nálægt meðaltal undirúrtaks brunns þarf að vera meðaltali alls brunnsins áður en minimum_cell_simulation telur þá úrtaksstærð nægja, sem er það sem ákvarðar min_cells_per_well þegar þú lætur það vera None. Heiltala er lesin sem prósenta (2 þýðir 2%), fleytitala sem hlutfall (0.02 þýðir það sama); hvað annað sem er veldur ValueError. Þrengdu í átt að 0.01 til að krefjast fleiri frumna á brunn og fella út fleiri brunna, víkkaðu í 0.05 til að halda strjálum brunnum á kostnað suðugri skora á brunn. Sjálfgefið 0.02.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
+      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelle_log_min_sigma og organelle_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
+      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelleb_log_min_sigma og organelleb_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
+      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organellec_log_min_sigma og organellec_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_log_num_sigma",
+      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
+      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
+      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelled_log_min_sigma og organelled_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "n_workers",
+      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
+      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
+      "translation": "Hve mörg samhliða vinnsluferli á að nota. Fleiri eru hraðari þar til diskurinn verður takmörkunin; hvert vinnsluferli geymir eigin reiti, svo þetta margfaldar minnisnotkun. Sjálfgefið er kjarnafjöldi vélarinnar.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "remove_highly_correlated_features",
+      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
+      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
+      "translation": "Í eiginleikatöflu vélræns náms: fella út hvern eiginleika þar sem algild Pearson-fylgni við eiginleika sem þegar er haldið fer yfir 0.95, beitt á eftir channel_of_interest-síunni. Hafðu kveikt svo óþarfar mælingar skipti ekki mikilvægisskorum og hægi á mátun; slökktu aðeins þegar þú þarft hvern upprunalegan dálk. Sjálfgefið True. Athugaðu að UMAP-leiðin notar í staðinn remove_highly_correlated.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_intermediate",
+      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
+      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
+      "translation": "Halda milliskrámöppunum stack/ og masks/ eftir að merged/-fylkin eru byggð. Sjálfgefið slökkt: aðeins merged/ er haldið (grímur eru innbyggðar í merged og skráðar í gagnagrunninn).",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "keep_original_images",
+      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
+      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
+      "translation": "Heldur upprunalegu hráu inntaksmyndunum í orig/ eftir keyrsluna. Sjálfgefið kveikt, svo hráu skrárnar glatist aldrei. Stilltu á False aðeins til að spara diskpláss: orig/ er þá eytt þegar merged/ hefur verið búið til, sem ekki er hægt að afturkalla; merged/ geymir vörpuðu pixlagögnin, ekki hráu skrárnar.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "loss_type",
+      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
+      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
+      "translation": "Tapfall sem notað er til að þjálfa flokkarann. Fyrir úttakslag með tvo eða fleiri flokka: 'focal_loss' (léttir vægi auðveldra dæma), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (flokkavægi í öfugu hlutfalli við tíðni), 'logit_adjust_ce' og 'asl'. 'binary_cross_entropy_with_logits' er aðeins gilt fyrir úttakslag með eitt logit og veldur villu annars. Notaðu vegið tap eða focal-tap fyrir ójafna flokka. Sjálfgefið 'focal_loss'. Sameinaði flokkarinn byrjar á 'auto', sem verður cross_entropy fyrir fjölflokka úttakslag og binary_cross_entropy_with_logits fyrir úttakslag með eitt logit.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "infection_intensity_qc",
+      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
+      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
+      "translation": "Aðalrofi fyrir endurflokkun sýkingar. Meðan hann er False er grímubyggða merkið (fruma inniheldur að minnsta kosti einn sýkil) notað óbreytt og allar aðrar infection_*-stillingar eru óvirkar; True keyrir aðferðina sem valin er í infection_intensity_strategy. pathogen_channel þarf einnig að vera stillt. Ekkert sjálfgefið gildi er notað neins staðar, svo hann hegðar sér sem False þar til þú stillir hann.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_measurements",
+      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
+      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
+      "translation": "Aðalrofi fyrir mælingahluta measure_crop: reikna formgerðar- og styrkeiginleika fyrir hvern frumu-, kjarna-, sýkla-, frumulíffæra- og umfrymishlut og skrifa þá í SQLite-gagnagrunn plötunnar. Stilltu á False þegar þú vilt aðeins skornar PNG-myndir eða síaðar grímur -- bútun og skurður keyra áfram, en engar mælitöflur eru skrifaðar. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_column",
+      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
+      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
+      "translation": "Lýsigagnadálkur sem auðkennir óháðar myndatökulotur, venjulega 'plateID'. Hver greind röð verður að hafa gildi og að minnsta kosti batch_min_samples raðir verða að vera í hverri lotu. Notaðu dagsetningu myndatöku eða auðkenni tækis aðeins ef það er truflunaruppsprettan sem þú ætlar að fjarlægja. Sjálfgefið 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_degree",
+      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
+      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
+      "translation": "Stig mátaða lýsingarflatarins. 4 gefur fimmtán liði, nóg fyrir ljósferil peru, jaðarskyggingu og halla. Hækkun leyfir fletinum að fylgja fínni byggingu og, yfir um 6, fer hann að gleypa frumurnar sem þú ert að reyna að mæla. Sjálfgefið 4.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_model",
+      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
+      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
+      "translation": "Slóð að sérsniðnum Cellpose-vistunarpunkti sem notaður er til að greina sýklahluti, og hnekkir pathogen_model_name þegar hún er stillt. Hann verður að vera vistunarpunktur með CPSAM-arkitektúr (sem þín eigin Train Cellpose-keyrsla bjó til); Cellpose-3 CPnet-skrá er ekki hægt að hlaða í Cellpose 4. Slóð sem er ekki til stöðvar keyrsluna frekar en að falla þegjandi aftur á stöðluðu vægin. Sjálfgefið None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "illumination_model",
+      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
+      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
+      "translation": "Slóð að lýsingarlíkani sem vistað var áður. Autt þýðir að meta nýtt út frá sjónsviðunum í src, sem er það sem þú vilt nema þú sért að endurmæla plötu og þurfir að endurskapa nákvæmlega leiðréttinguna sem fyrri keyrsla beitti. Sjálfgefið autt.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "treatment_loc",
+      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
+      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
+      "translation": "Plötubrunnar sem fengu hverja færslu í treatments, einn innri listi á hverja meðferð í sömu röð, t.d. [['r1','r2'],['r3']]. Auðkenni verða að byrja á 'r' (röð) eða 'c' (dálkur); brunnar sem þú telur ekki upp fá ekkert meðferðarmerki. Notað af merkingarskrefi myndskora. Ekkert sjálfgefið gildi - gefðu það ásamt treatments.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_mask_dim",
+      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
+      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
+      "translation": "Staða eftir síðasta ási hvers merged/*.npy-fylkis þar sem merkjagríma sýkilsins er, einu plani á eftir kjarnagrímunni. Með sjálfgefnu fjórum myndrásunum (0-3) er það 6; færðu hana ef þú heldur öðrum fjölda rása. None lætur measure_crop sleppa sýklamælingum, svo ekki er hægt að skora sýkingarstöðu. Sjálfgefið 6.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "masks",
+      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
+      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
+      "translation": "Keyra Cellpose-bútun fyrir hverja stillta hlutarás (cell, nucleus, pathogen, organelle) og skrifa merkjastafla í masks/<object>_mask_stack. False framkvæmir aðeins forvinnslu og býr til stöðluð fylki án merkjagríma; síðari mæling krefst því síðara bútunarskrefs. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "random_test",
+      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
+      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
+      "translation": "Festa slembifræ fyrir slembival myndasafna í prófunarham við fast gildi (42), svo hver prófunarkeyrsla velji sama undirsafnið og niðurstöður haldist sambærilegar. Valinu er stokkað hvort sem er; stilltu á False þegar þú vilt annað slembiundirsafn í hverri keyrslu til að athuga að hegðunin sé ekki bundin við undirsafnið. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelle_method",
+      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
+      "translation": "Bútunarbakendi, staðfestur gagnvart organelle_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelleb_method",
+      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
+      "translation": "Bútunarbakendi, staðfestur gagnvart organelleb_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organellec_method",
+      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
+      "translation": "Bútunarbakendi, staðfestur gagnvart organellec_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "organelled_method",
+      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
+      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
+      "translation": "Bútunarbakendi, staðfestur gagnvart organelled_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "green_channel",
+      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
+      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
+      "translation": "Aðeins streymdir myndskurðir: hvaða plan sameinaða fylkisins er teiknað í grænu rás myndarinnar. Nefndu planið sem geymir litunina sem þú vilt sjá sem græna; þetta er val á upprunaplani, ekki staða í fylkinu. Myndskurður sem þegar hefur verið skrifaður á disk var litaður þegar hann var skrifaður, svo þetta er grátt þegar myndskurðir eru hlaðnir. Sjálfgefið 1.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "batch_fields",
+      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
+      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
+      "translation": "Aðeins streymisferli (pipeline_style='v2'): hve margir heilir sjónsviðsstaflar eru hlaðnir í RAM áður en ein Cellpose-lota er bútuð. Hærri gildi halda GPU uppteknara og fækka lestrarumferðum yfir plötuna, á kostnað minnis sem nemur um það bil einum heilum sjónsviðsstafla á hvert. Hunsað alveg af v1-ferlinu. Sjálfgefið 8.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "barcode_set",
+      "source": "The barcodes this run decodes, one entry per barcode, each naming the barcode, the reference CSV that names its sequences and the regex group it is captured by; an entry may be just the barcode name when a reference CSV is already named beside it. Default blank, which decodes the plate column, the guide and the plate row from column_csv, grna_csv and row_csv, exactly as every run did before this key existed. A set may hold one barcode or ten, and the regex has to name a group for every entry in it, so the run refuses a pattern that names fewer and says which barcode has no group.",
+      "source_sha256": "1d42f78957e369a89dafd1addadd9ce1016e6806a4b6bc2fc7453e14bc9da607",
+      "translation": "Strikamerkin sem þessi keyrsla afkóðar, ein færsla á hvert strikamerki, þar sem hver nefnir strikamerkið, viðmiðunar-CSV-skrána sem nefnir raðir þess og regex-hópinn sem fangar það; færsla getur verið bara heiti strikamerkis þegar viðmiðunar-CSV er þegar nefnd við hliðina. Sjálfgefið autt, sem afkóðar plötudálkinn, leiðarann og plöturöðina úr column_csv, grna_csv og row_csv, nákvæmlega eins og hver keyrsla gerði áður en þessi lykill var til. Safn getur geymt eitt strikamerki eða tíu, og regex þarf að nefna hóp fyrir hverja færslu í því, svo keyrslan hafnar mynstri sem nefnir færri og segir hvaða strikamerki hefur engan hóp.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "z_stack",
+      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
+      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
+      "translation": "Þegar True krefst spaCR þess að fylkið innihaldi beina z-vídd og kastar villu í stað þess að álykta ásinn; þetta virkjar z_segmentation_mode, anisotropy og stitch_threshold. Hefðbundinn innflutningur fellir z saman með vörpun hámarksstyrks meðan hráum skrám er raðað, svo úttak hans hefur engan z-ás til að búta; gefðu þess í stað rúmmálsfylki beint til spacr.zstack. Þegar False keyrir enginn z-stafla-kóði og grímur samsvara tvívíðri keyrslu. Sjálfgefið False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "train_channels",
+      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
+      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
+      "translation": "Hvaða litaplön hvers myndskurðar flokkarinn sér, valin úr 'r', 'g' og 'b'. Færri rásir þýða minni inntakstensor og líkan sem getur ekki notað litunina sem felld var út, svo slepptu rás aðeins þegar hún ber ekkert merki fyrir svipgerðina þína. Samsettu stafirnir verða einnig hluti af skráarheiti vistaða líkansins. Sjálfgefið ['r', 'g', 'b'].",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pipeline_style",
+      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
+      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
+      "translation": "Hvaða grímuferli keyrir. 'v1' er diskbundna keðjan (endurnefning, möppur fyrir hverja rás, npy, npz, mask npy, merged/) sem measure, annotate og öll síðari tól búast við, og er fullprófaða leiðin. 'v2' streymir úr upprunalegu skránum og skrifar eina npy á hvert sjónsvið með grímum bætt við á staðnum, notar um það bil 60-80% minna diskpláss en býr ekki til neina .npz. Sjálfgefið 'v1'.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_png",
+      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
+      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
+      "translation": "Skrifa einn PNG-myndskurð fyrir hvern bútaðan hlut í <crop_mode>_png/ og skrá hverja slóð í töfluna png_list í measurements.db. Nauðsynlegt til að þjálfa eða beita flokkara, fyrir Annotate-forritið og fyrir UMAP-myndagröfin. Slökktu til að reikna aðeins mælingar og spara tíma og diskpláss. Sjálfgefið True.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_figure",
+      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
+      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
+      "translation": "Skrifa greypinguna, auk klasanetsins þegar plot_cluster_grids er virkt, sem vigur-PDFs í <src>/results/<METHOD>_embedding.pdf og <METHOD>_grid.pdf. Virkjaðu þegar þú vilt myndina fyrir grein eða sem skráningu á keyrslunni; gröfin eru samt birt á skjánum hvort sem er. Sjálfgefið False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "channels",
+      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
+      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
+      "translation": "Núllvísaðar myndrásir sem haldið er í merged/*.npy og mældar af measure_crop; hver færsla gefur eigin styrkdálka <object>_channel_<n>_*. Lengd listans ákvarðar hvar grímurnar lenda, svo cell/nucleus/pathogen_mask_dim verða að færast ef þú breytir honum. Forvinnsla endurstillir hann þegjandi í range(n) þegar hann passar ekki við fjölda rásamappa sem finnast. Sjálfgefið [0,1,2,3]. External Masks byrjar með []; þar þýðir tómur listi hverja greinda styrkrás, ekki engar rásir.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -268,24 +620,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "outlier_detection",
-      "source": "After building the regression table, drop gRNAs whose well count falls outside 1.5x the 5th-95th percentile spread, then recompute the per-gRNA tables. This removes gRNAs present in implausibly few or many wells that would otherwise dominate coefficients; disable it if your library is deliberately uneven. Default True.",
-      "source_sha256": "57d33db81eae0d93267e260fa46a8a9ff2b3e61a2a390cdf2fb42f1da95169da",
-      "translation": "Eftir að aðhvarfstaflan er byggð eru felldar út gRNAs þar sem fjöldi brunna fellur utan 1.5x dreifingar 5.–95. hundraðshlutamarks, og töflurnar fyrir hverja gRNA eru reiknaðar aftur. Þetta fjarlægir gRNAs sem eru í ótrúverðuglega fáum eða mörgum brunnum og myndu annars ráða stuðlunum; slökktu á þessu ef safnið þitt er viljandi ójafnt. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "analyze_clusters",
       "source": "After clustering the embedding, rank every measured feature by cluster separation using random-forest importance and a per-feature ANOVA or Kruskal-Wallis test, then write results/cluster_results.csv. Enable this setting to identify morphology or intensity features associated with each cluster. It adds a full model fit over the feature table. Default False.",
       "source_sha256": "f10ccc9b2c17aa063ed7dc9e222bdc344456ffbc273d1368d9140f02768fbaf7",
       "translation": "Eftir klösun greypingarinnar er hverjum mældum eiginleika raðað eftir aðskilnaði klasa með mikilvægi úr slembiskógi og ANOVA- eða Kruskal-Wallis-prófi fyrir hvern eiginleika, og síðan er skrifað í results/cluster_results.csv. Virkjaðu þessa stillingu til að finna formgerðar- eða styrkeiginleika sem tengjast hverjum klasa. Hún bætir við heilli líkanmátun yfir eiginleikatöfluna. Sjálfgefið False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_original_images",
-      "source": "After each batch is MIP-projected and merged into stack/, either move the raw input images into src/orig/ (True) or delete them so the pixels live only in stack/ (False). Set False on large screens where the duplicate raw copy will not fit on disk; the deletion is not reversible. Default True.",
-      "source_sha256": "a5ed6b95e29753a0acbd9a0bbd9aa7180d64d4558413cd24aac462640ed4a35b",
-      "translation": "Eftir að hver lota hefur verið MIP-vörpuð og sameinuð í stack/ eru upprunalegu inntaksmyndirnar annaðhvort færðar í src/orig/ (True) eða þeim eytt svo pixlarnir séu aðeins í stack/ (False). Stilltu á False í stórum skimunum þar sem tvítekið hrátt afrit kemst ekki fyrir á diski; eyðingin er óafturkræf. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -356,20 +694,6 @@
       "source": "Also find the intensity maxima inside each object and measure where they are: how many, how spread out, and how far each is from the object's own boundary, its centre, and the nearest surface of every other object type. The most expensive part of object_distances, and ignored when that is off. Default True.",
       "source_sha256": "31e1a1e23a564b2f0ed57b726072efc711c7c32ff74327391959180092568827",
       "translation": "Finna einnig styrkhámörk innan hvers hlutar og mæla hvar þau eru: hve mörg, hve dreifð og hve langt hvert er frá eigin jaðri hlutarins, miðju hans og næsta yfirborði hverrar annarrar hlutagerðar. Dýrasti hluti object_distances, og hunsað þegar slökkt er á því. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_arrays",
-      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
-      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
-      "translation": "Vista einnig hvern hlut sem hrátt .npy-fylki - allar rásir, skorið að afmörkunarramma hans, óstaðlað - í möppu region_array/. Virkjaðu þegar þú þarft fulla bitadýpt eða rásir umfram png_dims fyrir sérsniðna greiningu; þetta tekur mun meira diskpláss en PNG-myndir. Krefst þess að save_png sé einnig True. Sjálfgefið False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_h5",
-      "source": "Also write every annotated read (consensus sequence plus its parsed row/column/gRNA barcodes and IDs) to annotated_reads.h5. The per-well counts in unique_combinations.csv and qc.csv are written either way, so set it False unless you need read-level data; True produces a very large file and compression can dominate runtime. Default True.",
-      "source_sha256": "2c136d8249d1df7a50a613f7b5a7b0ebf2219f6d02092d905c1d4b11d73c95d1",
-      "translation": "Skrifa einnig hvern merktan lestur (samhljóða röð ásamt greindum strikamerkjum og auðkennum raðar/dálks/gRNA) í annotated_reads.h5. Talningar á brunn í unique_combinations.csv og qc.csv eru skrifaðar hvort sem er, svo stilltu á False nema þú þurfir gögn á lestrarstigi; True býr til mjög stóra skrá og þjöppun getur ráðið keyrslutímanum. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -471,13 +795,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated",
-      "source": "Before dimensionality reduction, drop numeric features whose absolute Pearson correlation with an already-kept feature exceeds a cut-off. Pass a float to set the cut-off yourself, True to use 0.95, or False to keep everything. Enable it so families of near-duplicate measurements (area, perimeter, convex_area) do not dominate the embedding. Default True.",
-      "source_sha256": "f4baa0effa6fff7e67eddd7827c26a4ba67fc6a3eceeb93c69d59d8530003995",
-      "translation": "Fyrir víddarminnkun eru felldir út tölulegir eiginleikar þar sem algild Pearson-fylgni við eiginleika sem þegar er haldið fer yfir viðmiðunarmörk. Gefðu fleytitölu til að ákveða mörkin sjálf(ur), True til að nota 0.95, eða False til að halda öllu. Virkjaðu þetta svo hópar nær tvítekinna mælinga (area, perimeter, convex_area) ráði ekki greypingunni. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "remove_background_cell",
       "source": "Before normalisation, zero every pixel in the cell channel below cell_background. This flattens haze so the percentile stretch is driven by real signal, but it also erases genuinely dim cell edges and can shrink masks. Enable only once cell_background is set from an actual empty region. Default False.",
       "source_sha256": "a66b2e867cadad7411549f3a04aa5dba288f8926dce212b24c7bd9133086c402",
@@ -548,13 +865,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "n_jobs",
-      "source": "CPU workers for parallel stages: measurement, mask adjustment, DataLoader loading, and the sklearn/UMAP calls where -1 means every core. Raise it to shorten CPU-bound steps until RAM or disk I/O saturates. Note the measure-and-crop pipeline overrides your value with cpu_count()-4. Defaults vary by pipeline: cpu_count()-4, -1, or None.",
-      "source_sha256": "9067b011a5edcd8ea7b2cfc7df982cc01c9a4f4c5d083d713445c7289925ea39",
-      "translation": "CPU-vinnsluferli fyrir samhliða þrep: mælingar, aðlögun gríma, hleðslu DataLoader og sklearn/UMAP-köll þar sem -1 þýðir alla kjarna. Hækkaðu gildið til að stytta CPU-bundin skref þar til RAM eða disk-I/O mettast. Athugaðu að mæli- og skurðarferlið hnekkir gildinu þínu með cpu_count()-4. Sjálfgefið er breytilegt eftir ferli: cpu_count()-4, -1 eða None."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "column_csv",
       "source": "CSV mapping column barcodes to well names; it must have 'sequence' and 'name' columns. Reads are matched verbatim against it with no reverse-complementing, so the sequences must be in the same orientation as the reads - run barecodes_reverse_complement on the file if they are not. Unmatched reads get NA for columnID. Default the bundled spacr/resources/data/barcodes_column.csv; barcode QC (sequencing_qc) instead defaults this key to empty, where the reference is optional.",
       "source_sha256": "61b56f11b762851f953e8d9f99d240f539b9a2ff108da1085e0eb56f3748f830",
@@ -587,13 +897,6 @@
       "source": "CSV(s) of per-well gRNA read counts from the sequencing step (unique_combinations.csv); each must contain grna, count, rowID and columnID columns or the run raises ValueError. These are the regression's independent variable. Pass one path per plate, position-aligned with plates_count; results are written under the first file's folder. Default 'list of paths', a placeholder that must be replaced; the barcode QC module defaults this key to 'path to unique_combinations.csv'.",
       "source_sha256": "9baf95cd1d61fb58e1d1e146fb0efa84ce2fc7fd444eb1a70ef61de2401fa72c",
       "translation": "CSV-skrá(r) með gRNA-lestrartalningum á brunn úr raðgreiningarskrefinu (unique_combinations.csv); hver þarf að innihalda dálkana grna, count, rowID og columnID, annars kastar keyrslan ValueError. Þetta er óháða breyta aðhvarfsins. Gefðu eina slóð á hverja plötu, í sömu röð og plates_count; niðurstöður eru skrifaðar í möppu fyrstu skrárinnar. Sjálfgefið 'list of paths', staðgengill sem verður að skipta út; QC-eining strikamerkja hefur þennan lykil sjálfgefið 'path to unique_combinations.csv'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. Leave at zero unless you measured it from a dark frame: it is not identifiable from the images themselves, and an estimated value can subtract genuine background signal. Default 0.0.",
-      "source_sha256": "41cf1e6a77765de0d01578b5e576db2b2e684d65eb3393594fadd863bf4b0f93",
-      "translation": "Myrkurhliðrun myndavélar í hráum talningum, dregin frá áður en mögnuninni er beitt. Hafðu á núlli nema þú hafir mælt hana úr myrkurramma: ekki er hægt að ákvarða hana út frá myndunum sjálfum, og metið gildi getur dregið frá raunverulegt bakgrunnsmerki. Sjálfgefið 0.0."
     },
     {
       "table": "setting_tooltips",
@@ -982,13 +1285,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "threshold",
-      "source": "Cut-off applied to 'measurement' before the annotation grid loads, so you only label the objects you care about. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
-      "source_sha256": "48a3c051543656e895d153ae937a1d10b094e7495b8193d9a0388c41022e0b69",
-      "translation": "Viðmiðunarmörk sem beitt er á 'measurement' áður en merkinganetið hleðst, svo þú merkir aðeins hlutina sem skipta þig máli. Tekur við tölu eða hlutfallsmarkskóða 'q1'-'q9' (q3 = 30. hundraðshlutamark þess dálks), eða einni færslu á hverja mælingu þegar measurement er listi. Autt eða None hleður hverjum hlut ósíuðum. Sjálfgefið 2000 þar sem töluleg mörk eru notuð; autt þar sem stillingin er valfrjáls."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "eps",
       "source": "DBSCAN neighbourhood radius, expressed in the units of the UMAP/t-SNE embedding and measured with the 'metric' setting: two points are neighbours if they lie within this distance. Raise it to merge fragments into fewer, larger clusters and leave less noise; lower it to split clusters and push more points to noise (-1). Ignored when clustering is 'kmeans'. Default 0.9.",
       "source_sha256": "530ff96b98c1ad2b8d3446d7a8b9e2cef19681329fa3c722aa19f0a2f9d52704",
@@ -1098,13 +1394,6 @@
       "source": "Deprecated. Passed to Cellpose as resample: when True the flows are recomputed at full resolution instead of on the downsampled grid, giving smoother and slightly more accurate outlines for a little extra time. Still forwarded to model.eval on the organelle path. Default True; retain the default unless reduced runtime is required.",
       "source_sha256": "ec813fb832b699796dc26f04a4412a2b1d46ba6b1012d518775fe84b8310d0f1",
       "translation": "Úrelt. Sent til Cellpose sem resample: þegar True er flæðið endurreiknað í fullri upplausn í stað þess að vera reiknað á niðursýndu neti, sem gefur sléttari og örlítið nákvæmari útlínur fyrir aðeins meiri tíma. Er enn sent áfram til model.eval í leið frumulíffæris. Sjálfgefið True; haltu sjálfgefna gildinu nema styttri keyrslutíma sé þörf."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "cytoplasm",
-      "source": "Derive a cytoplasm object per cell (cell mask with nucleus, pathogen and organelle pixels removed) and write it to its own cytoplasm table, which recruitment ratios such as pathogen/cytoplasm intensity are computed from. Requires a cell mask; measure_crop switches it on automatically whenever cell_mask_dim is set, so the value you enter is usually overridden. Default True.",
-      "source_sha256": "c6169d4d90c9f5e35e552b4d965c35979349f1c3140905272bd410de8e722fef",
-      "translation": "Leiða af umfrymishlut fyrir hverja frumu (frumugrímuna að frádregnum pixlum kjarna, sýkils og frumulíffæra) og skrifa hann í eigin umfrymistöflu, sem nýliðunarhlutföll á borð við styrk sýkils/umfrymis eru reiknuð út frá. Krefst frumugrímu; measure_crop kveikir sjálfkrafa á þessu hvenær sem cell_mask_dim er stillt, svo gildinu sem þú slærð inn er yfirleitt hnekkt. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -1224,13 +1513,6 @@
       "source": "Drop nuclei larger than this many pixels, counted the same way nucleus_min_size counts them. None -- the default -- disables it and preserves prior behavior. A minimum removes debris; only a maximum removes nuclei merged into a single mask, which pass every minimum and then bias downstream area and DNA-content measurements. The run prints how many objects each bound dropped.",
       "source_sha256": "aa93423d41d523e0e1069612d1ec77b7794d9180af6eb368f8334777f143e60b",
       "translation": "Fella út kjarna sem eru stærri en þessi fjöldi pixla, talið á sama hátt og nucleus_min_size telur þá. None -- sjálfgefna gildið -- gerir þetta óvirkt og heldur fyrri hegðun. Lágmark fjarlægir rusl; aðeins hámark fjarlægir kjarna sem runnið hafa saman í eina grímu, sem standast hvert lágmark og skekkja síðan síðari mælingar á flatarmáli og DNA-innihaldi. Keyrslan prentar hve marga hluti hvor mörk felldu út."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "remove_low_variance_features",
-      "source": "Drop numeric features whose variance across objects falls below 0.01 before model fitting -- near-constant columns that carry no discriminative signal but still cost time and dilute importance rankings. Turn it off only when your features live on a very small numeric scale, where genuine signal can fall under that fixed cut-off. Default True.",
-      "source_sha256": "9d4dcbf4c987fef48c8110f3fd31e3b01d9531435b9d8b068ae66528deefb060",
-      "translation": "Fella út tölulega eiginleika þar sem dreifni milli hluta fer undir 0.01 fyrir mátun líkans -- nær fastir dálkar sem bera ekkert aðgreinandi merki en kosta samt tíma og þynna út röðun mikilvægis. Slökktu aðeins þegar eiginleikar þínir eru á mjög litlum tölukvarða, þar sem raunverulegt merki getur fallið undir þessi föstu mörk. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -1563,13 +1845,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "focal_gamma",
-      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
-      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
-      "translation": "Fókusveldisvísir í vægi focal-taps (1 - p_t)^gamma, aðeins beitt þegar loss_type er focal. 0 breytir því í krossóreiðu; hækkun, yfirleitt innan 1-5, minnkar framlag myndskurða sem eru flokkaðir af öryggi og eykur hlutfallslegt framlag erfiðra sýna. Sjálfgefið 2.0. Hækkaðu þegar ójafnvægi flokka veldur því að auðveld dæmi ráða þjálfuninni."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "seg_qc_size_ratio",
       "source": "Fold change in a field's median object diameter, measured against the plate median, that marks it as fused or fragmented when its object count has moved in the opposite direction. Merging two equal objects into one increases equivalent diameter by a factor of approximately 1.41, while dividing one object into two produces the reciprocal change; the default therefore reflects the expected geometric ratio. Default 1.4.",
       "source_sha256": "17720f8f57bba177bb11bc4fc2c5726b6ff2a2370381627d5c16ce5d950bb3ec",
@@ -1878,13 +2153,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "tolerance",
-      "source": "How close a subsampled well mean has to be to the full-well mean before minimum_cell_simulation calls that sample size sufficient, which is what sets min_cells_per_well when you leave it None. An int is read as a percentage (2 means 2%), a float as a fraction (0.02 means the same); anything else raises ValueError. Tighten it toward 0.01 to demand more cells per well and drop more wells, loosen it to 0.05 to keep sparse wells at the cost of noisier per-well scores. Default 0.02.",
-      "source_sha256": "b84b7431ad4a7aa493ea08d88faa646c745e931b687e063003d4defc27f36bc1",
-      "translation": "Hve nálægt meðaltal undirúrtaks brunns þarf að vera meðaltali alls brunnsins áður en minimum_cell_simulation telur þá úrtaksstærð nægja, sem er það sem ákvarðar min_cells_per_well þegar þú lætur það vera None. Heiltala er lesin sem prósenta (2 þýðir 2%), fleytitala sem hlutfall (0.02 þýðir það sama); hvað annað sem er veldur ValueError. Þrengdu í átt að 0.01 til að krefjast fleiri frumna á brunn og fella út fleiri brunna, víkkaðu í 0.05 til að halda strjálum brunnum á kostnað suðugri skora á brunn. Sjálfgefið 0.02."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "bystander_reach_in_diameters",
       "source": "How close an uninfected cell must be to an infected one to count as a bystander, expressed in measured cell diameters rather than pixels or micrometres, so it means the same thing at 20x and 63x. The diameter is the median of the cells in the field, ignoring those clipped by its edge. Zero or less makes every uninfected cell distal, which turns the split off without a second setting. Ignored unless bystander_measurements is enabled. Default 1.0.",
       "source_sha256": "112b87f695c078ca5a6a9382f35daef64221ea352310994058301de338da3427",
@@ -1948,34 +2216,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "organelle_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelle_log_min_sigma and organelle_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "6229bb6a9f11a198d558a051d04bdd4c56db58b04776be949dbae75587b881ac",
-      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelle_log_min_sigma og organelle_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelleb_log_min_sigma and organelleb_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "3b7cbe49d4c747fe4beee915f1af0dea38dff5dd135f0931354cddc21e9ade44",
-      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelleb_log_min_sigma og organelleb_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organellec_log_min_sigma and organellec_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "434e817cf83b3435839837c69aec1fe6794dbb0cec370e54dd6f28ee84ad3071",
-      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organellec_log_min_sigma og organellec_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_log_num_sigma",
-      "source": "How many Gaussian scales are evaluated between organelled_log_min_sigma and organelled_log_max_sigma. More scales resolve a wider spread of spot sizes, but the filter runs once per scale so runtime grows linearly. Default 10; drop to 3-5 when spot size is uniform and you need speed.",
-      "source_sha256": "b9012109521f42932f0f00772108d5365f373f9d30d1f6d7195f114a670f7313",
-      "translation": "Hve margir Gauss-kvarðar eru metnir á milli organelled_log_min_sigma og organelled_log_max_sigma. Fleiri kvarðar greina víðara bil punktastærða, en sían keyrir einu sinni á hvern kvarða svo keyrslutími vex línulega. Sjálfgefið 10; lækkaðu í 3-5 þegar punktastærð er jöfn og þú þarft hraða."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gradient_accumulation_steps",
       "source": "How many batches are summed per optimizer step when gradient_accumulation is on; the loss is divided by this value so gradient magnitude stays comparable. Effective batch size = batch_size x this. Raise it (4-16) to emulate a larger batch on limited VRAM, at the cost of fewer weight updates per epoch. Ignored when gradient_accumulation is False. Default 4.",
       "source_sha256": "73bcf829002e3f4e9048342907c7b0a6aa31f0e3a6ad24ffbee128912bbe4b19",
@@ -2029,13 +2269,6 @@
       "source": "How many mismatched bases a barcode may carry and still be matched. 0, the default and prior behavior, requires an exact match, so a single sequencing error anywhere in a barcode discards the read. A read that falls within the mismatch budget of two barcodes remains unassigned because its source barcode cannot be resolved without risking guide misattribution.",
       "source_sha256": "75c6afa164d446126238e1cf83157a969a56946e4e1929c5be6ed2c329f65013",
       "translation": "Hve marga misparaða basa strikamerki má bera og samt passa. 0, sjálfgefna gildið og fyrri hegðun, krefst nákvæmrar samsvörunar, svo ein raðgreiningarvilla hvar sem er í strikamerki hendir lestrinum. Lestur sem fellur innan misræmisheimildar tveggja strikamerkja er áfram óúthlutaður, því ekki er hægt að ákvarða upprunastrikamerki hans án þess að eiga á hættu að eigna hann röngum leiðara."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "n_workers",
-      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is the machine's core count.",
-      "source_sha256": "f68bf094e6048d631a38510ccc78590ffc94cb99f774c0899cf093a5def9c718",
-      "translation": "Hve mörg samhliða vinnsluferli á að nota. Fleiri eru hraðari þar til diskurinn verður takmörkunin; hvert vinnsluferli geymir eigin reiti, svo þetta margfaldar minnisnotkun. Sjálfgefið er kjarnafjöldi vélarinnar."
     },
     {
       "table": "setting_tooltips",
@@ -2200,13 +2433,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "remove_highly_correlated_features",
-      "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. Leave it on so redundant measurements do not split importance scores and slow fitting; turn it off only when you need every original column. Default True. Note the UMAP path uses remove_highly_correlated instead.",
-      "source_sha256": "0a843e8a0d588c250d3d336055fe6390a0fca09839e629406e2207d4a23489f1",
-      "translation": "Í eiginleikatöflu vélræns náms: fella út hvern eiginleika þar sem algild Pearson-fylgni við eiginleika sem þegar er haldið fer yfir 0.95, beitt á eftir channel_of_interest-síunni. Hafðu kveikt svo óþarfar mælingar skipti ekki mikilvægisskorum og hægi á mátun; slökktu aðeins þegar þú þarft hvern upprunalegan dálk. Sjálfgefið True. Athugaðu að UMAP-leiðin notar í staðinn remove_highly_correlated."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "console_aware",
       "source": "Include new console output and complete tracebacks as context when a question is sent through the AI Console. This adds execution details without manual copying. The attached console content is sent to the configured provider; disable this setting when output may contain sensitive information. Default True.",
       "source_sha256": "aca13582d24655ad3fef9f6d9e439bb6c444b2ca57700a81d70682efe0122282",
@@ -2309,20 +2535,6 @@
       "source": "Isomap shortest-path solver: auto chooses, FW uses Floyd-Warshall, and D uses Dijkstra. Used only by Isomap. Default 'auto'.",
       "source_sha256": "aa81fc07acdb095dc1eb3d7e6259a6d1419114e5e1699319fce90989d20a95c1",
       "translation": "Lausnari Isomap fyrir stystu leiðir: auto velur, FW notar Floyd-Warshall og D notar Dijkstra. Aðeins notað af Isomap. Sjálfgefið 'auto'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_intermediate",
-      "source": "Keep the intermediate stack/ and masks/ folders after the merged/ arrays are built. Off by default: only merged/ is kept (masks are embedded in merged and recorded in the database).",
-      "source_sha256": "7b025581a39d361f24b9ef873177e3c6e29ae79cd5400fc410e932751edb285b",
-      "translation": "Halda milliskrámöppunum stack/ og masks/ eftir að merged/-fylkin eru byggð. Sjálfgefið slökkt: aðeins merged/ er haldið (grímur eru innbyggðar í merged og skráðar í gagnagrunninn)."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "keep_original_images",
-      "source": "Keep the original raw input images in orig/ after the run. On by default, so the raw files are never lost. Set False only to save disk space: orig/ is then deleted once merged/ is built, which is not reversible, and merged/ holds the projected pixel data, not the raw files.",
-      "source_sha256": "37f2cb7a4e9540ab6489037f764e403b8aa446be738d704fe1a10f4f918ec821",
-      "translation": "Heldur upprunalegu hráu inntaksmyndunum í orig/ eftir keyrsluna. Sjálfgefið kveikt, svo hráu skrárnar glatist aldrei. Stilltu á False aðeins til að spara diskpláss: orig/ er þá eytt þegar merged/ hefur verið búið til, sem ekki er hægt að afturkalla; merged/ geymir vörpuðu pixlagögnin, ekki hráu skrárnar."
     },
     {
       "table": "setting_tooltips",
@@ -2529,13 +2741,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "loss_type",
-      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
-      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
-      "translation": "Tapfall sem notað er til að þjálfa flokkarann. Fyrir úttakslag með tvo eða fleiri flokka: 'focal_loss' (léttir vægi auðveldra dæma), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (flokkavægi í öfugu hlutfalli við tíðni), 'logit_adjust_ce' og 'asl'. 'binary_cross_entropy_with_logits' er aðeins gilt fyrir úttakslag með eitt logit og veldur villu annars. Notaðu vegið tap eða focal-tap fyrir ójafna flokka. Sjálfgefið 'focal_loss'. Sameinaði flokkarinn byrjar á 'auto', sem verður cross_entropy fyrir fjölflokka úttakslag og binary_cross_entropy_with_logits fyrir úttakslag með eitt logit."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_ring_sigma_inner",
       "source": "Low sigma of the Difference-of-Gaussians band-pass that highlights ring walls, in pixels; set it near the wall thickness so the wall survives the high-pass. Too small and pixel noise is retained, too large and the wall blurs into the lumen and the ring stops being detected as hollow. Default 1.0; must be below organelle_ring_sigma_outer.",
       "source_sha256": "e0181a3b31834756b2329d890082e498518c1ad94d7dbc0fd3856c4fee6bf3e8",
@@ -2582,20 +2787,6 @@
       "source": "Mask used to define an object when the pointing game scores an attribution map: 'cell', 'nucleus', 'pathogen' or 'cytoplasm'. The metric checks only whether the map's maximum-valued pixel lies inside that mask. It has low computational cost but does not evaluate the rest of the map, so a method can score 1.0 while assigning spurious attribution elsewhere. Default 'cell'.",
       "source_sha256": "efc14c0a37d69f0ef2e93c27ffab573493431d8e936e37130e820e1789d296b3",
       "translation": "Gríma sem skilgreinir hlut þegar bendileikurinn (pointing game) skorar eignunarkort: 'cell', 'nucleus', 'pathogen' eða 'cytoplasm'. Mælikvarðinn athugar aðeins hvort pixill kortsins með hæsta gildið liggi innan þeirrar grímu. Hann er reiknilega ódýr en metur ekki restina af kortinu, svo aðferð getur fengið 1.0 en samt eignað falskt annars staðar. Sjálfgefið 'cell'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "infection_intensity_qc",
-      "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until you set it.",
-      "source_sha256": "92740d842188eb4096ae49ad9a54922823cebb46f64f70da218b122183a9460a",
-      "translation": "Aðalrofi fyrir endurflokkun sýkingar. Meðan hann er False er grímubyggða merkið (fruma inniheldur að minnsta kosti einn sýkil) notað óbreytt og allar aðrar infection_*-stillingar eru óvirkar; True keyrir aðferðina sem valin er í infection_intensity_strategy. pathogen_channel þarf einnig að vera stillt. Ekkert sjálfgefið gildi er notað neins staðar, svo hann hegðar sér sem False þar til þú stillir hann."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_measurements",
-      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. Set it False when you only want cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
-      "source_sha256": "41880db81a8144f82e3fabbdffe8f681fe68de6295bb6b39956bd4bd5ad93086",
-      "translation": "Aðalrofi fyrir mælingahluta measure_crop: reikna formgerðar- og styrkeiginleika fyrir hvern frumu-, kjarna-, sýkla-, frumulíffæra- og umfrymishlut og skrifa þá í SQLite-gagnagrunn plötunnar. Stilltu á False þegar þú vilt aðeins skornar PNG-myndir eða síaðar grímur -- bútun og skurður keyra áfram, en engar mælitöflur eru skrifaðar. Sjálfgefið True."
     },
     {
       "table": "setting_tooltips",
@@ -2778,13 +2969,6 @@
       "source": "Metadata column searched for positive_control_id and negative_control_id values when labelling rows for machine-learning training, normally 'columnID' or 'rowID'. Set 'rowID' when controls are arranged along plate rows instead of columns. annotation_column overrides this setting when specified. Default 'columnID'.",
       "source_sha256": "ed6014cafcf3d9c21ececfbb563d7bc95601ffe89917a70f00f6510172ba253d",
       "translation": "Lýsigagnadálkur sem leitað er í að gildum positive_control_id og negative_control_id þegar raðir eru merktar fyrir þjálfun í vélrænu námi, venjulega 'columnID' eða 'rowID'. Stilltu á 'rowID' þegar viðmiðum er raðað eftir plöturöðum í stað dálka. annotation_column hnekkir þessari stillingu þegar hann er tilgreindur. Sjálfgefið 'columnID'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_column",
-      "source": "Metadata column that identifies independent acquisition batches, normally 'plateID'. Every analyzed row must have a value and at least batch_min_samples rows must occur in each batch. Use an acquisition date or instrument ID only if that is the nuisance source you intend to remove. Default 'plateID'. API: spacr.batch_correction.correct_batch_effects.",
-      "source_sha256": "af0c7bbbbe50da8e10c628b0242a7e0cba3a61e57e0e410e539ee0243ea236eb",
-      "translation": "Lýsigagnadálkur sem auðkennir óháðar myndatökulotur, venjulega 'plateID'. Hver greind röð verður að hafa gildi og að minnsta kosti batch_min_samples raðir verða að vera í hverri lotu. Notaðu dagsetningu myndatöku eða auðkenni tækis aðeins ef það er truflunaruppsprettan sem þú ætlar að fjarlægja. Sjálfgefið 'plateID'. API: spacr.batch_correction.correct_batch_effects."
     },
     {
       "table": "setting_tooltips",
@@ -3355,13 +3539,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_degree",
-      "source": "Order of the fitted illumination surface. 4 gives fifteen terms, enough for a lamp profile, a vignette and a tilt. Raising it lets the surface follow finer structure and, past about 6, start absorbing the cells you are trying to measure. Default 4.",
-      "source_sha256": "8f410c5f9dda05aea4579ec9534871e41e77e459447e6bd97baa4bd639aef4b8",
-      "translation": "Stig mátaða lýsingarflatarins. 4 gefur fimmtán liði, nóg fyrir ljósferil peru, jaðarskyggingu og halla. Hækkun leyfir fletinum að fylgja fínni byggingu og, yfir um 6, fer hann að gleypa frumurnar sem þú ert að reyna að mæla. Sjálfgefið 4."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "queue_by_uncertainty",
       "source": "Order the Annotate grid by increasing classifier confidence rather than database order. Samples near the decision boundary generally provide more information for active learning than samples assigned 99% confidence. Requires model scores in png_list; when none are available, the grid uses page order and reports the fallback. Previously annotated crops are excluded. Default False.",
       "source_sha256": "983dc64cc2daf4d3e95f0755382703a19bfbdd67a857706ac19a786aee45f3e4",
@@ -3460,13 +3637,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "pathogen_model",
-      "source": "Path to a custom Cellpose checkpoint used to detect pathogen objects, overriding pathogen_model_name when set. It must be a CPSAM-architecture checkpoint (one your own Train Cellpose run produced); a Cellpose-3 CPnet file cannot load into Cellpose 4. A path that does not exist stops the run rather than falling back to the stock weights silently. Default None.",
-      "source_sha256": "2a2801b57f1b8c0c3ade6c13c90c5dac4b78813e1c557ae25f8648099c19bf53",
-      "translation": "Slóð að sérsniðnum Cellpose-vistunarpunkti sem notaður er til að greina sýklahluti, og hnekkir pathogen_model_name þegar hún er stillt. Hann verður að vera vistunarpunktur með CPSAM-arkitektúr (sem þín eigin Train Cellpose-keyrsla bjó til); Cellpose-3 CPnet-skrá er ekki hægt að hlaða í Cellpose 4. Slóð sem er ekki til stöðvar keyrsluna frekar en að falla þegjandi aftur á stöðluðu vægin. Sjálfgefið None."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "custom_model",
       "source": "Path to a saved Cellpose model, loaded as pretrained_model by the mask-finetune tool. When set, model_type is passed as None and diameter as diam_mean (which Cellpose 4.x ignores with a warning). model_name remains active and selects the channel pair sent to model.eval; an incompatible value therefore segments the wrong channels. Default None.",
       "source_sha256": "c7dac75d0952971d5bd01b9717200d27bc9368bcc084bb30d64353c013e6d98a",
@@ -3520,13 +3690,6 @@
       "source": "Path to a trained spaCR classifier saved as a whole PyTorch object (loaded with torch.load(weights_only=False), not a state_dict). Used when applying a model to a dataset tar and when generating activation maps. deep_spacr overwrites it with the freshly trained model whenever train is True, so set it only to score with an existing model. Default ''.",
       "source_sha256": "8688e1a536af0d0502be6eca9efba792d781258c9a8cfa2986d8a54769875d1d",
       "translation": "Slóð að þjálfuðum spaCR-flokkara sem vistaður er sem heill PyTorch-hlutur (hlaðið með torch.load(weights_only=False), ekki state_dict). Notað þegar líkani er beitt á tar-skrá gagnasafns og þegar virkjunarkort eru búin til. deep_spacr skrifar yfir hana með nýþjálfaða líkaninu hvenær sem train er True, svo stilltu hana aðeins til að skora með fyrirliggjandi líkani. Sjálfgefið ''."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "illumination_model",
-      "source": "Path to an illumination model saved earlier. Empty means estimate a fresh one from the fields in src, which is what you want unless you are re-measuring a plate and must reproduce the exact correction an earlier run applied. Default empty.",
-      "source_sha256": "87f1654d12584fefcb4c67e9455440c58ad67665b01bb0a980244f25f7d02e2c",
-      "translation": "Slóð að lýsingarlíkani sem vistað var áður. Autt þýðir að meta nýtt út frá sjónsviðunum í src, sem er það sem þú vilt nema þú sért að endurmæla plötu og þurfir að endurskapa nákvæmlega leiðréttinguna sem fyrri keyrsla beitti. Sjálfgefið autt."
     },
     {
       "table": "setting_tooltips",
@@ -3656,13 +3819,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "treatment_loc",
-      "source": "Plate wells that received each entry of treatments, one inner list per treatment in the same order, e.g. [['r1','r2'],['r3']]. Identifiers must start with 'r' (row) or 'c' (column); wells you do not list get no treatment label. Used by the vision-score annotation step. No default - supply it alongside treatments.",
-      "source_sha256": "6b45bd8c496316758a102d96173497bc1d24557bd8fe4f6d2c8cdff4dbecbe2b",
-      "translation": "Plötubrunnar sem fengu hverja færslu í treatments, einn innri listi á hverja meðferð í sömu röð, t.d. [['r1','r2'],['r3']]. Auðkenni verða að byrja á 'r' (röð) eða 'c' (dálkur); brunnar sem þú telur ekki upp fá ekkert meðferðarmerki. Notað af merkingarskrefi myndskora. Ekkert sjálfgefið gildi - gefðu það ásamt treatments."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "columnID",
       "source": "Plate-map field identifying the plate column, the 1-24 axis of a well name. It is used to group wells and define the heatmap x-axis. Selecting a different field produces an incorrectly defined axis without raising an error. Default None.",
       "source_sha256": "7f1c5dc43efe4987a0fa9d59d79827bb3b94022f81a8e939e1836ddb12f84822",
@@ -3744,13 +3900,6 @@
       "source": "Position along the last axis of each merged/*.npy array where the organelle label mask sits. Masks follow the image channels in the order cell, nucleus, pathogen, organelle, so with four channels and all three other masks present it is 7. Leave it unset/None and organelles are not measured at all. No default is applied.",
       "source_sha256": "c41d7187996adb2fcabaa80ad0a4c5ed5689329625e1a6cbaadff869790cb612",
       "translation": "Staða eftir síðasta ási hvers merged/*.npy-fylkis þar sem merkjagríma frumulíffæris er. Grímur koma á eftir myndrásunum í röðinni fruma, kjarni, sýkill, frumulíffæri, svo með fjórum rásum og allar hinar grímurnar þrjár til staðar er hún 7. Ef þetta er óstillt/None eru frumulíffæri alls ekki mæld. Ekkert sjálfgefið gildi er notað."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pathogen_mask_dim",
-      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
-      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
-      "translation": "Staða eftir síðasta ási hvers merged/*.npy-fylkis þar sem merkjagríma sýkilsins er, einu plani á eftir kjarnagrímunni. Með sjálfgefnu fjórum myndrásunum (0-3) er það 6; færðu hana ef þú heldur öðrum fjölda rása. None lætur measure_crop sleppa sýklamælingum, svo ekki er hægt að skora sýkingarstöðu. Sjálfgefið 6."
     },
     {
       "table": "setting_tooltips",
@@ -4265,13 +4414,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "masks",
-      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
-      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
-      "translation": "Keyra Cellpose-bútun fyrir hverja stillta hlutarás (cell, nucleus, pathogen, organelle) og skrifa merkjastafla í masks/<object>_mask_stack. False framkvæmir aðeins forvinnslu og býr til stöðluð fylki án merkjagríma; síðari mæling krefst því síðara bútunarskrefs. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "shap_sample",
       "source": "Run SHAP on a subsample rather than every object. Runtime and memory use increase with row count. Subsampling reduces computational cost but omits local explanations for excluded objects. Disable when attribution is required for every object. Default True.",
       "source_sha256": "36d249f4efa684468e2784e63d211f24e5949201ddb9d79ae8bac49251b7f339",
@@ -4384,13 +4526,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "random_test",
-      "source": "Seed the random draw of test-mode image sets with a fixed value (42), so every test run picks the same subset and results stay comparable. The selection is shuffled either way; set False when you want a different random subset each run to check that behaviour is not subset-specific. Default True.",
-      "source_sha256": "213d3eddc0752dec9e6664685b760bf3989206717ab512d16fd7fe70819e60ec",
-      "translation": "Festa slembifræ fyrir slembival myndasafna í prófunarham við fast gildi (42), svo hver prófunarkeyrsla velji sama undirsafnið og niðurstöður haldist sambærilegar. Valinu er stokkað hvort sem er; stilltu á False þegar þú vilt annað slembiundirsafn í hverri keyrslu til að athuga að hegðunin sé ekki bundin við undirsafnið. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "cellpose_all",
       "source": "Segment microscopy images with Cellpose and extract object measurements in sequence. Review the generated masks before interpreting the measurement tables.",
       "source_sha256": "4b5cf53c49e73c4919e9492b81702a4bf140bf35e53bc1644c41558af587551a",
@@ -4402,34 +4537,6 @@
       "source": "Segment plaque images and quantify plaque area, intensity and shape across fields or conditions. Inspect segmentation quality before comparing summary measurements.",
       "source_sha256": "a8e7dd4eff26712052081e88f4d9ef05ddbd19c1ce960952e4f165299f6784b9",
       "translation": "Búta myndir af sýkingarskellum og magngreina flatarmál, styrk og lögun skella yfir sjónsvið eða aðstæður. Skoðaðu gæði bútunar áður en samantektarmælingar eru bornar saman."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelle_method",
-      "source": "Segmentation backend, validated against organelle_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "70b152e6a8fae5a46148f24ccd54477002c7a5d393e93460f614095eb5df2f52",
-      "translation": "Bútunarbakendi, staðfestur gagnvart organelle_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelleb_method",
-      "source": "Segmentation backend, validated against organelleb_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "d326d775273ec31243b8272ee6764f8418e6599743e7a2aa0759111b27fa7116",
-      "translation": "Bútunarbakendi, staðfestur gagnvart organelleb_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organellec_method",
-      "source": "Segmentation backend, validated against organellec_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "bbf16376f730fd6495a196ad980bcb2d7ce13c14127de813a92124fc334d689a",
-      "translation": "Bútunarbakendi, staðfestur gagnvart organellec_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "organelled_method",
-      "source": "Segmentation backend, validated against organelled_morphology: 'otsu' (one global threshold), 'adaptive' (local threshold), 'log'/'dog' (blob detection), 'ridge' (tubeness filter, network only), 'hysteresis' (dual threshold, network only), 'cellpose' (pretrained model), 'unet' (your own model, network only). Classical methods run on CPU across n_jobs workers; cellpose and unet run on the GPU. Default 'otsu'.",
-      "source_sha256": "cc32e12ccb4f7b51db1706e7daeff12bd03d42f7e8275a3da2197c5392179a70",
-      "translation": "Bútunarbakendi, staðfestur gagnvart organelled_morphology: 'otsu' (einn víðtækur þröskuldur), 'adaptive' (staðbundinn þröskuldur), 'log'/'dog' (klessugreining), 'ridge' (pípusía, aðeins net), 'hysteresis' (tvöfaldur þröskuldur, aðeins net), 'cellpose' (forþjálfað líkan), 'unet' (þitt eigið líkan, aðeins net). Klassískar aðferðir keyra á CPU yfir n_jobs vinnsluferli; cellpose og unet keyra á GPU. Sjálfgefið 'otsu'."
     },
     {
       "table": "setting_tooltips",
@@ -4762,24 +4869,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "green_channel",
-      "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain you want to read as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
-      "source_sha256": "9beb08f42fd98a5dce14ee7d7cd47f338b1c75ecb05427e1c999f9d011857c2e",
-      "translation": "Aðeins streymdir myndskurðir: hvaða plan sameinaða fylkisins er teiknað í grænu rás myndarinnar. Nefndu planið sem geymir litunina sem þú vilt sjá sem græna; þetta er val á upprunaplani, ekki staða í fylkinu. Myndskurður sem þegar hefur verið skrifaður á disk var litaður þegar hann var skrifaður, svo þetta er grátt þegar myndskurðir eru hlaðnir. Sjálfgefið 1."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "red_channel",
       "source": "Streamed crops only: which plane of the merged array is drawn in the picture's red channel. Any plane may be named, not only the first three, so planes 1, 2 and 4 of a five-plane array is a mapping rather than a slice. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 2, spaCR's shipped mapping.",
       "source_sha256": "4e525dd1ffe27a90782be0c10fb087ab016217bd5c47bb1c53e96b16ca523fab",
       "translation": "Aðeins streymdir myndskurðir: hvaða plan sameinaða fylkisins er teiknað í rauðu rás myndarinnar. Hvaða plan sem er má nefna, ekki aðeins fyrstu þrjú, svo plön 1, 2 og 4 í fimm plana fylki eru vörpun frekar en sneið. Myndskurður sem þegar hefur verið skrifaður á disk var litaður þegar hann var skrifaður, svo þetta er grátt þegar myndskurðir eru hlaðnir. Sjálfgefið 2, meðfylgjandi vörpun spaCR."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_fields",
-      "source": "Streaming pipeline only (pipeline_style='v2'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored entirely by the v1 pipeline. Default 8.",
-      "source_sha256": "b022ca0e336657f6b0fcdb3f72e8ff0a333030ba86a1cd24fe622b08589143f7",
-      "translation": "Aðeins streymisferli (pipeline_style='v2'): hve margir heilir sjónsviðsstaflar eru hlaðnir í RAM áður en ein Cellpose-lota er bútuð. Hærri gildi halda GPU uppteknara og fækka lestrarumferðum yfir plötuna, á kostnað minnis sem nemur um það bil einum heilum sjónsviðsstafla á hvert. Hunsað alveg af v1-ferlinu. Sjálfgefið 8."
     },
     {
       "table": "setting_tooltips",
@@ -4864,13 +4957,6 @@
       "source": "Text prepended to every conversation as persistent instructions, such as the organism, plate conventions and requested answer format. Empty uses spaCR's own prompt unchanged. Default ''.",
       "source_sha256": "1cd46a7b647a1d55810f03e691a938341dfeabd383f48892ed97dd8ff2f45a6a",
       "translation": "Texti sem settur er framan við hvert samtal sem varanleg fyrirmæli, svo sem lífveran, venjur plötunnar og umbeðið snið svara. Autt notar eigin fyrirmæli spaCR óbreytt. Sjálfgefið ''."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "barcode_set",
-      "source": "The barcodes this run decodes, one entry per barcode, each naming the barcode, the reference CSV that names its sequences and the regex group it is captured by; an entry may be just the barcode name when a reference CSV is already named beside it. Default blank, which decodes the plate column, the guide and the plate row from column_csv, grna_csv and row_csv, exactly as every run did before this key existed. A set may hold one barcode or ten, and the regex has to name a group for every entry in it, so the run refuses a pattern that names fewer and says which barcode has no group.",
-      "source_sha256": "1d42f78957e369a89dafd1addadd9ce1016e6806a4b6bc2fc7453e14bc9da607",
-      "translation": "Strikamerkin sem þessi keyrsla afkóðar, ein færsla á hvert strikamerki, þar sem hver nefnir strikamerkið, viðmiðunar-CSV-skrána sem nefnir raðir þess og regex-hópinn sem fangar það; færsla getur verið bara heiti strikamerkis þegar viðmiðunar-CSV er þegar nefnd við hliðina. Sjálfgefið autt, sem afkóðar plötudálkinn, leiðarann og plöturöðina úr column_csv, grna_csv og row_csv, nákvæmlega eins og hver keyrsla gerði áður en þessi lykill var til. Safn getur geymt eitt strikamerki eða tíu, og regex þarf að nefna hóp fyrir hverja færslu í því, svo keyrslan hafnar mynstri sem nefnir færri og segir hvaða strikamerki hefur engan hóp."
     },
     {
       "table": "setting_tooltips",
@@ -5196,13 +5282,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "z_stack",
-      "source": "When True, spaCR requires the array to contain an explicit z dimension and raises an error instead of inferring the axis; this enables z_segmentation_mode, anisotropy and stitch_threshold. Standard ingestion collapses z by maximum-intensity projection while organising raw files, so its output has no z axis to segment; supply volumetric arrays directly to spacr.zstack instead. When False, no z-stack code runs and masks match a two-dimensional run. Default False.",
-      "source_sha256": "10a0b7cdccb9c7add4ff82ae3eb9715733e93f172ba1f379a143e0d46f504c67",
-      "translation": "Þegar True krefst spaCR þess að fylkið innihaldi beina z-vídd og kastar villu í stað þess að álykta ásinn; þetta virkjar z_segmentation_mode, anisotropy og stitch_threshold. Hefðbundinn innflutningur fellir z saman með vörpun hámarksstyrks meðan hráum skrám er raðað, svo úttak hans hefur engan z-ás til að búta; gefðu þess í stað rúmmálsfylki beint til spacr.zstack. Þegar False keyrir enginn z-stafla-kóði og grímur samsvara tvívíðri keyrslu. Sjálfgefið False."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "fill_na",
       "source": "When a barcode does not match any entry in its reference CSV, count it under its raw sequence instead of dropping it. When disabled, grouping discards unmatched reads without warning; a reference in the incorrect orientation can therefore produce a reduced table rather than an empty one. Enable this setting to quantify the unmapped fraction. Default False.",
       "source_sha256": "078812267f5c3c1b06936e0ecb667c32d58e16a74d641868441f59999b5a6896",
@@ -5266,13 +5345,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "train_channels",
-      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
-      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
-      "translation": "Hvaða litaplön hvers myndskurðar flokkarinn sér, valin úr 'r', 'g' og 'b'. Færri rásir þýða minni inntakstensor og líkan sem getur ekki notað litunina sem felld var út, svo slepptu rás aðeins þegar hún ber ekkert merki fyrir svipgerðina þína. Samsettu stafirnir verða einnig hluti af skráarheiti vistaða líkansins. Sjálfgefið ['r', 'g', 'b']."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "score_column",
       "source": "Which column of the prediction CSV holds the CNN score that Explain CV and the hit-investigation montages read. The regression module no longer has this setting: it fits dependent_variable and simulates the minimum cell count on that same column, so one measurement cannot be named two ways there. Default 'cv_predictions'. Investigate Hit starts blank because no score field can be inferred universally; select the prediction column before building its montages.",
       "source_sha256": "1458265208b90cfc23a55074f4608f7eecaec3527145dd76d629d93994ef1452",
@@ -5284,13 +5356,6 @@
       "source": "Which guide_min_wells family supplies results_significant.csv and the returned 'significant' table. Default None chooses the smallest requested threshold.",
       "source_sha256": "9e51e184768a5d93ddadd66c149764684288fc6eed53bc3b375e7401a7828044",
       "translation": "Hvaða guide_min_wells-fjölskylda gefur results_significant.csv og skilaða töflu 'significant'. Sjálfgefið None velur lægsta umbeðna þröskuldinn."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pipeline_style",
-      "source": "Which mask pipeline runs. 'v1' is the disk-based chain (rename, per-channel folders, npy, npz, mask npy, merged/) that measure, annotate and every downstream tool expect, and is the fully tested path. 'v2' streams from the originals and writes one npy per field with masks appended in place, using roughly 60-80% less disk but producing no .npz. Default 'v1'.",
-      "source_sha256": "066d3e1be084913e7d608ba29eb10b09c774dfa1a6bc0868f90010e8b9032e36",
-      "translation": "Hvaða grímuferli keyrir. 'v1' er diskbundna keðjan (endurnefning, möppur fyrir hverja rás, npy, npz, mask npy, merged/) sem measure, annotate og öll síðari tól búast við, og er fullprófaða leiðin. 'v2' streymir úr upprunalegu skránum og skrifar eina npy á hvert sjónsvið með grímum bætt við á staðnum, notar um það bil 60-80% minna diskpláss en býr ekki til neina .npz. Sjálfgefið 'v1'."
     },
     {
       "table": "setting_tooltips",
@@ -5378,24 +5443,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "save_png",
-      "source": "Write one PNG crop per segmented object into <crop_mode>_png/ and register each path in the png_list table of measurements.db. Required for training or applying a classifier, for the Annotate app and for the UMAP image plots. Turn off to only compute measurements and save time and disk. Default True.",
-      "source_sha256": "4369002b669b2f24beb94e0053a5ce005c78346a6e354d1ec509d3aec257a0db",
-      "translation": "Skrifa einn PNG-myndskurð fyrir hvern bútaðan hlut í <crop_mode>_png/ og skrá hverja slóð í töfluna png_list í measurements.db. Nauðsynlegt til að þjálfa eða beita flokkara, fyrir Annotate-forritið og fyrir UMAP-myndagröfin. Slökktu til að reikna aðeins mælingar og spara tíma og diskpláss. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "illumination_qc",
       "source": "Write the QC figure beside the model: the estimated field as an image, the intensity-versus-position trend before and after, and the percentage of the position bias the correction removed. The figure has low computational cost and provides direct verification of the correction. Default True.",
       "source_sha256": "537b245e3917f06e4bcf3ae61b951cf506b3f2eda66af66d80ac6968bf072709",
       "translation": "Skrifa QC-myndina við hlið líkansins: metna sviðið sem mynd, tilhneigingu styrks eftir staðsetningu fyrir og eftir, og prósentu staðsetningarskekkjunnar sem leiðréttingin fjarlægði. Myndin er reiknilega ódýr og gefur beina staðfestingu á leiðréttingunni. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_figure",
-      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
-      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
-      "translation": "Skrifa greypinguna, auk klasanetsins þegar plot_cluster_grids er virkt, sem vigur-PDFs í <src>/results/<METHOD>_embedding.pdf og <METHOD>_grid.pdf. Virkjaðu þegar þú vilt myndina fyrir grein eða sem skráningu á keyrslunni; gröfin eru samt birt á skjánum hvort sem er. Sjálfgefið False."
     },
     {
       "table": "setting_tooltips",
@@ -5445,13 +5496,6 @@
       "source": "Zero-indexed channel of the pre-permeabilisation antibody, which labels parasites remaining outside the host cell. Classification thresholds this channel, so an incorrect index changes the assay readout to the signal measured in another channel without raising an error. This is an image-channel index, not measure.py's <object>_channel_<n>_outside_* columns, which quantify the ring outside an object's mask. Default 1.",
       "source_sha256": "ec0bf046df81b296c66758c279efe4423e3445f3f92c69850d57b9f620b7a755",
       "translation": "Núllvísuð rás mótefnisins fyrir gegndræpingu, sem merkir sníkjudýr sem eru áfram utan hýsilfrumunnar. Flokkunin þröskuldar þessa rás, svo rangur vísir breytir niðurstöðu prófsins í merkið sem mælt er í annarri rás án þess að villa komi upp. Þetta er vísir myndrásar, ekki dálkarnir <object>_channel_<n>_outside_* í measure.py, sem magngreina hringinn utan grímu hlutar. Sjálfgefið 1."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "channels",
-      "source": "Zero-indexed image channels kept in merged/*.npy and measured by measure_crop; each entry produces its own <object>_channel_<n>_* intensity columns. The list length fixes where masks land, so cell/nucleus/pathogen_mask_dim must shift if you change it. Preprocessing silently resets it to range(n) when it does not match the number of channel folders found. Default [0,1,2,3]. External Masks starts with []; there an empty list means every detected intensity channel, not no channels.",
-      "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
-      "translation": "Núllvísaðar myndrásir sem haldið er í merged/*.npy og mældar af measure_crop; hver færsla gefur eigin styrkdálka <object>_channel_<n>_*. Lengd listans ákvarðar hvar grímurnar lenda, svo cell/nucleus/pathogen_mask_dim verða að færast ef þú breytir honum. Forvinnsla endurstillir hann þegjandi í range(n) þegar hann passar ekki við fjölda rásamappa sem finnast. Sjálfgefið [0,1,2,3]. External Masks byrjar með []; þar þýðir tómur listi hverja greinda styrkrás, ekki engar rásir."
     },
     {
       "table": "setting_tooltips",

@@ -11,13 +11,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "focal_gamma",
-      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
-      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
-      "translation": "focal-loss भार (1 - p_t)^gamma का focusing exponent, जो केवल loss_type के focal होने पर लागू होता है। 0 इसे cross-entropy में बदल देता है; इसे बढ़ाने पर, सामान्यतः 1-5 की सीमा में, उच्च विश्वास से वर्गीकृत image crops का योगदान घटता है और कठिन नमूनों का सापेक्ष योगदान बढ़ता है। डिफ़ॉल्ट 2.0। जब वर्ग असंतुलन के कारण प्रशिक्षण पर आसान उदाहरणों का प्रभुत्व हो, तब इसे बढ़ाएँ।"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "generate_training_dataset",
       "source_sha256": "42d4954ae0a8e50ebe4d19fab20726a1e318f3a88ea11545dcfb5d89a1a45420",
       "source": "Rebuild the train/ and test/ PNG folders from the object crops before training, using the dataset_mode rules (annotation_column labels, metadata rules or measurement rules) and splitting off test_split of the images. Turn it off to reuse an existing split; it is only consulted when train or test is True, and a failed build aborts training. Default True.",
@@ -53,13 +46,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "save_figure",
-      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
-      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
-      "translation": "Embedding और plot_cluster_grids on होने पर cluster grid को vector PDFs के रूप में <src>/results/<METHOD>_embedding.pdf तथा <METHOD>_grid.pdf में लिखें। Paper के लिए figure या run का record चाहिए तो enable करें; दोनों स्थितियों में plots screen पर भी दिखते हैं। डिफ़ॉल्ट False।"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "stitch_threshold",
       "source_sha256": "ffd90b5571918bcc2daed4a69a95d2127fd7726a8edc45ed887d609fc15f776d",
       "source": "Minimum overlap, as an intersection-over-union between 0 and 1, for a label in one plane to be treated as the same object as a label in the plane below when z_segmentation_mode is 'stitch'. Raising it splits objects that drift or change shape between planes into several shorter ones; lowering it fuses neighbouring objects that merely overlap in projection. Matching is one-to-one, so when two objects both overlap the same object below only the better match inherits its label and the other starts a new one. Ignored by the other two modes. Default 0.25.",
@@ -74,17 +60,36 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "train_channels",
-      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
-      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
-      "translation": "Classifier हर object extracted image region के कौन-से colour planes देखता है; 'r', 'g' और 'b' में से चुनें। कम channels से input tensor छोटा होता है और model हटाए stain को उपयोग नहीं कर सकता, इसलिए channel केवल तभी हटाएँ जब उसमें phenotype के लिए signal न हो। जुड़े letters saved model के filename का भाग भी बनते हैं। डिफ़ॉल्ट ['r', 'g', 'b']।"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "z_projection",
       "source_sha256": "d69e0b1b82c30a50e5c09f4cd7bc1581bee5810c7ecf64b679bba447e8d80770",
       "source": "Method used to collapse z when z_segmentation_mode is 'project'. 'max' retains the brightest value along the stack and is appropriate for sparse fluorescent objects; 'mean' suppresses noise but dilutes signal present in few planes; 'sum' preserves total signal; and 'best_focus' retains only the sharpest plane, which is preferable when one plane is in focus and a maximum-intensity projection would include substantial out-of-focus signal. Ignored by the other modes. Default 'max'.",
       "translation": "z_segmentation_mode के 'project' होने पर z को समेटने की विधि। 'max' stack में सबसे चमकीला मान रखता है और विरल fluorescent objects के लिए उपयुक्त है; 'mean' शोर घटाता है, लेकिन कुछ ही planes में मौजूद संकेत को कम करता है; 'sum' कुल संकेत बनाए रखता है; और 'best_focus' केवल सबसे स्पष्ट plane रखता है, जो तब उपयुक्त है जब एक plane focus में हो और maximum-intensity projection में पर्याप्त out-of-focus संकेत शामिल हो जाए। अन्य modes में यह सेटिंग अनदेखी की जाती है। डिफ़ॉल्ट 'max'।"
+    }
+  ],
+  "retired_records": [
+    {
+      "table": "setting_tooltips",
+      "key": "focal_gamma",
+      "source_sha256": "2fff273f006c1e8711f2c381c518bc97d47a87af99b465a188e99a80ecc7f434",
+      "source": "Focusing exponent in the focal-loss weight (1 - p_t)^gamma, applied only when loss_type is focal. 0 reduces it to cross-entropy; increasing it, typically within 1-5, reduces the contribution of confidently classified crops and increases the relative contribution of difficult samples. Default 2.0. Increase when class imbalance causes training to be dominated by easy examples.",
+      "translation": "focal-loss भार (1 - p_t)^gamma का focusing exponent, जो केवल loss_type के focal होने पर लागू होता है। 0 इसे cross-entropy में बदल देता है; इसे बढ़ाने पर, सामान्यतः 1-5 की सीमा में, उच्च विश्वास से वर्गीकृत image crops का योगदान घटता है और कठिन नमूनों का सापेक्ष योगदान बढ़ता है। डिफ़ॉल्ट 2.0। जब वर्ग असंतुलन के कारण प्रशिक्षण पर आसान उदाहरणों का प्रभुत्व हो, तब इसे बढ़ाएँ।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_figure",
+      "source_sha256": "18d93f4abc7676065413c176f8c5abff7e05e029c834850294dfae65e3bf265d",
+      "source": "Write the embedding, plus the cluster grid when plot_cluster_grids is on, as vector PDFs to <src>/results/<METHOD>_embedding.pdf and <METHOD>_grid.pdf. Enable it when you want the figure for a paper or a record of the run; either way the plots are still displayed on screen. Default False.",
+      "translation": "Embedding और plot_cluster_grids on होने पर cluster grid को vector PDFs के रूप में <src>/results/<METHOD>_embedding.pdf तथा <METHOD>_grid.pdf में लिखें। Paper के लिए figure या run का record चाहिए तो enable करें; दोनों स्थितियों में plots screen पर भी दिखते हैं। डिफ़ॉल्ट False।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "train_channels",
+      "source_sha256": "6b4dd190ee09cb6657c690c02f589ed3b730eaf47241ead5a8390b28a5e0c8d0",
+      "source": "Which colour planes of each object crop the classifier sees, chosen from 'r', 'g' and 'b'. Fewer channels means a smaller input tensor and a model that cannot use the dropped stain, so drop a channel only when it carries no signal for your phenotype. The joined letters also become part of the saved model's filename. Default ['r', 'g', 'b'].",
+      "translation": "Classifier हर object extracted image region के कौन-से colour planes देखता है; 'r', 'g' और 'b' में से चुनें। कम channels से input tensor छोटा होता है और model हटाए stain को उपयोग नहीं कर सकता, इसलिए channel केवल तभी हटाएँ जब उसमें phenotype के लिए signal न हो। जुड़े letters saved model के filename का भाग भी बनते हैं। डिफ़ॉल्ट ['r', 'g', 'b']।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

@@ -189,13 +189,6 @@
       "source": "Weights each read's vote in the guide call by its distance to its nucleus. The distance is measured from the edge of the nucleus disc, and a read inside the disc has distance 0. 'off' keeps today's vote. 'decay' multiplies the read's weight by exp(-distance / ops_read_distance_decay_px), and 'distance_only' uses that term without the quality weight. A guide supported by one read then needs its quality times this term to reach ops_single_read_quality. It acts in the decode rules only, for example with ops_decode_preset 'rule_a_s2'. Default 'off'. Alpha.",
       "source_sha256": "1758d242ac0ebdc2fad01fce681a506b9ea1d3d32a6ad9bdd3793772db508adf",
       "translation": "在向导判定中，按每个读段到其细胞核的距离为该读段的投票加权。距离从细胞核圆盘的边缘起测量，圆盘内的读段距离为 0。'off' 保持当前的投票方式。'decay' 将读段的权重乘以 exp(-distance / ops_read_distance_decay_px)，'distance_only' 使用该项而不使用质量权重。此时仅由一个读段支持的向导，其质量乘以该项后需达到 ops_single_read_quality。它只在解码规则中起作用，例如使用 ops_decode_preset 'rule_a_s2' 时。默认值 'off'。Alpha。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_prefix_quality_method",
-      "source": "How each cell's quality class is set from its matched reads. 'spacr' counts reads: perfect needs ops_quality_min_reads exact reads of one barcode, and a tie between barcodes is ambiguous. 'recipe_simple' uses the 'simple' rules of the Broad pooled Cell Painting recipe that PERISCOPE used: one barcode with only exact reads is perfect, one barcode with a corrected read is great, and several barcodes are imperfect or bad; ops_quality_min_reads is then not used. 'weighted_majority' calls the barcode holding most of the read weight (ops_prefix_weighted_min_share). Default 'spacr'. Alpha.",
-      "source_sha256": "aa116ad6b157cc1d1f5e97075aee994052c92b2f4adb8fc4e2c8bab7ce3d756a",
-      "translation": "如何根据每个细胞已匹配的读数确定其质量类别。'spacr' 计数读数：perfect 需要某一条形码的 ops_quality_min_reads 条精确读数，条形码之间读数相同则为 ambiguous。'recipe_simple' 采用 PERISCOPE 所用的 Broad 混合 Cell Painting 流程的 'simple' 规则：只有精确读数的单一条形码为 perfect，含校正读数的单一条形码为 great，多个条形码为 imperfect 或 bad；此时不使用 ops_quality_min_reads。'weighted_majority' 判定占有大部分读数权重的条形码（ops_prefix_weighted_min_share）。默认值 'spacr'。Alpha。"
     }
   ],
   "review_kind": "Claude AI translation and review (Claude Opus 5.5) on 2026-11-18 of the strings item 988 (distance-aware read weights, neighbour-bleed discount, 'weighted_majority' cell calls and multi-guide cell tables, alpha) adds or changes on the claude-988-1118 branch against the exact English source: the labels and tooltips of the 14 new ops_read_distance_*, ops_read_neighbour_discount, ops_prefix_distance_*, ops_prefix_weighted_*, ops_prefix_nuclei_masks and multi-guide settings, the changed ops_prefix_quality_method tooltip, and the new or changed blocks of spacr.ops_prefix.prefix_cell_calls, spacr.ops_prefix.prefix_settings, spacr.ops_prefix.run_prefix_decode, spacr.ops_decode.decode_rule and spacr.ops_sbs.vote_mapped_reads. Claude AI translation and review (Claude Opus 5.5). No human or native-speaker signoff.",
@@ -208,6 +201,14 @@
       "source_sha256": "c22fb7581a7f29859bb5ab0e77f22e77aa2ab1c7344df330a3e95c3b8354e4c9",
       "translation": "降低可能从相邻接触细胞渗入的读段的权重。在细胞内，读段少于最高向导的向导，若为邻近细胞的最高向导，则乘以此值。邻近细胞指圆盘在 ops_footprint 范围内的细胞核，或间隔序列前缀解码中相互接触的细胞。1 表示关闭，0 表示忽略此类读段。间隔序列前缀解码在 ops_prefix_quality_method 'weighted_majority' 下应用它。默认值 1。Alpha。",
       "retired": "Item 1013 changed this exact parent-bound English source or moved its API label; the successor is in 2026-11-22-neighbour-discount-codex-ai-review.json. Original review fields are preserved. Codex (OpenAI) AI translation and review on 2026-11-22 of item 1013 neighbour-discount and recipe-bleed documentation (source 1c641638e6edd965d32365e350fb82e859d8407a). No human or native-speaker signoff."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_prefix_quality_method",
+      "source": "How each cell's quality class is set from its matched reads. 'spacr' counts reads: perfect needs ops_quality_min_reads exact reads of one barcode, and a tie between barcodes is ambiguous. 'recipe_simple' uses the 'simple' rules of the Broad pooled Cell Painting recipe that PERISCOPE used: one barcode with only exact reads is perfect, one barcode with a corrected read is great, and several barcodes are imperfect or bad; ops_quality_min_reads is then not used. 'weighted_majority' calls the barcode holding most of the read weight (ops_prefix_weighted_min_share). Default 'spacr'. Alpha.",
+      "source_sha256": "aa116ad6b157cc1d1f5e97075aee994052c92b2f4adb8fc4e2c8bab7ce3d756a",
+      "translation": "如何根据每个细胞已匹配的读数确定其质量类别。'spacr' 计数读数：perfect 需要某一条形码的 ops_quality_min_reads 条精确读数，条形码之间读数相同则为 ambiguous。'recipe_simple' 采用 PERISCOPE 所用的 Broad 混合 Cell Painting 流程的 'simple' 规则：只有精确读数的单一条形码为 perfect，含校正读数的单一条形码为 great，多个条形码为 imperfect 或 bad；此时不使用 ops_quality_min_reads。'weighted_majority' 判定占有大部分读数权重的条形码（ops_prefix_weighted_min_share）。默认值 'spacr'。Alpha。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

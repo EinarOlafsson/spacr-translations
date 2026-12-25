@@ -593,13 +593,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_field_px",
-      "source": "Field size in pixels along each axis. Empty takes the largest nucleus centroid rounded up to whole blocks. Default None. Alpha.",
-      "source_sha256": "5ce7cd0bb11334dbcde22c87a8ca1316047c946e1503247eb90a18cd9998a587",
-      "translation": "Taille du champ en pixels le long de chaque axe. Vide, c’est le plus grand centroïde de noyau arrondi au bloc entier supérieur qui est pris. Valeur par défaut : None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_flatfield_fit",
       "source": "How the cell medians become a smooth map. 'local_quadratic_log' fits a weighted quadratic to the log of (median - offset) around every cell, which follows a steep corner fall. 'gaussian' and 'local_linear' smooth more and leave the corners too dim; they are kept for comparison. Default 'local_quadratic_log'. Alpha.",
       "source_sha256": "fc288a2cadb6935d88e292b1c4250ec4f5d4444649ee70a7feec724f72baed35",
@@ -611,13 +604,6 @@
       "source": "The smallest map value, so no pixel is multiplied by more than 1/floor. Default 0.10. Alpha.",
       "source_sha256": "4fcbd764bd1725b7464cc0d2106ba999ef1270b77bd48fef397a8a191f5401d2",
       "translation": "La plus petite valeur de la carte, de sorte qu’aucun pixel ne soit multiplié par plus de 1/floor. Valeur par défaut : 0.10. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_flatfield_holdout_fields",
-      "source": "Fields left out of the map and used to check it, as well:site, or {plate: list}. Empty draws ops_flatfield_holdout_n fields, the same number per well. Default None. Alpha.",
-      "source_sha256": "1d43c4cc385f8cc17a09e610243f7944f6d6edcfe0ae992c5fdfedcb27babc45",
-      "translation": "Champs exclus de la carte et utilisés pour la vérifier, sous la forme well:site, ou {plate: list}. Vide, ops_flatfield_holdout_n champs sont tirés, le même nombre par puits. Valeur par défaut : None. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -639,20 +625,6 @@
       "source": "How many fields to hold out when none are listed, split evenly over the wells. More gives tighter radial intervals and leaves fewer nuclei to build from. Default 24. Alpha.",
       "source_sha256": "773d49907e62bb20ba528386b748143a50de98e601b34e85cf382dd5e91684a3",
       "translation": "Combien de champs mettre de côté quand aucun n’est indiqué, répartis également entre les puits. Davantage de champs donnent des intervalles radiaux plus étroits et laissent moins de noyaux pour la construction. Valeur par défaut : 24. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_flatfield_lookup",
-      "source": "How the map is read at field pixels, recorded with it. 'block_centre' puts each map cell at the centre of the block it was measured on. 'zoom_endpoints' stretches the map to the field edges, which places corner cells up to 8 px too far out; maps built before this option are read that way. Default 'block_centre'. Alpha.",
-      "source_sha256": "af49a097d802eeb4371e775d5b9895fc3c0c3a3288714aa75b769669c962ae09",
-      "translation": "Comment la carte est lue aux pixels du champ, enregistré avec elle. 'block_centre' place chaque cellule de carte au centre du bloc sur lequel elle a été mesurée. 'zoom_endpoints' étire la carte jusqu’aux bords du champ, ce qui place les cellules des coins jusqu’à 8 px trop loin vers l’extérieur ; les cartes construites avant cette option sont lues ainsi. Valeur par défaut : 'block_centre'. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_flatfield_map_grid",
-      "source": "Where the fit is evaluated. 'block_centre' at each cell's centre. 'lookup' at the positions the zoom lookup reads, which rebuilds the reference maps byte for byte. Default 'block_centre'. Alpha.",
-      "source_sha256": "52139d695c001638625a4493abbec878349c744d9bc415eacf6bf98f0be9e0dc",
-      "translation": "Où l’ajustement est évalué. 'block_centre' : au centre de chaque cellule. 'lookup' : aux positions que lit la lecture par zoom, ce qui reconstruit les cartes de référence octet pour octet. Valeur par défaut : 'block_centre'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -698,13 +670,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_seed",
-      "source": "Seed of the held-out field draw; another seed holds out other fields and so builds a slightly different map. Default 0. Alpha.",
-      "source_sha256": "7226edbb48070c9f7d160ca240865a49561684344f1ea745fc681a06ecfe0d9e",
-      "translation": "Graine du tirage des champs mis de côté ; une autre graine met d’autres champs de côté et construit donc une carte légèrement différente. Valeur par défaut : 0. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_flatfield_sigma_px",
       "source": "Width, in field pixels, of the Gaussian weight of the local fit. Wider is smoother but cannot follow the corner fall. Default 32 (2 map cells). Alpha.",
       "source_sha256": "bc6d5186bea59abd117721ddc5c8f4648569cd9ff4675530835faa123f54aa6e",
@@ -744,13 +709,6 @@
       "source": "The subsampling seeds of the power curve; each capped draw is repeated once per seed. Default [0, 1, 2]. Alpha.",
       "source_sha256": "6a1b3871058a21e919d61aa59ba56008308f5ea77ae390bc61d5f3d9029949d2",
       "translation": "Les graines de sous-échantillonnage de la courbe de puissance ; chaque tirage plafonné est répété une fois par graine. Valeur par défaut : [0, 1, 2]. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_profile_cell_state",
-      "source": "Which cells the profile phase profiles. 'interphase_rule' drops the cells the stored DNA rule calls mitotic, as before. 'interphase_classifier' and 'mitotic_classifier' use the trained classifier of ops_mitotic_model; 'all' keeps every cell. A list runs the whole recipe once per state, writing genes_<state>.parquet, guides_<state>.parquet and metrics per state. Default None ('interphase_rule'). Alpha.",
-      "source_sha256": "c726e218134fbdbc42c3d35f787fbc5b9d029360a7d7abac9356bd231391f0e2",
-      "translation": "Les cellules que profile la phase de profil. 'interphase_rule' écarte les cellules que la règle DNA enregistrée déclare mitotiques, comme auparavant. 'interphase_classifier' et 'mitotic_classifier' utilisent le classifieur entraîné de ops_mitotic_model ; 'all' conserve toutes les cellules. Une liste exécute la recette complète une fois par état, en écrivant genes_<state>.parquet, guides_<state>.parquet et les métriques par état. Valeur par défaut : None ('interphase_rule'). Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -828,13 +786,6 @@
       "source": "The analyses phase score compares, as {name: {'genes': gene profile table, 'guides': guide profile table, 'clusters': gene-to-cluster table}}; give what each analysis has. Activity needs guides; consistency and EFAAR need a profile per gene or clusters. What cannot be scored is listed in scorable.csv. Default None. Alpha.",
       "source_sha256": "98c85bfc38d2f1f1ac42caadb4bf2e49c6e1c5b22ba6661d38de2d30efdb0f76",
       "translation": "Les analyses que compare la phase score, sous la forme {name: {'genes': gene profile table, 'guides': guide profile table, 'clusters': gene-to-cluster table}} ; indiquez ce dont dispose chaque analyse. L’activité nécessite des guides ; la cohérence et EFAAR nécessitent un profil par gène ou des clusters. Ce qui ne peut pas être scoré est listé dans scorable.csv. Valeur par défaut : None. Alpha."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_scoring_min_complex",
-      "source": "REPORT-half CORUM complexes with fewer shared genes are not scored. Higher keeps only large complexes, which are easier to retrieve but fewer. Default 3. Alpha.",
-      "source_sha256": "05fc3bdd9a42d01228ff757e19a877ad775fe3987132baeb5f439d82ec06a2da",
-      "translation": "Les complexes CORUM de la moitié REPORT comptant moins de gènes communs ne sont pas scorés. Une valeur plus élevée ne garde que les grands complexes, plus faciles à retrouver mais moins nombreux. Valeur par défaut : 3. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -917,6 +868,62 @@
       "source_sha256": "419f8d116f688ba32ab8f2d528af82492c8bb5478d6877a82e3f34e8e09ecc84",
       "translation": "Trace aussi la courbe de puissance de récupération : au plus n cellules par gène et toutes les cellules contrôles, médianes par guide et par gène, puis les métriques de récupération de la phase d’évaluation sur ops_reference_dir, avec des tests de Wilcoxon appariés par rapport au plafond le plus élevé. Valeur par défaut : False. Alpha.",
       "retired": "2026-11-12: the English tooltip was rewritten on the claude-paper-890-917-1112 branch (the retrieval power curve now scores one gene list on the REPORT halves); its successor is reviewed in 2026-11-12-paper-890-917-1112-ai-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_field_px",
+      "source": "Field size in pixels along each axis. Empty takes the largest nucleus centroid rounded up to whole blocks. Default None. Alpha.",
+      "source_sha256": "5ce7cd0bb11334dbcde22c87a8ca1316047c946e1503247eb90a18cd9998a587",
+      "translation": "Taille du champ en pixels le long de chaque axe. Vide, c’est le plus grand centroïde de noyau arrondi au bloc entier supérieur qui est pris. Valeur par défaut : None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_holdout_fields",
+      "source": "Fields left out of the map and used to check it, as well:site, or {plate: list}. Empty draws ops_flatfield_holdout_n fields, the same number per well. Default None. Alpha.",
+      "source_sha256": "1d43c4cc385f8cc17a09e610243f7944f6d6edcfe0ae992c5fdfedcb27babc45",
+      "translation": "Champs exclus de la carte et utilisés pour la vérifier, sous la forme well:site, ou {plate: list}. Vide, ops_flatfield_holdout_n champs sont tirés, le même nombre par puits. Valeur par défaut : None. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_lookup",
+      "source": "How the map is read at field pixels, recorded with it. 'block_centre' puts each map cell at the centre of the block it was measured on. 'zoom_endpoints' stretches the map to the field edges, which places corner cells up to 8 px too far out; maps built before this option are read that way. Default 'block_centre'. Alpha.",
+      "source_sha256": "af49a097d802eeb4371e775d5b9895fc3c0c3a3288714aa75b769669c962ae09",
+      "translation": "Comment la carte est lue aux pixels du champ, enregistré avec elle. 'block_centre' place chaque cellule de carte au centre du bloc sur lequel elle a été mesurée. 'zoom_endpoints' étire la carte jusqu’aux bords du champ, ce qui place les cellules des coins jusqu’à 8 px trop loin vers l’extérieur ; les cartes construites avant cette option sont lues ainsi. Valeur par défaut : 'block_centre'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_map_grid",
+      "source": "Where the fit is evaluated. 'block_centre' at each cell's centre. 'lookup' at the positions the zoom lookup reads, which rebuilds the reference maps byte for byte. Default 'block_centre'. Alpha.",
+      "source_sha256": "52139d695c001638625a4493abbec878349c744d9bc415eacf6bf98f0be9e0dc",
+      "translation": "Où l’ajustement est évalué. 'block_centre' : au centre de chaque cellule. 'lookup' : aux positions que lit la lecture par zoom, ce qui reconstruit les cartes de référence octet pour octet. Valeur par défaut : 'block_centre'. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_seed",
+      "source": "Seed of the held-out field draw; another seed holds out other fields and so builds a slightly different map. Default 0. Alpha.",
+      "source_sha256": "7226edbb48070c9f7d160ca240865a49561684344f1ea745fc681a06ecfe0d9e",
+      "translation": "Graine du tirage des champs mis de côté ; une autre graine met d’autres champs de côté et construit donc une carte légèrement différente. Valeur par défaut : 0. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_profile_cell_state",
+      "source": "Which cells the profile phase profiles. 'interphase_rule' drops the cells the stored DNA rule calls mitotic, as before. 'interphase_classifier' and 'mitotic_classifier' use the trained classifier of ops_mitotic_model; 'all' keeps every cell. A list runs the whole recipe once per state, writing genes_<state>.parquet, guides_<state>.parquet and metrics per state. Default None ('interphase_rule'). Alpha.",
+      "source_sha256": "c726e218134fbdbc42c3d35f787fbc5b9d029360a7d7abac9356bd231391f0e2",
+      "translation": "Les cellules que profile la phase de profil. 'interphase_rule' écarte les cellules que la règle DNA enregistrée déclare mitotiques, comme auparavant. 'interphase_classifier' et 'mitotic_classifier' utilisent le classifieur entraîné de ops_mitotic_model ; 'all' conserve toutes les cellules. Une liste exécute la recette complète une fois par état, en écrivant genes_<state>.parquet, guides_<state>.parquet et les métriques par état. Valeur par défaut : None ('interphase_rule'). Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_scoring_min_complex",
+      "source": "REPORT-half CORUM complexes with fewer shared genes are not scored. Higher keeps only large complexes, which are easier to retrieve but fewer. Default 3. Alpha.",
+      "source_sha256": "05fc3bdd9a42d01228ff757e19a877ad775fe3987132baeb5f439d82ec06a2da",
+      "translation": "Les complexes CORUM de la moitié REPORT comptant moins de gènes communs ne sont pas scorés. Une valeur plus élevée ne garde que les grands complexes, plus faciles à retrouver mais moins nombreux. Valeur par défaut : 3. Alpha.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

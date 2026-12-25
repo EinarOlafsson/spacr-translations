@@ -194,20 +194,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_maps",
-      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
-      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
-      "translation": "La carpeta que contiene los mapas de campo plano de la placa, flat_info.json y un flat_*_<channel>.npy por canal. Si se deja vacío, se usa la carpeta flatfield de dst_root, que llena la fase ph_flatfield. Los mapas nunca se sobrescriben. Valor predeterminado: None. Alfa."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ownership",
-      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
-      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
-      "translation": "Qué copia de una célula captada en dos campos solapados se conserva. 'closer_match' conserva la coincidencia de secuenciación más cercana, como antes de spaCR 1.5.1.8; a menudo es la copia cortada por el borde del campo. 'a1b' conserva la copia del campo en el que el núcleo de secuenciación queda más hacia el interior, y 'a1', aquella en la que lo hace el núcleo de fenotipo. Ambas excluyen además las células que tocan el borde de un campo, lo que requiere la fase ph_masks. Valor predeterminado: 'closer_match'. Alfa."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_funk_features",
       "source": "Also measure Funk et al. 2022's features: the mass displacement of every channel and the correlation of every channel pair in the nucleus and the cell, and the form factor of both, as their OpticalPooledScreens code defines them. Adds about 30 columns. Default False. Alpha.",
       "source_sha256": "a47143b0d938104b509ba1b533a1820bf5053c5cab13b47e065fd658b11c76a5",
@@ -240,20 +226,6 @@
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",
       "translation": "(Obsoleto) Tamaño mínimo del núcleo en píxeles^2 aplicado durante measure_crop: las etiquetas más pequeñas se borran de la máscara de núcleos antes de medir cualquier característica, de modo que nunca llegan a la base de datos. 0 o None lo desactiva. Valor predeterminado: 2000, para 40-60x; con pixel_size_um o magnification definido, el valor predeterminado es el área de un disco cuyo diámetro es un quinto del diámetro nuclear que espera Mask (113 px a 20x, 30 px a 0.325 um/px). Un campo que pierde más de la mitad de sus núcleos muestra una advertencia. Es preferible una fila 'area' para nucleus en object_filters, que filtra en el momento de la segmentación."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pixel_size_um",
-      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
-      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
-      "translation": "Tamaño de píxel de la imagen en micrómetros por píxel, por ejemplo 0.325 para un píxel de cámara de 6.5 um detrás de un objetivo de 20x. Cuando está definido, un cell_diameter, nucleus_diameter o pathogen_diameter vacío es el tamaño típico del objeto dividido por el tamaño de píxel (células de 18 um, núcleos de 10 um, patógenos de 6.5 um: 55, 31 y 20 px a 0.325 um/px), con límites de área de diameter^2/4 a diameter^2*10, y Measure ajusta a escala los valores predeterminados de cell_min_size, nucleus_min_size y pathogen_min_size. Un diámetro que usted escribe se usa tal cual. None usa el valor predeterminado según el aumento (120 y 60 px a 20x). Valor predeterminado: None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_division_analysis",
-      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
-      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
-      "translation": "Tras el seguimiento, examina qué hacen las células seguidas antes de dividirse. Cada división se alinea en su último fotograma antes de que aparezcan las hijas, y la forma, la intensidad y el movimiento se comparan con células de control de la misma película que no están a punto de dividirse (mismo tiempo, tamaño inicial similar, ninguna división en la ventana ni justo después). Las mismas células, alineadas en un tiempo anterior aleatorio, son un segundo control que no debería mostrar nada. Escribe tamaños del efecto (Hedges' g, intervalos bootstrap del 95%), trayectorias, el control del tamaño y tres figuras en tracks/division/<tracks file>/. Valor predeterminado: False."
     }
   ],
   "retired_records": [
@@ -272,6 +244,38 @@
       "source_sha256": "e75f2dc63492af1b3ba91227d3bf27b0659a499b8a36324b7f816d9987b5d5ee",
       "translation": "Corrige la iluminación desigual de los campos de fenotipo. 'none' mide los píxeles tal como se adquirieron. 'analytic' corrige las características de intensidad medidas a partir de la ganancia media de campo plano de cada célula (fase ph_masks), en aproximadamente un minuto por placa. 'exact' divide cada píxel antes de medir, por lo que vuelve a necesitar las imágenes sin procesar. Valor predeterminado: 'none'. Alfa.",
       "retired": "English source changed at settings version 952"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_maps",
+      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
+      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
+      "translation": "La carpeta que contiene los mapas de campo plano de la placa, flat_info.json y un flat_*_<channel>.npy por canal. Si se deja vacío, se usa la carpeta flatfield de dst_root, que llena la fase ph_flatfield. Los mapas nunca se sobrescriben. Valor predeterminado: None. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ownership",
+      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
+      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
+      "translation": "Qué copia de una célula captada en dos campos solapados se conserva. 'closer_match' conserva la coincidencia de secuenciación más cercana, como antes de spaCR 1.5.1.8; a menudo es la copia cortada por el borde del campo. 'a1b' conserva la copia del campo en el que el núcleo de secuenciación queda más hacia el interior, y 'a1', aquella en la que lo hace el núcleo de fenotipo. Ambas excluyen además las células que tocan el borde de un campo, lo que requiere la fase ph_masks. Valor predeterminado: 'closer_match'. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pixel_size_um",
+      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
+      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
+      "translation": "Tamaño de píxel de la imagen en micrómetros por píxel, por ejemplo 0.325 para un píxel de cámara de 6.5 um detrás de un objetivo de 20x. Cuando está definido, un cell_diameter, nucleus_diameter o pathogen_diameter vacío es el tamaño típico del objeto dividido por el tamaño de píxel (células de 18 um, núcleos de 10 um, patógenos de 6.5 um: 55, 31 y 20 px a 0.325 um/px), con límites de área de diameter^2/4 a diameter^2*10, y Measure ajusta a escala los valores predeterminados de cell_min_size, nucleus_min_size y pathogen_min_size. Un diámetro que usted escribe se usa tal cual. None usa el valor predeterminado según el aumento (120 y 60 px a 20x). Valor predeterminado: None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "timelapse_division_analysis",
+      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
+      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
+      "translation": "Tras el seguimiento, examina qué hacen las células seguidas antes de dividirse. Cada división se alinea en su último fotograma antes de que aparezcan las hijas, y la forma, la intensidad y el movimiento se comparan con células de control de la misma película que no están a punto de dividirse (mismo tiempo, tamaño inicial similar, ninguna división en la ventana ni justo después). Las mismas células, alineadas en un tiempo anterior aleatorio, son un segundo control que no debería mostrar nada. Escribe tamaños del efecto (Hedges' g, intervalos bootstrap del 95%), trayectorias, el control del tamaño y tres figuras en tracks/division/<tracks file>/. Valor predeterminado: False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

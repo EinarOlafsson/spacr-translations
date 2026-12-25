@@ -163,20 +163,6 @@
       "translation": "用于阈值处理的预通透通道逐对象统计量。由于染色位于寄生虫表面，对象平均值会用完整面积稀释边缘信号，因此表面染色相当时，较大的寄生虫可能被判为比较小的寄生虫更暗。使用边缘像素强度的百分位数可减小这种与大小相关的偏差。默认值为 'mean'。Invasion 以 'auto' 开始：若存在 periphery_95 则选择它，否则选择 percentile_95；只有在前两者都不可用时才会在警告后使用 mean。"
     },
     {
-      "key": "loss_type",
-      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
-      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
-      "table": "setting_tooltips",
-      "translation": "用于训练分类器的损失。对于包含两个或更多类别的输出头：'focal_loss'（降低简单样本的权重）、'cross_entropy'、'label_smoothing'（epsilon 0.1）、'ce_weighted'（按类别频率倒数加权）、'logit_adjust_ce' 和 'asl'。'binary_cross_entropy_with_logits' 仅适用于单 logit 输出头，否则会引发错误。类别不平衡时请使用加权损失或焦点损失。默认值为 'focal_loss'。Merged Classifier 以 'auto' 开始；多分类输出头会将其解析为 cross_entropy，单 logit 输出头会将其解析为 binary_cross_entropy_with_logits。"
-    },
-    {
-      "key": "masks",
-      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
-      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
-      "table": "setting_tooltips",
-      "translation": "对每个已配置的对象通道（细胞、细胞核、病原体、细胞器）运行 Cellpose 分割，并将标签堆栈写入 masks/<object>_mask_stack。False 仅执行预处理，生成不含标签掩膜的归一化数组；因此后续测量需要再执行分割步骤。默认值为 True。"
-    },
-    {
       "key": "max_bins",
       "source": "Maximum number of area bins in the endodyogeny histogram. None derives the bin count from the data range and min_area_bin; an integer truncates the range so that the largest objects are pooled into the final bin. Set an integer when plates with different size ranges must share one axis. Default None.",
       "source_sha256": "ef02792160d80d6e99c0d9a3c3fce82e109bd87eab3a6a6033a4648e6a95f287",
@@ -280,20 +266,6 @@
       "source_sha256": "3938583f6ab25894d9770ea935b0b8f23c55134946846c750224d663be69b37b",
       "table": "setting_tooltips",
       "translation": "输出解析后的设置表、每种对象类型的通道和模型选择、每个表的行数，以及每次筛选后的对象数。此项只增加控制台输出；可启用它来确定哪个阶段产生了异常的对象数。对于 mask、UMAP、筛选分析、条形码映射和 Cellpose 训练，默认值为 True；对于 measure、绘图辅助函数和回归，默认值为 False。Invasion 和 Replication 也默认禁用详细控制台输出。"
-    },
-    {
-      "key": "Automatic pass/fail checks on the finished masks — object counts, size and split ratios, border and foreground fractions, and how much of a plate may fail before the run is called off. Tighten them once you know what a good field looks like; loosen them when an unusual but legitimate plate keeps being rejected.",
-      "source": "Automatic pass/fail checks on the finished masks — object counts, size and split ratios, border and foreground fractions, and how much of a plate may fail before the run is called off. Tighten them once you know what a good field looks like; loosen them when an unusual but legitimate plate keeps being rejected.",
-      "source_sha256": "e7ecfd417dadc60b279fa5cb5d0582e3522598d7c1f06a7b3e93c8051e7c5bd5",
-      "table": "categories",
-      "translation": "对完成的掩膜自动执行通过/失败检查，包括对象数、大小与分割比、边界与前景比例，以及微孔板中允许失败的最大比例，超过后将中止运行。了解良好视野的特征后可收紧这些标准；当特殊但有效的微孔板持续被拒绝时可放宽标准。"
-    },
-    {
-      "key": "How the nucleus mask is found — model, expected diameter, probability and flow thresholds; the channel preprocessing and the size filters are under Advanced settings. Nuclei are the easiest object to get right, so they are a good place to check the channel assignment.",
-      "source": "How the nucleus mask is found — model, expected diameter, probability and flow thresholds; the channel preprocessing and the size filters are under Advanced settings. Nuclei are the easiest object to get right, so they are a good place to check the channel assignment.",
-      "source_sha256": "bacc4a4b44563f4108b6a1b6fbcfb7307845ed184267e0ae2b243fa4879cfcee",
-      "table": "categories",
-      "translation": "细胞核掩膜的确定方式，包括模型、预期直径、概率阈值和流场阈值；通道预处理与大小筛选位于“高级设置”中。细胞核通常最容易正确分割，因此适合首先用来检查通道分配。"
     },
     {
       "key": "How the pathogen mask is found — model, expected diameter, probability and flow thresholds; the channel preprocessing and the size filters are under Advanced settings. Tightly packed parasites fusing into one object are the usual reason to come here.",
@@ -631,6 +603,38 @@
       "table": "setting_tooltips",
       "translation": "启用 normalize_input 时，加载器使用的均值和标准差。'symmetric' 使用 spaCR 以往的 0.5/0.5 约定（Inception 和 TF-Slim），将 [0,1] 映射到 [-1,1]。'imagenet' 和 'clip' 使用各自预训练骨干网络对应的统计量。'dataset' 从当前数据估计每个通道的统计量，可能适合强度分布不同于照片的荧光图像。'custom' 使用 input_mean 和 input_std。默认值为 'symmetric'。",
       "retired": "2026-11-07: the English tooltip was rewritten on the integrate-1107 branch (items 772 and the replication report); its successor is reviewed in 2026-11-07-integrate-1107-ai-review.json."
+    },
+    {
+      "key": "loss_type",
+      "source": "Loss used to train the classifier. For a head with two or more classes: 'focal_loss' (down-weights easy examples), 'cross_entropy', 'label_smoothing' (epsilon 0.1), 'ce_weighted' (inverse-frequency class weights), 'logit_adjust_ce' and 'asl'. 'binary_cross_entropy_with_logits' is valid only for a single-logit head and raises otherwise. Use a weighted or focal loss for imbalanced classes. Default 'focal_loss'. Merged Classifier starts at 'auto', which resolves to cross_entropy for a multi-class head and binary_cross_entropy_with_logits for a single-logit head.",
+      "source_sha256": "c2166eb0e164fb417972dedd6e52ab0e33cfab0552ebe4b059a0d4a648790aba",
+      "table": "setting_tooltips",
+      "translation": "用于训练分类器的损失。对于包含两个或更多类别的输出头：'focal_loss'（降低简单样本的权重）、'cross_entropy'、'label_smoothing'（epsilon 0.1）、'ce_weighted'（按类别频率倒数加权）、'logit_adjust_ce' 和 'asl'。'binary_cross_entropy_with_logits' 仅适用于单 logit 输出头，否则会引发错误。类别不平衡时请使用加权损失或焦点损失。默认值为 'focal_loss'。Merged Classifier 以 'auto' 开始；多分类输出头会将其解析为 cross_entropy，单 logit 输出头会将其解析为 binary_cross_entropy_with_logits。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "masks",
+      "source": "Run Cellpose segmentation for every configured object channel (cell, nucleus, pathogen, organelle) and write label stacks to masks/<object>_mask_stack. False performs preprocessing only, producing normalized arrays without label masks; downstream measurement therefore requires a subsequent segmentation step. Default True.",
+      "source_sha256": "cb48ad2949b4e4fa81a3740493c8571763e4d1aeacdf4fbf3ca5a3a661e1144b",
+      "table": "setting_tooltips",
+      "translation": "对每个已配置的对象通道（细胞、细胞核、病原体、细胞器）运行 Cellpose 分割，并将标签堆栈写入 masks/<object>_mask_stack。False 仅执行预处理，生成不含标签掩膜的归一化数组；因此后续测量需要再执行分割步骤。默认值为 True。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "Automatic pass/fail checks on the finished masks — object counts, size and split ratios, border and foreground fractions, and how much of a plate may fail before the run is called off. Tighten them once you know what a good field looks like; loosen them when an unusual but legitimate plate keeps being rejected.",
+      "source": "Automatic pass/fail checks on the finished masks — object counts, size and split ratios, border and foreground fractions, and how much of a plate may fail before the run is called off. Tighten them once you know what a good field looks like; loosen them when an unusual but legitimate plate keeps being rejected.",
+      "source_sha256": "e7ecfd417dadc60b279fa5cb5d0582e3522598d7c1f06a7b3e93c8051e7c5bd5",
+      "table": "categories",
+      "translation": "对完成的掩膜自动执行通过/失败检查，包括对象数、大小与分割比、边界与前景比例，以及微孔板中允许失败的最大比例，超过后将中止运行。了解良好视野的特征后可收紧这些标准；当特殊但有效的微孔板持续被拒绝时可放宽标准。",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
+    },
+    {
+      "key": "How the nucleus mask is found — model, expected diameter, probability and flow thresholds; the channel preprocessing and the size filters are under Advanced settings. Nuclei are the easiest object to get right, so they are a good place to check the channel assignment.",
+      "source": "How the nucleus mask is found — model, expected diameter, probability and flow thresholds; the channel preprocessing and the size filters are under Advanced settings. Nuclei are the easiest object to get right, so they are a good place to check the channel assignment.",
+      "source_sha256": "bacc4a4b44563f4108b6a1b6fbcfb7307845ed184267e0ae2b243fa4879cfcee",
+      "table": "categories",
+      "translation": "细胞核掩膜的确定方式，包括模型、预期直径、概率阈值和流场阈值；通道预处理与大小筛选位于“高级设置”中。细胞核通常最容易正确分割，因此适合首先用来检查通道分配。",
+      "retired": "2026-12-24: the English source or its key left the runtime inventory (train 1617)."
     }
   ],
   "review_notes": {

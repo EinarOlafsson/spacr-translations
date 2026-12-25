@@ -51,55 +51,6 @@
       "translation": "OPS 그리드: 타일"
     },
     {
-      "key": "ops_grid_n_tiles",
-      "source": "How many tiles the grid search picks. More tiles give steadier pooled rates and take longer, since each tile's spots are found once and every grid point is scored on every tile. Empty picks 8. Default None. Alpha.",
-      "source_sha256": "aa06d336264a6395e16ddf7e28e65ff6e77273fd2c627e34a15e0a599492c51b",
-      "table": "setting_tooltips",
-      "translation": "그리드 탐색이 고르는 타일 수. 타일이 많을수록 합산 비율이 안정되지만 시간이 더 걸립니다. 각 타일의 스팟은 한 번 찾고 모든 그리드 지점을 모든 타일에서 평가하기 때문입니다. 비워 두면 8개를 고릅니다. 기본값 None. 알파."
-    },
-    {
-      "key": "ops_grid_params",
-      "source": "The grid: each setting with the values to try, as ops_read_threshold=40,80,160; ops_read_mode=log,raw. It can vary ops_read_threshold, ops_read_mode, ops_prefix_min_read_quality, ops_prefix_max_distance, ops_quality_min_reads, ops_prefix_crosstalk, ops_call_sort (none is the decode's own rule) and ops_read_compartment; every other setting stays at the default point, which with per-well tuning is each well's own choice. Empty scores the default point alone. Default None. Alpha.",
-      "source_sha256": "05b93d42d3a5338b3be324360e706f603a9e34d2d3ba163f13f5ed7802a0e87c",
-      "table": "setting_tooltips",
-      "translation": "그리드: 시험할 값과 함께 적은 각 설정이며, 예를 들어 ops_read_threshold=40,80,160; ops_read_mode=log,raw 형식입니다. ops_read_threshold, ops_read_mode, ops_prefix_min_read_quality, ops_prefix_max_distance, ops_quality_min_reads, ops_prefix_crosstalk, ops_call_sort(none은 디코딩 자체의 규칙), ops_read_compartment를 바꿀 수 있으며, 다른 모든 설정은 기본 지점에 머무릅니다. 웰별 조정에서는 기본 지점이 각 웰 자체의 선택입니다. 비워 두면 기본 지점만 평가합니다. 기본값 None. 알파."
-    },
-    {
-      "key": "ops_grid_run_id",
-      "source": "The grid search run whose point was applied to these settings; written by Apply to settings, with the tiles and seed. Default None. Alpha.",
-      "source_sha256": "ea138affb070b048b3068c584ee5c33a9e14b72a847c0277c48765e9ada8828f",
-      "table": "setting_tooltips",
-      "translation": "이 설정에 지점이 적용된 그리드 탐색 실행으로, Apply to settings가 타일 및 시드와 함께 기록합니다. 기본값 None. 알파."
-    },
-    {
-      "key": "ops_grid_search",
-      "source": "Before a full spacer-prefix run, score a grid of spot and decode settings on a few representative tiles instead of decoding the plate. Each grid point reports, per tile and pooled, the spots, the read mapping rate, the cells assigned to a guide, the decoy FDR and the barcode-shuffle call rate, with its time. The table, a plot of yield against the shuffle rate and the Pareto front go to ops_grid_<run id>.csv beside the settings. Default False. Alpha.",
-      "source_sha256": "86d0d34a9d0d08ba034acda72635196c6ca274561a2936b0ac66aa0fcfc7ae91",
-      "table": "setting_tooltips",
-      "translation": "전체 스페이서 접두사 실행 전에, 플레이트를 디코딩하는 대신 대표 타일 몇 개에서 스팟 및 디코딩 설정의 그리드를 평가합니다. 각 그리드 지점은 타일별 및 합산으로 스팟, 리드 매핑률, 가이드에 배정된 세포, 디코이 FDR, 바코드 셔플 호출률을 소요 시간과 함께 보고합니다. 표, 셔플률 대비 수율 그래프와 파레토 전선은 설정 옆의 ops_grid_<run id>.csv로 저장됩니다. 기본값 False. 알파."
-    },
-    {
-      "key": "ops_grid_seed",
-      "source": "The random seed of the grid search's tile pick. Empty is 0. Default None. Alpha.",
-      "source_sha256": "8a5480980ebde39549f438fb1720e7e2a0fe31e0efccc8f0d73357f9c8666b52",
-      "table": "setting_tooltips",
-      "translation": "그리드 탐색 타일 선택의 난수 시드. 비워 두면 0입니다. 기본값 None. 알파."
-    },
-    {
-      "key": "ops_grid_tile_mode",
-      "source": "How the grid search picks its tiles: stratified (the wells in turn, a seeded random site of each), edge_centre (in each well, alternately the site furthest from and nearest to the well's centre) or user (the tiles in ops_grid_tiles). Empty is stratified. Default None. Alpha.",
-      "source_sha256": "de483714b7c73a411228b856cfad8db472f6888188671b19892c44d9875c6865",
-      "table": "setting_tooltips",
-      "translation": "그리드 탐색이 타일을 고르는 방식: stratified(웰을 차례로 돌며 각 웰에서 시드를 둔 무작위 사이트 하나), edge_centre(각 웰에서 웰 중심에서 가장 먼 사이트와 가장 가까운 사이트를 번갈아), user(ops_grid_tiles의 타일). 비워 두면 stratified입니다. 기본값 None. 알파."
-    },
-    {
-      "key": "ops_grid_tiles",
-      "source": "The grid search's tiles, as plate:well:site, comma-separated (W1:29 or 29 when the layout has one plate or well). Applying a grid point saves the tiles it used here, so the grid can be run again on the same tiles. Empty picks them with ops_grid_tile_mode. Default None. Alpha.",
-      "source_sha256": "239d30335d5431097b60f09f02b33ba47f3db84db1f7b1139cbfa1c58406ac37",
-      "table": "setting_tooltips",
-      "translation": "그리드 탐색의 타일로, plate:well:site 형식이며 쉼표로 구분합니다(레이아웃에 플레이트나 웰이 하나뿐이면 W1:29 또는 29). 그리드 지점을 적용하면 사용한 타일이 여기에 저장되어 같은 타일에서 그리드를 다시 실행할 수 있습니다. 비워 두면 ops_grid_tile_mode로 고릅니다. 기본값 None. 알파."
-    },
-    {
       "key": "Applied point {point} of grid {run_id}.",
       "source": "Applied point {point} of grid {run_id}.",
       "source_sha256": "dda8d312dfd8cab94e5d33ee369614bed3bcf4b2f7c28cf139b9c434b6e6c392",
@@ -262,5 +213,63 @@
     }
   ],
   "review_kind": "Claude AI translation and review (Claude Opus 5.5). No human or native-speaker signoff.",
-  "schema": 1
+  "schema": 1,
+  "retired_records": [
+    {
+      "key": "ops_grid_n_tiles",
+      "source": "How many tiles the grid search picks. More tiles give steadier pooled rates and take longer, since each tile's spots are found once and every grid point is scored on every tile. Empty picks 8. Default None. Alpha.",
+      "source_sha256": "aa06d336264a6395e16ddf7e28e65ff6e77273fd2c627e34a15e0a599492c51b",
+      "table": "setting_tooltips",
+      "translation": "그리드 탐색이 고르는 타일 수. 타일이 많을수록 합산 비율이 안정되지만 시간이 더 걸립니다. 각 타일의 스팟은 한 번 찾고 모든 그리드 지점을 모든 타일에서 평가하기 때문입니다. 비워 두면 8개를 고릅니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_params",
+      "source": "The grid: each setting with the values to try, as ops_read_threshold=40,80,160; ops_read_mode=log,raw. It can vary ops_read_threshold, ops_read_mode, ops_prefix_min_read_quality, ops_prefix_max_distance, ops_quality_min_reads, ops_prefix_crosstalk, ops_call_sort (none is the decode's own rule) and ops_read_compartment; every other setting stays at the default point, which with per-well tuning is each well's own choice. Empty scores the default point alone. Default None. Alpha.",
+      "source_sha256": "05b93d42d3a5338b3be324360e706f603a9e34d2d3ba163f13f5ed7802a0e87c",
+      "table": "setting_tooltips",
+      "translation": "그리드: 시험할 값과 함께 적은 각 설정이며, 예를 들어 ops_read_threshold=40,80,160; ops_read_mode=log,raw 형식입니다. ops_read_threshold, ops_read_mode, ops_prefix_min_read_quality, ops_prefix_max_distance, ops_quality_min_reads, ops_prefix_crosstalk, ops_call_sort(none은 디코딩 자체의 규칙), ops_read_compartment를 바꿀 수 있으며, 다른 모든 설정은 기본 지점에 머무릅니다. 웰별 조정에서는 기본 지점이 각 웰 자체의 선택입니다. 비워 두면 기본 지점만 평가합니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_run_id",
+      "source": "The grid search run whose point was applied to these settings; written by Apply to settings, with the tiles and seed. Default None. Alpha.",
+      "source_sha256": "ea138affb070b048b3068c584ee5c33a9e14b72a847c0277c48765e9ada8828f",
+      "table": "setting_tooltips",
+      "translation": "이 설정에 지점이 적용된 그리드 탐색 실행으로, Apply to settings가 타일 및 시드와 함께 기록합니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_search",
+      "source": "Before a full spacer-prefix run, score a grid of spot and decode settings on a few representative tiles instead of decoding the plate. Each grid point reports, per tile and pooled, the spots, the read mapping rate, the cells assigned to a guide, the decoy FDR and the barcode-shuffle call rate, with its time. The table, a plot of yield against the shuffle rate and the Pareto front go to ops_grid_<run id>.csv beside the settings. Default False. Alpha.",
+      "source_sha256": "86d0d34a9d0d08ba034acda72635196c6ca274561a2936b0ac66aa0fcfc7ae91",
+      "table": "setting_tooltips",
+      "translation": "전체 스페이서 접두사 실행 전에, 플레이트를 디코딩하는 대신 대표 타일 몇 개에서 스팟 및 디코딩 설정의 그리드를 평가합니다. 각 그리드 지점은 타일별 및 합산으로 스팟, 리드 매핑률, 가이드에 배정된 세포, 디코이 FDR, 바코드 셔플 호출률을 소요 시간과 함께 보고합니다. 표, 셔플률 대비 수율 그래프와 파레토 전선은 설정 옆의 ops_grid_<run id>.csv로 저장됩니다. 기본값 False. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_seed",
+      "source": "The random seed of the grid search's tile pick. Empty is 0. Default None. Alpha.",
+      "source_sha256": "8a5480980ebde39549f438fb1720e7e2a0fe31e0efccc8f0d73357f9c8666b52",
+      "table": "setting_tooltips",
+      "translation": "그리드 탐색 타일 선택의 난수 시드. 비워 두면 0입니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_tile_mode",
+      "source": "How the grid search picks its tiles: stratified (the wells in turn, a seeded random site of each), edge_centre (in each well, alternately the site furthest from and nearest to the well's centre) or user (the tiles in ops_grid_tiles). Empty is stratified. Default None. Alpha.",
+      "source_sha256": "de483714b7c73a411228b856cfad8db472f6888188671b19892c44d9875c6865",
+      "table": "setting_tooltips",
+      "translation": "그리드 탐색이 타일을 고르는 방식: stratified(웰을 차례로 돌며 각 웰에서 시드를 둔 무작위 사이트 하나), edge_centre(각 웰에서 웰 중심에서 가장 먼 사이트와 가장 가까운 사이트를 번갈아), user(ops_grid_tiles의 타일). 비워 두면 stratified입니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "key": "ops_grid_tiles",
+      "source": "The grid search's tiles, as plate:well:site, comma-separated (W1:29 or 29 when the layout has one plate or well). Applying a grid point saves the tiles it used here, so the grid can be run again on the same tiles. Empty picks them with ops_grid_tile_mode. Default None. Alpha.",
+      "source_sha256": "239d30335d5431097b60f09f02b33ba47f3db84db1f7b1139cbfa1c58406ac37",
+      "table": "setting_tooltips",
+      "translation": "그리드 탐색의 타일로, plate:well:site 형식이며 쉼표로 구분합니다(레이아웃에 플레이트나 웰이 하나뿐이면 W1:29 또는 29). 그리드 지점을 적용하면 사용한 타일이 여기에 저장되어 같은 타일에서 그리드를 다시 실행할 수 있습니다. 비워 두면 ops_grid_tile_mode로 고릅니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    }
+  ]
 }

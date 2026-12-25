@@ -187,20 +187,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_maps",
-      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
-      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
-      "translation": "플레이트의 평탄 필드 맵, flat_info.json, 채널마다 flat_*_<channel>.npy 하나를 담은 폴더입니다. 비워 두면 dst_root의 flatfield 폴더를 사용하며, ph_flatfield 단계가 이 폴더를 채웁니다. 맵은 절대 덮어쓰지 않습니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ownership",
-      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
-      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
-      "translation": "겹치는 두 시야에서 촬영된 세포의 어느 사본을 남길지 정합니다. 'closer_match'는 spaCR 1.5.1.8 이전처럼 더 가까운 시퀀싱 일치를 남기며, 이는 흔히 시야 가장자리에 잘린 사본입니다. 'a1b'는 시퀀싱 핵이 가장 깊이 놓인 시야의 사본을, 'a1'은 표현형 핵이 가장 깊이 놓인 시야의 사본을 남깁니다. 둘 다 시야 가장자리에 닿은 세포도 제외하며, 이를 위해 ph_masks 단계가 필요합니다. 기본값 'closer_match'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_funk_features",
       "source": "Also measure Funk et al. 2022's features: the mass displacement of every channel and the correlation of every channel pair in the nucleus and the cell, and the form factor of both, as their OpticalPooledScreens code defines them. Adds about 30 columns. Default False. Alpha.",
       "source_sha256": "a47143b0d938104b509ba1b533a1820bf5053c5cab13b47e065fd658b11c76a5",
@@ -233,20 +219,6 @@
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",
       "translation": "(사용 중단) measure_crop 중 적용하는 최소 핵 크기(픽셀^2)입니다. 이보다 작은 라벨은 어떤 특징도 측정하기 전에 핵 마스크에서 지워지므로 데이터베이스에 도달하지 않습니다. 0 또는 None이면 비활성화됩니다. 기본값 2000은 40-60x용입니다. pixel_size_um 또는 magnification을 설정하면 기본값은 Mask가 예상하는 핵 지름의 5분의 1을 지름으로 하는 원판의 면적입니다(20x에서 113 px, 0.325 um/px에서 30 px). 핵의 절반 넘게 잃은 시야는 경고를 출력합니다. 분할 시점에 필터링하는 object_filters의 nucleus에 대한 'area' 행을 사용하는 것이 좋습니다."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pixel_size_um",
-      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
-      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
-      "translation": "픽셀당 마이크로미터 단위의 이미지 픽셀 크기로, 예를 들어 0.325는 6.5 um 카메라 픽셀과 20x 대물렌즈에 해당합니다. 설정하면 빈 cell_diameter, nucleus_diameter 또는 pathogen_diameter 는 전형적인 객체 크기를 픽셀 크기로 나눈 값이 되고(세포 18 um, 핵 10 um, 병원체 6.5 um: 55, 31, 20 px, 0.325 um/px 기준), 면적 한계는 diameter^2/4에서 diameter^2*10까지이며, Measure는 cell_min_size, nucleus_min_size, pathogen_min_size의 기본값을 조정합니다. 직접 입력한 지름은 그대로 사용됩니다. None 이면 배율 기본값(120 및 60 px, 20x 기준)을 사용합니다. 기본값 None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_division_analysis",
-      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
-      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
-      "translation": "추적 후, 추적된 세포가 분열하기 전에 무엇을 하는지 살펴봅니다. 각 분열을 딸세포가 나타나기 직전의 마지막 프레임에 정렬하고, 모양, 강도, 운동을 같은 영상에서 곧 분열하지 않을 대조군 세포와 비교합니다(같은 시점, 비슷한 시작 크기, 창 안이나 직후에 분열 없음). 같은 세포를 무작위의 더 이른 시점에 정렬한 것이 두 번째 대조군이며, 여기서는 아무 효과도 나타나지 않아야 합니다. 효과 크기(Hedges' g, 부트스트랩 95% 구간), 궤적, 크기 조절과 그림 세 개를 tracks/division/<tracks file>/ 에 기록합니다. 기본값 False."
     }
   ],
   "retired_records": [
@@ -265,6 +237,38 @@
       "source_sha256": "e75f2dc63492af1b3ba91227d3bf27b0659a499b8a36324b7f816d9987b5d5ee",
       "translation": "표현형 시야의 불균일한 조명을 보정합니다. 'none'은 획득한 그대로의 픽셀을 측정합니다. 'analytic'은 각 세포의 평균 평탄 필드 이득(ph_masks 단계)으로 측정된 강도 특징을 보정하며, 플레이트당 약 일 분이 걸립니다. 'exact'는 측정 전에 모든 픽셀을 나누므로 원본 이미지가 다시 필요합니다. 기본값 'none'. 알파.",
       "retired": "English source changed at settings version 952"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_maps",
+      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
+      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
+      "translation": "플레이트의 평탄 필드 맵, flat_info.json, 채널마다 flat_*_<channel>.npy 하나를 담은 폴더입니다. 비워 두면 dst_root의 flatfield 폴더를 사용하며, ph_flatfield 단계가 이 폴더를 채웁니다. 맵은 절대 덮어쓰지 않습니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ownership",
+      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
+      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
+      "translation": "겹치는 두 시야에서 촬영된 세포의 어느 사본을 남길지 정합니다. 'closer_match'는 spaCR 1.5.1.8 이전처럼 더 가까운 시퀀싱 일치를 남기며, 이는 흔히 시야 가장자리에 잘린 사본입니다. 'a1b'는 시퀀싱 핵이 가장 깊이 놓인 시야의 사본을, 'a1'은 표현형 핵이 가장 깊이 놓인 시야의 사본을 남깁니다. 둘 다 시야 가장자리에 닿은 세포도 제외하며, 이를 위해 ph_masks 단계가 필요합니다. 기본값 'closer_match'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pixel_size_um",
+      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
+      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
+      "translation": "픽셀당 마이크로미터 단위의 이미지 픽셀 크기로, 예를 들어 0.325는 6.5 um 카메라 픽셀과 20x 대물렌즈에 해당합니다. 설정하면 빈 cell_diameter, nucleus_diameter 또는 pathogen_diameter 는 전형적인 객체 크기를 픽셀 크기로 나눈 값이 되고(세포 18 um, 핵 10 um, 병원체 6.5 um: 55, 31, 20 px, 0.325 um/px 기준), 면적 한계는 diameter^2/4에서 diameter^2*10까지이며, Measure는 cell_min_size, nucleus_min_size, pathogen_min_size의 기본값을 조정합니다. 직접 입력한 지름은 그대로 사용됩니다. None 이면 배율 기본값(120 및 60 px, 20x 기준)을 사용합니다. 기본값 None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "timelapse_division_analysis",
+      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
+      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
+      "translation": "추적 후, 추적된 세포가 분열하기 전에 무엇을 하는지 살펴봅니다. 각 분열을 딸세포가 나타나기 직전의 마지막 프레임에 정렬하고, 모양, 강도, 운동을 같은 영상에서 곧 분열하지 않을 대조군 세포와 비교합니다(같은 시점, 비슷한 시작 크기, 창 안이나 직후에 분열 없음). 같은 세포를 무작위의 더 이른 시점에 정렬한 것이 두 번째 대조군이며, 여기서는 아무 효과도 나타나지 않아야 합니다. 효과 크기(Hedges' g, 부트스트랩 95% 구간), 궤적, 크기 조절과 그림 세 개를 tracks/division/<tracks file>/ 에 기록합니다. 기본값 False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

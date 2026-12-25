@@ -13,13 +13,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "mask_eval_batch_size",
-      "source": "How many 256-pixel tiles Cellpose passes through the network at once in Mask Generation and OPS. 'auto_vram' measures the GPU working memory and resolves the largest tile batch that fits, up to mask_eval_batch_cap, before segmentation. CPU and external backends use at most 8. Use 0 for one tile per resident field, or a positive number to request the tile batch. The tile batch can move a few mask pixels; resume keeps the recorded value. Default 'auto_vram'.",
-      "source_sha256": "0bff4fb4c8c5f03723acb71f4d8faaa0ce94e9d77c6973bdf009a9b051bd8d19",
-      "translation": "掩膜生成和 OPS 中，Cellpose 一次送入网络的 256 像素图块数量。'auto_vram' 会测量 GPU 工作内存，并在分割前确定可容纳的最大图块批量，上限为 mask_eval_batch_cap。CPU 和外部后端最多使用 8。使用 0 表示每个驻留视野对应一个图块，也可用正数指定图块批量。图块批量可能使少量掩膜像素发生变化；恢复运行时保留已记录的值。默认值为 'auto_vram'。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gpu_vram_budget_gb",
       "source": "GPU memory budget in GB for automatic mask batches in Mask Generation and OPS, including resident field arrays and network working memory. Empty uses SPACR_GPU_VRAM_GB when set, then the free card memory. The governor reserves its memory margin and CUDA context and divides the budget among mask workers. Set the same budget to reproduce batch sizes across cards; it can resolve fewer than mask_eval_batch_cap tiles. Default None. Alpha.",
       "source_sha256": "b04491fec06264fe535f4b7258d16ee4cc1fd7a4f842aaf3b3c2eeb4be325edb",
@@ -94,6 +87,16 @@
       "source": "ops_ph_channels {channels} must name {nuclear} and the cell channel {cell}",
       "source_sha256": "15dfbc983a90d0f5f9d02f3f73f6e51a79df0ee9bf1b79920d4151508de6c7fe",
       "translation": "ops_ph_channels {channels} 必须指定 {nuclear} 和细胞通道 {cell}"
+    }
+  ],
+  "retired_records": [
+    {
+      "table": "setting_tooltips",
+      "key": "mask_eval_batch_size",
+      "source": "How many 256-pixel tiles Cellpose passes through the network at once in Mask Generation and OPS. 'auto_vram' measures the GPU working memory and resolves the largest tile batch that fits, up to mask_eval_batch_cap, before segmentation. CPU and external backends use at most 8. Use 0 for one tile per resident field, or a positive number to request the tile batch. The tile batch can move a few mask pixels; resume keeps the recorded value. Default 'auto_vram'.",
+      "source_sha256": "0bff4fb4c8c5f03723acb71f4d8faaa0ce94e9d77c6973bdf009a9b051bd8d19",
+      "translation": "掩膜生成和 OPS 中，Cellpose 一次送入网络的 256 像素图块数量。'auto_vram' 会测量 GPU 工作内存，并在分割前确定可容纳的最大图块批量，上限为 mask_eval_batch_cap。CPU 和外部后端最多使用 8。使用 0 表示每个驻留视野对应一个图块，也可用正数指定图块批量。图块批量可能使少量掩膜像素发生变化；恢复运行时保留已记录的值。默认值为 'auto_vram'。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

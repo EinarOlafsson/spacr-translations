@@ -187,20 +187,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_maps",
-      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
-      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
-      "translation": "प्लेट के फ़्लैट-फ़ील्ड मानचित्रों वाला फ़ोल्डर: flat_info.json और प्रति चैनल एक flat_*_<channel>.npy। खाली होने पर dst_root में flatfield फ़ोल्डर का उपयोग होता है, जिसे ph_flatfield चरण भरता है। मानचित्र कभी अधिलेखित नहीं किए जाते। डिफ़ॉल्ट None। अल्फ़ा।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ownership",
-      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
-      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
-      "translation": "दो परस्पर ढकते फ़ील्ड में इमेज की गई कोशिका की कौन-सी प्रति रखी जाती है। 'closer_match' अधिक निकट सीक्वेंसिंग मिलान रखता है, जैसा spaCR 1.5.1.8 से पहले होता था; यह अक्सर फ़ील्ड के किनारे से कटी प्रति होती है। 'a1b' उस फ़ील्ड की प्रति रखता है जिसमें सीक्वेंसिंग नाभिक सबसे गहराई में है, और 'a1' वह जिसमें फ़ीनोटाइप नाभिक सबसे गहराई में है। दोनों फ़ील्ड के किनारे को छूने वाली कोशिकाओं को भी छोड़ देते हैं, जिसके लिए ph_masks चरण चाहिए। डिफ़ॉल्ट 'closer_match'। अल्फ़ा।"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_funk_features",
       "source": "Also measure Funk et al. 2022's features: the mass displacement of every channel and the correlation of every channel pair in the nucleus and the cell, and the form factor of both, as their OpticalPooledScreens code defines them. Adds about 30 columns. Default False. Alpha.",
       "source_sha256": "a47143b0d938104b509ba1b533a1820bf5053c5cab13b47e065fd658b11c76a5",
@@ -233,20 +219,6 @@
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",
       "translation": "(अप्रचलित) measure_crop के दौरान लागू न्यूनतम नाभिक आकार, पिक्सेल^2 में: इससे छोटे लेबल किसी भी फ़ीचर के मापे जाने से पहले नाभिक मास्क से मिटा दिए जाते हैं, इसलिए वे कभी डेटाबेस तक नहीं पहुँचते। 0 या None इसे बंद करता है। डिफ़ॉल्ट 2000, 40-60x के लिए; pixel_size_um या magnification सेट होने पर डिफ़ॉल्ट एक ऐसी डिस्क का क्षेत्रफल होता है जिसका व्यास Mask के अपेक्षित नाभिक व्यास का पाँचवाँ भाग है (20x पर 113 px, 0.325 um/px पर 30 px)। जिस फ़ील्ड के आधे से अधिक नाभिक हट जाते हैं, वह एक चेतावनी प्रिंट करता है। object_filters में nucleus के लिए 'area' पंक्ति को प्राथमिकता दें, जो सेगमेंटेशन के समय फ़िल्टर करती है।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pixel_size_um",
-      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
-      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
-      "translation": "माइक्रोमीटर प्रति पिक्सेल में छवि का पिक्सेल आकार, उदाहरण के लिए 0.325, जो 6.5 um कैमरा पिक्सेल और 20x ऑब्जेक्टिव के लिए है। सेट होने पर खाली cell_diameter, nucleus_diameter या pathogen_diameter सामान्य वस्तु आकार को पिक्सेल आकार से भाग देकर मिलता है (18 um कोशिकाएँ, 10 um नाभिक, 6.5 um रोगजनक: 55, 31 और 20 px, 0.325 um/px पर), क्षेत्रफल सीमा diameter^2/4 से diameter^2*10 तक होती है, और Measure cell_min_size, nucleus_min_size और pathogen_min_size के डिफ़ॉल्ट मानों को समायोजित करता है। आपका टाइप किया हुआ व्यास जैसा है वैसा ही उपयोग होता है। None आवर्धन का डिफ़ॉल्ट उपयोग करता है (120 और 60 px, 20x पर)। डिफ़ॉल्ट None।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_division_analysis",
-      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
-      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
-      "translation": "ट्रैकिंग के बाद, यह पूछें कि ट्रैक की गई कोशिकाएँ विभाजन से पहले क्या करती हैं। हर विभाजन को संततियों के प्रकट होने से पहले के उसके अंतिम फ़्रेम पर संरेखित किया जाता है, और आकृति, तीव्रता और गति की तुलना उसी मूवी की उन नियंत्रण कोशिकाओं से की जाती है जो विभाजित होने वाली नहीं हैं (वही समय, मिलता-जुलता प्रारंभिक आकार, विंडो में या उसके ठीक बाद कोई विभाजन नहीं)। उन्हीं कोशिकाओं को किसी यादृच्छिक पहले के समय पर संरेखित करना दूसरा नियंत्रण है, जिसमें कुछ भी नहीं दिखना चाहिए। प्रभाव आकार (Hedges' g, बूटस्ट्रैप 95% अंतराल), प्रक्षेप-पथ, आकार नियंत्रण और तीन चित्र tracks/division/<tracks file>/ में लिखता है। डिफ़ॉल्ट False।"
     }
   ],
   "retired_records": [
@@ -265,6 +237,38 @@
       "source_sha256": "e75f2dc63492af1b3ba91227d3bf27b0659a499b8a36324b7f816d9987b5d5ee",
       "translation": "फ़ीनोटाइप फ़ील्ड की असमान प्रदीप्ति को सुधारें। 'none' पिक्सेलों को अधिग्रहित रूप में ही मापता है। 'analytic' मापे गए तीव्रता फ़ीचर को हर कोशिका के माध्य फ़्लैट-फ़ील्ड गेन (चरण ph_masks) से सुधारता है, प्रति प्लेट लगभग एक मिनट में। 'exact' मापने से पहले हर पिक्सेल को विभाजित करता है, इसलिए इसे फिर से कच्ची छवियाँ चाहिए। डिफ़ॉल्ट 'none'। अल्फ़ा।",
       "retired": "English source changed at settings version 952"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_maps",
+      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
+      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
+      "translation": "प्लेट के फ़्लैट-फ़ील्ड मानचित्रों वाला फ़ोल्डर: flat_info.json और प्रति चैनल एक flat_*_<channel>.npy। खाली होने पर dst_root में flatfield फ़ोल्डर का उपयोग होता है, जिसे ph_flatfield चरण भरता है। मानचित्र कभी अधिलेखित नहीं किए जाते। डिफ़ॉल्ट None। अल्फ़ा।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ownership",
+      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
+      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
+      "translation": "दो परस्पर ढकते फ़ील्ड में इमेज की गई कोशिका की कौन-सी प्रति रखी जाती है। 'closer_match' अधिक निकट सीक्वेंसिंग मिलान रखता है, जैसा spaCR 1.5.1.8 से पहले होता था; यह अक्सर फ़ील्ड के किनारे से कटी प्रति होती है। 'a1b' उस फ़ील्ड की प्रति रखता है जिसमें सीक्वेंसिंग नाभिक सबसे गहराई में है, और 'a1' वह जिसमें फ़ीनोटाइप नाभिक सबसे गहराई में है। दोनों फ़ील्ड के किनारे को छूने वाली कोशिकाओं को भी छोड़ देते हैं, जिसके लिए ph_masks चरण चाहिए। डिफ़ॉल्ट 'closer_match'। अल्फ़ा।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pixel_size_um",
+      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
+      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
+      "translation": "माइक्रोमीटर प्रति पिक्सेल में छवि का पिक्सेल आकार, उदाहरण के लिए 0.325, जो 6.5 um कैमरा पिक्सेल और 20x ऑब्जेक्टिव के लिए है। सेट होने पर खाली cell_diameter, nucleus_diameter या pathogen_diameter सामान्य वस्तु आकार को पिक्सेल आकार से भाग देकर मिलता है (18 um कोशिकाएँ, 10 um नाभिक, 6.5 um रोगजनक: 55, 31 और 20 px, 0.325 um/px पर), क्षेत्रफल सीमा diameter^2/4 से diameter^2*10 तक होती है, और Measure cell_min_size, nucleus_min_size और pathogen_min_size के डिफ़ॉल्ट मानों को समायोजित करता है। आपका टाइप किया हुआ व्यास जैसा है वैसा ही उपयोग होता है। None आवर्धन का डिफ़ॉल्ट उपयोग करता है (120 और 60 px, 20x पर)। डिफ़ॉल्ट None।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "timelapse_division_analysis",
+      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
+      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
+      "translation": "ट्रैकिंग के बाद, यह पूछें कि ट्रैक की गई कोशिकाएँ विभाजन से पहले क्या करती हैं। हर विभाजन को संततियों के प्रकट होने से पहले के उसके अंतिम फ़्रेम पर संरेखित किया जाता है, और आकृति, तीव्रता और गति की तुलना उसी मूवी की उन नियंत्रण कोशिकाओं से की जाती है जो विभाजित होने वाली नहीं हैं (वही समय, मिलता-जुलता प्रारंभिक आकार, विंडो में या उसके ठीक बाद कोई विभाजन नहीं)। उन्हीं कोशिकाओं को किसी यादृच्छिक पहले के समय पर संरेखित करना दूसरा नियंत्रण है, जिसमें कुछ भी नहीं दिखना चाहिए। प्रभाव आकार (Hedges' g, बूटस्ट्रैप 95% अंतराल), प्रक्षेप-पथ, आकार नियंत्रण और तीन चित्र tracks/division/<tracks file>/ में लिखता है। डिफ़ॉल्ट False।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

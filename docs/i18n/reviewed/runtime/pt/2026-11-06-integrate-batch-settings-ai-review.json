@@ -264,13 +264,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "estimate_diameters_per_image",
-      "source": "When True, a cell, nucleus or pathogen diameter left blank, 0 or auto is estimated on each 2-D image. A Cellpose 3 model uses its size model. Cellpose-SAM has none, so each image is segmented first at native scale, the median object diameter of those masks is measured with cellpose.utils.diameters, and the image is segmented again at that diameter; an image with no object is segmented at the blank default. Each image is segmented twice, so the run is slower. A diameter you type is always used as it is. Z-stack and timelapse runs keep the single diameter. Default False.",
-      "source_sha256": "65d53ba9d770edd124daec34159ec4a04eaf895298af8a9a3cfdf6217c346b99",
-      "translation": "Com True, um diâmetro de célula, núcleo ou patógeno deixado em branco, 0 ou auto é estimado em cada imagem 2-D. Um modelo do Cellpose 3 usa o seu modelo de tamanho. O Cellpose-SAM não tem esse modelo; por isso, cada imagem é primeiro segmentada na escala original, o diâmetro mediano dos objetos dessas máscaras é medido com cellpose.utils.diameters e a imagem é segmentada novamente com esse diâmetro; uma imagem sem nenhum objeto é segmentada com o padrão para diâmetro em branco. Cada imagem é segmentada duas vezes, então a execução fica mais lenta. Um diâmetro digitado por você é sempre usado como está. Execuções de pilhas Z e de séries temporais mantêm o diâmetro único. Padrão False."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "factor_order",
       "source": "Recruitment and replication graphs: order of the +/- matrix rows, as factor or display names, e.g. ['HeLa WT', 'HeLa ALG2', 'RH', 'Me49', 'WT', 'dGRA8', 'Comp']. None groups the rows by variable in plate-map order. Default None.",
       "source_sha256": "1a9a59e611f2628c2afbe09803995d92857e725ff5a9bfdbf580bb473e345694",
@@ -324,13 +317,6 @@
       "source": "Classes for a multiclass classifier, e.g. ['no recruitment', 'recruitment', 'artefact']. Each entry is a value of location_column (annotation_column in annotation mode) or a list of values pooled into one class. Class i is entry i: scored in prediction_probability_class_i and named in predicted_class; the metrics give precision and recall per class and <model>_model_confusion_matrix.csv the test confusion matrix. Two entries are [negative, positive]. None trains the binary fit on negative_control_id and positive_control_id. Default None.",
       "source_sha256": "a8338bd8bf3dbed77c0d6dacfe032abfc10fdd513a0b1299a92106569059be9c",
       "translation": "Classes de um classificador multiclasse, por exemplo ['no recruitment', 'recruitment', 'artefact']. Cada entrada é um valor de location_column (annotation_column no modo de anotação) ou uma lista de valores agrupados em uma classe. A classe i é a entrada i: pontuada em prediction_probability_class_i e nomeada em predicted_class; as métricas dão precisão e revocação por classe, e <model>_model_confusion_matrix.csv dá a matriz de confusão do teste. Duas entradas são [negativa, positiva]. None treina o ajuste binário com negative_control_id e positive_control_id. Padrão None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "nucleus_diameter",
-      "source": "Expected nucleus diameter in pixels, used by Cellpose 4 to rescale the image by 30/diameter before segmentation. None (blank) uses the default: with pixel_size_um set, 10 um / pixel_size_um (31 px at 0.325 um/px); otherwise the magnification default, 0.75*magnification+45 px (60 px at 20x, 75 px at 40x). A number you type is always used as it is. 0 and 'auto' are the same value, stored as 'auto': Cellpose estimates the size itself (Cellpose-SAM segments at native scale). spacr.diameter.estimate_diameters estimates a value. Default None.",
-      "source_sha256": "73bcc727a2958fc4dbba570719395715a504210fba5ce8cbb88c3649351a67ea",
-      "translation": "Diâmetro esperado dos núcleos em pixels. O Cellpose 4 o utiliza para redimensionar a imagem por 30/diameter antes da segmentação. None (em branco) usa o padrão: com pixel_size_um definido, 10 um / pixel_size_um (31 px em 0.325 um/px); caso contrário, o padrão da ampliação, 0.75*magnification+45 px (60 px em 20x, 75 px em 40x). Um número digitado por você é sempre usado como está. 0 e 'auto' são equivalentes e são salvos como 'auto': o Cellpose estima o tamanho (o Cellpose-SAM segmenta na escala original). spacr.diameter.estimate_diameters estima um valor. Padrão None."
     },
     {
       "table": "setting_tooltips",
@@ -526,6 +512,22 @@
       "source_sha256": "fe8d3f263541a971df03543cb48cf03e9f9b6dca71527a4a8a3db4cd28593306",
       "translation": "Relatório de recrutamento: lado de cada miniatura representativa em pixels, centrada no centroide da máscara da célula hospedeira. Padrão 128.",
       "retired": "2026-11-07: the English tooltip was rewritten on the integrate-1107 branch (items 772 and the replication report); its successor is reviewed in 2026-11-07-integrate-1107-ai-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "estimate_diameters_per_image",
+      "source": "When True, a cell, nucleus or pathogen diameter left blank, 0 or auto is estimated on each 2-D image. A Cellpose 3 model uses its size model. Cellpose-SAM has none, so each image is segmented first at native scale, the median object diameter of those masks is measured with cellpose.utils.diameters, and the image is segmented again at that diameter; an image with no object is segmented at the blank default. Each image is segmented twice, so the run is slower. A diameter you type is always used as it is. Z-stack and timelapse runs keep the single diameter. Default False.",
+      "source_sha256": "65d53ba9d770edd124daec34159ec4a04eaf895298af8a9a3cfdf6217c346b99",
+      "translation": "Com True, um diâmetro de célula, núcleo ou patógeno deixado em branco, 0 ou auto é estimado em cada imagem 2-D. Um modelo do Cellpose 3 usa o seu modelo de tamanho. O Cellpose-SAM não tem esse modelo; por isso, cada imagem é primeiro segmentada na escala original, o diâmetro mediano dos objetos dessas máscaras é medido com cellpose.utils.diameters e a imagem é segmentada novamente com esse diâmetro; uma imagem sem nenhum objeto é segmentada com o padrão para diâmetro em branco. Cada imagem é segmentada duas vezes, então a execução fica mais lenta. Um diâmetro digitado por você é sempre usado como está. Execuções de pilhas Z e de séries temporais mantêm o diâmetro único. Padrão False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "nucleus_diameter",
+      "source": "Expected nucleus diameter in pixels, used by Cellpose 4 to rescale the image by 30/diameter before segmentation. None (blank) uses the default: with pixel_size_um set, 10 um / pixel_size_um (31 px at 0.325 um/px); otherwise the magnification default, 0.75*magnification+45 px (60 px at 20x, 75 px at 40x). A number you type is always used as it is. 0 and 'auto' are the same value, stored as 'auto': Cellpose estimates the size itself (Cellpose-SAM segments at native scale). spacr.diameter.estimate_diameters estimates a value. Default None.",
+      "source_sha256": "73bcc727a2958fc4dbba570719395715a504210fba5ce8cbb88c3649351a67ea",
+      "translation": "Diâmetro esperado dos núcleos em pixels. O Cellpose 4 o utiliza para redimensionar a imagem por 30/diameter antes da segmentação. None (em branco) usa o padrão: com pixel_size_um definido, 10 um / pixel_size_um (31 px em 0.325 um/px); caso contrário, o padrão da ampliação, 0.75*magnification+45 px (60 px em 20x, 75 px em 40x). Um número digitado por você é sempre usado como está. 0 e 'auto' são equivalentes e são salvos como 'auto': o Cellpose estima o tamanho (o Cellpose-SAM segmenta na escala original). spacr.diameter.estimate_diameters estima um valor. Padrão None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

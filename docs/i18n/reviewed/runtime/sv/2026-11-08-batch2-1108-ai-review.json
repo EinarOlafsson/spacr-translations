@@ -194,20 +194,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_flatfield_maps",
-      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
-      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
-      "translation": "Mappen som innehåller plattans flatfältskartor, flat_info.json och en flat_*_<channel>.npy per kanal. Tomt använder mappen flatfield i dst_root, som fasen ph_flatfield fyller. Kartor skrivs aldrig över. Standard None. Alfa."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ownership",
-      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
-      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
-      "translation": "Vilken kopia av en cell som avbildats i två överlappande fält som behålls. 'closer_match' behåller den närmare sekvenseringsmatchningen, som före spaCR 1.5.1.8; det är ofta den kopia som skärs av fältets kant. 'a1b' behåller kopian från det fält där sekvenseringskärnan ligger djupast inne, och 'a1' den där fenotypkärnan gör det. Båda utesluter också celler som rör vid ett fälts kant, vilket kräver fasen ph_masks. Standard 'closer_match'. Alfa."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_funk_features",
       "source": "Also measure Funk et al. 2022's features: the mass displacement of every channel and the correlation of every channel pair in the nucleus and the cell, and the form factor of both, as their OpticalPooledScreens code defines them. Adds about 30 columns. Default False. Alpha.",
       "source_sha256": "a47143b0d938104b509ba1b533a1820bf5053c5cab13b47e065fd658b11c76a5",
@@ -240,20 +226,6 @@
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",
       "translation": "(Föråldrad) Minsta kärnstorlek i pixlar^2 som tillämpas under measure_crop: mindre etiketter raderas ur kärnmasken innan någon egenskap mäts, så att de aldrig når databasen. 0 eller None stänger av den. Standard 2000, för 40-60x; med pixel_size_um eller magnification angiven är standardvärdet arean av en cirkelskiva vars diameter är en femtedel av den kärndiameter som Mask förväntar sig (113 px vid 20x, 30 px vid 0.325 um/px). Ett synfält som förlorar mer än hälften av sina kärnor skriver ut en varning. Använd hellre en 'area'-rad för nucleus i object_filters, som filtrerar redan vid segmenteringen."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "pixel_size_um",
-      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
-      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
-      "translation": "Bildens pixelstorlek i mikrometer per pixel, till exempel 0.325 för en kamerapixel på 6.5 um bakom ett 20x-objektiv. När den är angiven är en tom cell_diameter, nucleus_diameter eller pathogen_diameter den typiska objektstorleken delad med pixelstorleken (celler 18 um, kärnor 10 um, patogener 6.5 um: 55, 31 och 20 px vid 0.325 um/px), med areagränser från diameter^2/4 till diameter^2*10, och Measure skalar standardvärdena för cell_min_size, nucleus_min_size och pathogen_min_size. En diameter du skriver in används som den är. None använder förstoringsstandardvärdet (120 och 60 px vid 20x). Standard None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_division_analysis",
-      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
-      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
-      "translation": "Efter spårningen: undersök vad spårade celler gör innan de delar sig. Varje delning riktas in på sin sista bildruta innan dottercellerna syns, och form, intensitet och rörelse jämförs med kontrollceller från samma film som inte är på väg att dela sig (samma tidpunkt, liknande startstorlek, ingen delning i eller strax efter fönstret). Samma celler inriktade på en slumpmässig tidigare tidpunkt utgör en andra kontroll, som inte ska visa något. Skriver effektstorlekar (Hedges' g, 95-procentiga bootstrap-intervall), förlopp, storleksstyrning och tre figurer till tracks/division/<tracks file>/. Standard False."
     }
   ],
   "retired_records": [
@@ -272,6 +244,38 @@
       "source_sha256": "e75f2dc63492af1b3ba91227d3bf27b0659a499b8a36324b7f816d9987b5d5ee",
       "translation": "Korrigera den ojämna belysningen i fenotypfälten. 'none' mäter pixlarna som de togs upp. 'analytic' korrigerar de uppmätta intensitetsegenskaperna utifrån varje cells medelförstärkning från flatfältet (fasen ph_masks), på omkring en minut per platta. 'exact' dividerar varje pixel före mätningen och behöver därför råbilderna igen. Standard 'none'. Alfa.",
       "retired": "English source changed at settings version 952"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_flatfield_maps",
+      "source": "The folder holding the plate's flat-field maps, flat_info.json and one flat_*_<channel>.npy per channel. Empty uses the flatfield folder in dst_root, which the ph_flatfield phase fills. Maps are never overwritten. Default None. Alpha.",
+      "source_sha256": "781b13dd540b1e78604c3a25c2d9799254e30eda57b2208fd3b9fa28c12ea426",
+      "translation": "Mappen som innehåller plattans flatfältskartor, flat_info.json och en flat_*_<channel>.npy per kanal. Tomt använder mappen flatfield i dst_root, som fasen ph_flatfield fyller. Kartor skrivs aldrig över. Standard None. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_ownership",
+      "source": "Which copy of a cell imaged in two overlapping fields is kept. 'closer_match' keeps the closer sequencing match, as before spaCR 1.5.1.8; it is often the copy cut by the field's edge. 'a1b' keeps the copy from the field in which the sequencing nucleus lies deepest, and 'a1' the one whose phenotype nucleus does. Both also leave out cells that touch a field's edge, which needs the ph_masks phase. Default 'closer_match'. Alpha.",
+      "source_sha256": "0d9f1e571c72538f8aa1b686b0555473c0c4add820e254598f07b090f8ceacc9",
+      "translation": "Vilken kopia av en cell som avbildats i två överlappande fält som behålls. 'closer_match' behåller den närmare sekvenseringsmatchningen, som före spaCR 1.5.1.8; det är ofta den kopia som skärs av fältets kant. 'a1b' behåller kopian från det fält där sekvenseringskärnan ligger djupast inne, och 'a1' den där fenotypkärnan gör det. Båda utesluter också celler som rör vid ett fälts kant, vilket kräver fasen ph_masks. Standard 'closer_match'. Alfa.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pixel_size_um",
+      "source": "Image pixel size in micrometres per pixel, for example 0.325 for a 6.5 um camera pixel behind a 20x objective. When set, a blank cell_diameter, nucleus_diameter or pathogen_diameter is the typical object size over the pixel size (18 um cells, 10 um nuclei, 6.5 um pathogens: 55, 31 and 20 px at 0.325 um/px), with area limits diameter^2/4 to diameter^2*10, and Measure scales the default cell_min_size, nucleus_min_size and pathogen_min_size. A diameter you type is used as it is. None uses the magnification default (120 and 60 px at 20x). Default None.",
+      "source_sha256": "869e4fdae633efede31d1f8d869932c9e41fb0f187435d29332fc0834ff85703",
+      "translation": "Bildens pixelstorlek i mikrometer per pixel, till exempel 0.325 för en kamerapixel på 6.5 um bakom ett 20x-objektiv. När den är angiven är en tom cell_diameter, nucleus_diameter eller pathogen_diameter den typiska objektstorleken delad med pixelstorleken (celler 18 um, kärnor 10 um, patogener 6.5 um: 55, 31 och 20 px vid 0.325 um/px), med areagränser från diameter^2/4 till diameter^2*10, och Measure skalar standardvärdena för cell_min_size, nucleus_min_size och pathogen_min_size. En diameter du skriver in används som den är. None använder förstoringsstandardvärdet (120 och 60 px vid 20x). Standard None.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "timelapse_division_analysis",
+      "source": "After tracking, ask what tracked cells do before they divide. Each division is aligned on its last frame before the daughters appear, and shape, intensity and motion are compared with control cells from the same movie that are not about to divide (same time, similar starting size, no division in or just after the window). The same cells aligned on a random earlier time are a second control that should show nothing. Writes effect sizes (Hedges' g, bootstrap 95% intervals), trajectories, size control and three figures to tracks/division/<tracks file>/. Default False.",
+      "source_sha256": "f5457d28763f271511468ac0548ef4940da1302d79525d8bdcd5d9f373009f60",
+      "translation": "Efter spårningen: undersök vad spårade celler gör innan de delar sig. Varje delning riktas in på sin sista bildruta innan dottercellerna syns, och form, intensitet och rörelse jämförs med kontrollceller från samma film som inte är på väg att dela sig (samma tidpunkt, liknande startstorlek, ingen delning i eller strax efter fönstret). Samma celler inriktade på en slumpmässig tidigare tidpunkt utgör en andra kontroll, som inte ska visa något. Skriver effektstorlekar (Hedges' g, 95-procentiga bootstrap-intervall), förlopp, storleksstyrning och tre figurer till tracks/division/<tracks file>/. Standard False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

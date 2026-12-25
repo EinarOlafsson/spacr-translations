@@ -79,13 +79,6 @@
       "translation": "各表型通道的平场拟合方法，格式为 {channel: fit}：'nuclear_median'（图中每个网格单元内细胞核原始强度的中位数）、'cytoplasm_median'（细胞质的相应中位数，位置取细胞中心）、'pixel_median'（抽取视野的像素中位数，经平滑）或 'polynomial'（该中位数的 4 阶多项式拟合）。未指定的通道若为 DNA 或列在 ops_flatfield_nuclear_stains 中，则使用 'nuclear_median'，否则使用 'cytoplasm_median'；这些是 Funk 板 A 上最准确的图，由 ph_flatfield_objects 在分割后生成。'legacy' 提供先前的图。默认值为 None。Alpha。"
     },
     {
-      "key": "ops_flatfield_object_fields",
-      "source": "The fields ph_flatfield_objects builds the nuclear- and cytoplasm-median maps from: 'all', every segmented field of the wells run; a number, that many drawn with seed 0; or a JSON file of [well, site] pairs. More fields put more objects in each map cell, at one image and mask read per field. Default 'all'. Alpha.",
-      "source_sha256": "10849594748132e1f77311d0722dd14c129a3fe9b3ef2c89b5f354aedd122414",
-      "table": "setting_tooltips",
-      "translation": "ph_flatfield_objects 用于生成细胞核中位数图和细胞质中位数图的视野：'all' 表示所运行孔中的所有已分割视野；数字表示以种子 0 随机抽取相应数量的视野；也可提供包含 [well, site] 对的 JSON 文件。更多视野会使图中每个网格单元包含更多对象，代价是每个视野读取一次图像和掩膜。默认值为 'all'。Alpha。"
-    },
-    {
       "key": "ops_flatfield_channel_fit",
       "source": "Ops flatfield channel fit",
       "source_sha256": "694061922e3978cb3ad6a0cf61084d9e475eb87819275478213aa5d062aacadc",
@@ -150,5 +143,15 @@
     }
   ],
   "review_kind": "Codex (OpenAI) AI translation and review on 2026-11-21 of item 1006 per-channel OPS object-median flat-field fits, nuclear stains, default correction and amended settings-version 952 reproducibility help (source 08a41759c7). No human or native-speaker signoff.",
-  "schema": 1
+  "schema": 1,
+  "retired_records": [
+    {
+      "key": "ops_flatfield_object_fields",
+      "source": "The fields ph_flatfield_objects builds the nuclear- and cytoplasm-median maps from: 'all', every segmented field of the wells run; a number, that many drawn with seed 0; or a JSON file of [well, site] pairs. More fields put more objects in each map cell, at one image and mask read per field. Default 'all'. Alpha.",
+      "source_sha256": "10849594748132e1f77311d0722dd14c129a3fe9b3ef2c89b5f354aedd122414",
+      "table": "setting_tooltips",
+      "translation": "ph_flatfield_objects 用于生成细胞核中位数图和细胞质中位数图的视野：'all' 表示所运行孔中的所有已分割视野；数字表示以种子 0 随机抽取相应数量的视野；也可提供包含 [well, site] 对的 JSON 文件。更多视野会使图中每个网格单元包含更多对象，代价是每个视野读取一次图像和掩膜。默认值为 'all'。Alpha。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    }
+  ]
 }

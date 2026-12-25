@@ -173,13 +173,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_mitotic_model",
-      "source": "A mitotic-cell classifier trained on labelled cells with spacr.ops_mitotic.train_mitotic_classifier. When set it calls mitotic cells instead of the DNA rule of ops_mitotic_dna_z. The file can run code when it is opened, so use only models you trained or trust. Default None. Alpha.",
-      "source_sha256": "845243dece99d7aebeb5675ae8f566436fa58b63889a33562bd7ba7e274a610a",
-      "translation": "라벨링된 세포에서 spacr.ops_mitotic.train_mitotic_classifier 함수로 학습한 유사분열 세포 분류기입니다. 설정하면 ops_mitotic_dna_z의 DNA 규칙 대신 이 분류기로 유사분열 세포를 판정합니다. 이 파일은 열 때 코드를 실행할 수 있으므로 직접 학습했거나 신뢰하는 모델만 사용하십시오. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_profile_normalisation",
       "source": "How guide and gene profiles are normalised. 'robust_z' scales every feature against its well's non-targeting cells. 'tvn' also writes typical variation normalisation profiles, as Brieflow makes them: components in which the non-targeting cells of every well have the same spread in every direction. TVN profiles cluster better, but their components have no feature names, so the gene test still uses the robust z tables. Default 'robust_z'. Alpha.",
       "source_sha256": "317e31052e937b33d922df32acdc68473c5509fc00bfeb852c9356cc76a67e7c",
@@ -191,41 +184,6 @@
       "source": "A published clustering to compare with, such as Funk et al.'s gene table: a CSV, TSV or Excel file with a gene (or gene_symbol) column and a cluster (or interphase_cluster) column. It is scored by the same code and gives the adjusted Rand index. Default None. Alpha.",
       "source_sha256": "ad8a34ffbf2f6a650637458d99ea93194a6e74dee894cd80a42bb1f8286dbe66",
       "translation": "비교할 공개된 클러스터링으로, 예를 들어 Funk et al.의 유전자 테이블입니다. gene(또는 gene_symbol) 열과 cluster(또는 interphase_cluster) 열이 있는 CSV, TSV 또는 Excel 파일입니다. 같은 코드로 평가되며 조정 랜드 지수를 제공합니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_components",
-      "source": "Keep only the leading control directions of TVN: a whole number keeps that many, a fraction below 1 keeps the directions holding that share of the control variance. The dropped directions are the weak ones that the whitening would blow up. Empty keeps all of them, as Brieflow does. Default None. Alpha.",
-      "source_sha256": "962be23882ba0af19778c982efd2633659403e6ba1889eb089161d66660f4619",
-      "translation": "TVN의 상위 대조군 방향만 유지합니다. 정수이면 그 개수만큼 유지하고, 1보다 작은 분수이면 대조군 분산의 해당 비율을 차지하는 방향을 유지합니다. 제외되는 방향은 백색화가 크게 부풀릴 약한 방향입니다. 비워 두면 Brieflow처럼 모두 유지합니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_mode",
-      "source": "'streamed' fits TVN one well at a time and keeps only the control cells and a sample in memory, so it suits whole plates and pools of plates. 'in_memory' holds every cell at once, as Brieflow does, and needs about four times the size of the cell table in memory. The two differ only in the PCA sample. Default 'streamed'. Alpha.",
-      "source_sha256": "f2d530ba8cb688f66ef3f29737e96caf60af69bfefa65b235c6b4dcf4409ef4e",
-      "translation": "'streamed'는 TVN을 웰 하나씩 적합하고 대조군 세포와 표본 하나만 메모리에 유지하므로, 플레이트 전체나 여러 플레이트를 합친 데이터에 적합합니다. 'in_memory'는 Brieflow처럼 모든 세포를 한꺼번에 메모리에 두며, 세포 테이블 크기의 약 네 배에 해당하는 메모리가 필요합니다. 두 방식은 PCA 표본에서만 다릅니다. 기본값 'streamed'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_pca_sample",
-      "source": "The number of cells, drawn at random, that the PCA of TVN is fitted on. The whitening gives weak PCA directions full weight, so a different sample changes those directions and the gene similarities they carry. A larger sample makes them steadier and costs memory. Default 100000. Alpha.",
-      "source_sha256": "c986402d1b08d1cfd42b2e073c295f1eeb35bff22ed2f21d136f615c5d7ded56",
-      "translation": "TVN의 PCA를 적합할 때 무작위로 추출하는 세포 수입니다. 백색화는 약한 PCA 방향에도 완전한 가중치를 주므로, 표본이 달라지면 그 방향들과 그 방향이 담고 있는 유전자 유사도가 바뀝니다. 표본이 클수록 방향이 안정되지만 메모리를 더 씁니다. 기본값 100000. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_seed",
-      "source": "The seed of the TVN PCA sample. Change it to see how much the profiles depend on the sample. Default 0. Alpha.",
-      "source_sha256": "fc8cd34297918338576c2c89c20ad9390a6d6f0ac6643b7ec57ebaf6c2d40b37",
-      "translation": "TVN PCA 표본의 시드입니다. 이 값을 바꿔 프로파일이 표본에 얼마나 의존하는지 확인할 수 있습니다. 기본값 0. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_tvn_whiten_epsilon",
-      "source": "Added to the control variance of every TVN direction before it is scaled to 1, so weak directions are shrunk instead of blown up and the profiles depend less on which cells the PCA saw. On one Funk et al. plate, 3 made the streamed and in-memory fits agree much better (gene similarity correlation 0.93 instead of 0.81) with an unchanged STRING score. 0 is Brieflow's TVN exactly; use it to reproduce Brieflow or the plate A pilot. Default 3. Alpha.",
-      "source_sha256": "0a52342689bc67d3a8bfe7405c73f879d62137bac6eb2b2a9c1a36831b26538c",
-      "translation": "각 TVN 방향을 1로 스케일링하기 전에 그 방향의 대조군 분산에 더하는 값으로, 약한 방향을 부풀리는 대신 줄여 주므로 프로파일이 PCA가 본 세포에 덜 의존하게 됩니다. Funk et al. 플레이트 하나에서 3을 쓰면 streamed 적합과 in-memory 적합이 훨씬 더 잘 일치했고(유전자 유사도 상관 0.81 대신 0.93), STRING 점수는 변하지 않았습니다. 0은 Brieflow의 TVN과 정확히 같으며, Brieflow나 plate A 파일럿을 재현할 때 사용합니다. 기본값 3. 알파."
     }
   ],
   "retired_records": [
@@ -244,6 +202,54 @@
       "source_sha256": "56d640e341af047f4ac273b05665f6036304f7a656551dd8a0bab771e5a16fb4",
       "translation": "각 특징을 플레이트별로 공통 척도에 맞추는 방법입니다. mad_robustize는 기준 중앙값을 빼고 기준 MAD의 1.4826배로 나누므로 이상치 웰에 강합니다. standardize는 평균과 표준편차를, robustize는 중앙값과 사분위 범위를 사용합니다. none은 집계된 값을 그대로 유지합니다. tvn은 mad_robustize를 적용한 다음, JUMP 프로파일을 만드는 방식대로 모든 플레이트의 음성 대조군 웰에서 유지된 특징을 백색화하며, 음성 대조군이 필요합니다. 기준은 음성 대조군이며, 지정하지 않으면 모든 웰입니다. 기본값 mad_robustize.",
       "retired": "2026-11-09: the English source changed on the batch8-1109 branch; its successor is reviewed in 2026-11-09-batch8-1109-ai-review.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_mitotic_model",
+      "source": "A mitotic-cell classifier trained on labelled cells with spacr.ops_mitotic.train_mitotic_classifier. When set it calls mitotic cells instead of the DNA rule of ops_mitotic_dna_z. The file can run code when it is opened, so use only models you trained or trust. Default None. Alpha.",
+      "source_sha256": "845243dece99d7aebeb5675ae8f566436fa58b63889a33562bd7ba7e274a610a",
+      "translation": "라벨링된 세포에서 spacr.ops_mitotic.train_mitotic_classifier 함수로 학습한 유사분열 세포 분류기입니다. 설정하면 ops_mitotic_dna_z의 DNA 규칙 대신 이 분류기로 유사분열 세포를 판정합니다. 이 파일은 열 때 코드를 실행할 수 있으므로 직접 학습했거나 신뢰하는 모델만 사용하십시오. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_components",
+      "source": "Keep only the leading control directions of TVN: a whole number keeps that many, a fraction below 1 keeps the directions holding that share of the control variance. The dropped directions are the weak ones that the whitening would blow up. Empty keeps all of them, as Brieflow does. Default None. Alpha.",
+      "source_sha256": "962be23882ba0af19778c982efd2633659403e6ba1889eb089161d66660f4619",
+      "translation": "TVN의 상위 대조군 방향만 유지합니다. 정수이면 그 개수만큼 유지하고, 1보다 작은 분수이면 대조군 분산의 해당 비율을 차지하는 방향을 유지합니다. 제외되는 방향은 백색화가 크게 부풀릴 약한 방향입니다. 비워 두면 Brieflow처럼 모두 유지합니다. 기본값 None. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_mode",
+      "source": "'streamed' fits TVN one well at a time and keeps only the control cells and a sample in memory, so it suits whole plates and pools of plates. 'in_memory' holds every cell at once, as Brieflow does, and needs about four times the size of the cell table in memory. The two differ only in the PCA sample. Default 'streamed'. Alpha.",
+      "source_sha256": "f2d530ba8cb688f66ef3f29737e96caf60af69bfefa65b235c6b4dcf4409ef4e",
+      "translation": "'streamed'는 TVN을 웰 하나씩 적합하고 대조군 세포와 표본 하나만 메모리에 유지하므로, 플레이트 전체나 여러 플레이트를 합친 데이터에 적합합니다. 'in_memory'는 Brieflow처럼 모든 세포를 한꺼번에 메모리에 두며, 세포 테이블 크기의 약 네 배에 해당하는 메모리가 필요합니다. 두 방식은 PCA 표본에서만 다릅니다. 기본값 'streamed'. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_pca_sample",
+      "source": "The number of cells, drawn at random, that the PCA of TVN is fitted on. The whitening gives weak PCA directions full weight, so a different sample changes those directions and the gene similarities they carry. A larger sample makes them steadier and costs memory. Default 100000. Alpha.",
+      "source_sha256": "c986402d1b08d1cfd42b2e073c295f1eeb35bff22ed2f21d136f615c5d7ded56",
+      "translation": "TVN의 PCA를 적합할 때 무작위로 추출하는 세포 수입니다. 백색화는 약한 PCA 방향에도 완전한 가중치를 주므로, 표본이 달라지면 그 방향들과 그 방향이 담고 있는 유전자 유사도가 바뀝니다. 표본이 클수록 방향이 안정되지만 메모리를 더 씁니다. 기본값 100000. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_seed",
+      "source": "The seed of the TVN PCA sample. Change it to see how much the profiles depend on the sample. Default 0. Alpha.",
+      "source_sha256": "fc8cd34297918338576c2c89c20ad9390a6d6f0ac6643b7ec57ebaf6c2d40b37",
+      "translation": "TVN PCA 표본의 시드입니다. 이 값을 바꿔 프로파일이 표본에 얼마나 의존하는지 확인할 수 있습니다. 기본값 0. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "ops_tvn_whiten_epsilon",
+      "source": "Added to the control variance of every TVN direction before it is scaled to 1, so weak directions are shrunk instead of blown up and the profiles depend less on which cells the PCA saw. On one Funk et al. plate, 3 made the streamed and in-memory fits agree much better (gene similarity correlation 0.93 instead of 0.81) with an unchanged STRING score. 0 is Brieflow's TVN exactly; use it to reproduce Brieflow or the plate A pilot. Default 3. Alpha.",
+      "source_sha256": "0a52342689bc67d3a8bfe7405c73f879d62137bac6eb2b2a9c1a36831b26538c",
+      "translation": "각 TVN 방향을 1로 스케일링하기 전에 그 방향의 대조군 분산에 더하는 값으로, 약한 방향을 부풀리는 대신 줄여 주므로 프로파일이 PCA가 본 세포에 덜 의존하게 됩니다. Funk et al. 플레이트 하나에서 3을 쓰면 streamed 적합과 in-memory 적합이 훨씬 더 잘 일치했고(유전자 유사도 상관 0.81 대신 0.93), STRING 점수는 변하지 않았습니다. 0은 Brieflow의 TVN과 정확히 같으며, Brieflow나 plate A 파일럿을 재현할 때 사용합니다. 기본값 3. 알파.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

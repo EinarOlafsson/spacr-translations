@@ -4,13 +4,6 @@
   "records": [
     {
       "table": "setting_tooltips",
-      "key": "pathogen_mask_dim",
-      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
-      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
-      "translation": "病原体标签掩模在每个 merged/*.npy 数组最后一条轴上的位置，位于细胞核掩模之后一个图像层。使用默认的四个图像数据通道（0–3）时，该位置为 6；若保留的图像数据通道数量不同，应相应移动。设为 None 会让 measure_crop 跳过病原体测量，因此无法评定感染状态。默认值为 6。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "pathogens",
       "source_sha256": "8d0e57b8ac101c36377f3be730f4d523903035cab9fb1c491415f8dfd7513467",
       "source": "Names of the pathogen conditions scored by annotate_filter_vision, e.g. ['wt','mutant']. Element i is written into the pathogen column for every well in pathogen_loc[i] and folded into the combined condition label. Must match pathogen_loc element for element; if pathogen_loc is None, only the first name is applied to every row. Default None.",
@@ -57,13 +50,6 @@
       "source_sha256": "44adbc9151e8526933fcce396bd833038e1e552c4ea3a56579a50a0fbc462071",
       "source": "Before normalising the pathogen channel, hard-zero every pixel whose raw intensity is below pathogen_background. Enable it when diffuse autofluorescence inflates the low percentile and Cellpose starts segmenting haze; leave it off for dim parasites, since the clipping erases real signal and biases downstream intensity measurements. Default True.",
       "translation": "归一化病原体图像数据通道前，把原始强度低于 pathogen_background 的每个像素强制设为零。当弥散自体荧光抬高低分位数并使 Cellpose 开始分割雾状背景时可启用；对于较暗的寄生虫应关闭，因为截断会擦除真实信号并使下游强度测量产生偏差。默认值为 True。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_arrays",
-      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
-      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
-      "translation": "同时把每个对象保存为原始 .npy 数组，其中包含所有图像数据通道、裁剪到对象边界框且未经归一化，并放在 region_array/ 文件夹下。当自定义分析需要完整位深或 png_dims 之外的图像数据通道时可启用；其磁盘占用远大于 PNG。还要求 save_png 为 True。默认值为 False。"
     },
     {
       "table": "setting_tooltips",
@@ -137,6 +123,22 @@
       "source": "Which source channel goes in each colour of the saved PNG, e.g. {'r': 2, 'g': 1, 'b': 0}: channel 2 is red, 1 is green, 0 is blue. Says outright what png_dims only implied. Channels not named are absent from the crops (measurements are unaffected); a colour left blank is an empty plane. Naming the same channel for all three writes a greyscale PNG. Default {'r': 2, 'g': 1, 'b': 0}, which for a standard 405/488/555 stack puts the nuclear stain in blue.",
       "translation": "保存的 PNG 中每种颜色对应的源图像数据通道，例如 {'r': 2, 'g': 1, 'b': 0} 表示图像数据通道 2 为红色、1 为绿色、0 为蓝色。此设置明确表达了 png_dims 过去只能暗示的映射。未指定的图像数据通道不会出现在提取图像区域中（不影响测量）；留空的颜色是空图像层。为三种颜色指定同一图像数据通道会写出灰度 PNG。默认值为 {'r': 2, 'g': 1, 'b': 0}，对于标准的 405/488/555 堆栈，会把细胞核染色放在蓝色图像数据通道。",
       "retired": "2026-10-11: English source changed in the N678 factual-language review (a625a7dac..7a27b4d2b); superseded by 2026-10-11-n678-captions.json"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "pathogen_mask_dim",
+      "source_sha256": "8a0b39ed854a497a9cb4238b617b72bae443042b939c0e0595288ee8df212a5a",
+      "source": "Position along the last axis of each merged/*.npy array where the pathogen label mask sits, one plane after the nucleus mask. With the default four image channels (0-3) that is 6; shift it if you keep a different number of channels. None makes measure_crop skip pathogen measurements, so infection status cannot be scored. Default 6.",
+      "translation": "病原体标签掩模在每个 merged/*.npy 数组最后一条轴上的位置，位于细胞核掩模之后一个图像层。使用默认的四个图像数据通道（0–3）时，该位置为 6；若保留的图像数据通道数量不同，应相应移动。设为 None 会让 measure_crop 跳过病原体测量，因此无法评定感染状态。默认值为 6。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "save_arrays",
+      "source_sha256": "02d3b43a0147d7b2e95f277195a5dfecba71fce61ae0294c75ac395dc2bd44a7",
+      "source": "Also save each object as a raw .npy array - all channels, cropped to its bounding box, unnormalised - under a region_array/ folder. Enable when you need full bit depth or channels beyond png_dims for custom analysis; it uses far more disk than PNGs. Requires save_png to be True as well. Default False.",
+      "translation": "同时把每个对象保存为原始 .npy 数组，其中包含所有图像数据通道、裁剪到对象边界框且未经归一化，并放在 region_array/ 文件夹下。当自定义分析需要完整位深或 png_dims 之外的图像数据通道时可启用；其磁盘占用远大于 PNG。还要求 save_png 为 True。默认值为 False。",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ]
 }

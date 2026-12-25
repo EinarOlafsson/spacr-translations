@@ -1272,9 +1272,9 @@
     {
       "table": "setting_tooltips",
       "key": "mask_image_format",
-      "source_sha256": "068776c7fc34348a39ad0ecdc65b69e74ebf862cec920dd164af7fbd94b70adc",
-      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy as before; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
-      "translation": "Mask Generation वे फ़ील्ड कहाँ रखता है जिन्हें Measure पढ़ता है। 'ome-zarr' हर फ़ील्ड को प्रोजेक्ट फ़ोल्डर के fov.ome.zarr में संग्रहीत करता है: अधिगृहीत चैनल अपने dtype में (कोई stack/ फ़ोल्डर नहीं) और हर चरण के मास्क लेबल चित्रों के रूप में (कोई masks/ फ़ोल्डर नहीं); कोई merged/*.npy नहीं लिखा जाता। 'npy' stack/*.npy और merged/*.npy पहले की तरह लिखता है; 'tiff' merged_tiff/<field>.tif और <field>_<object>_mask.tif जोड़ता है। टाइम-लैप्स फ़्रेम t अक्ष पर जाते हैं, z स्लाइस z अक्ष पर (पढ़ते समय प्रक्षेपित)। पुराने लेआउट (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) अब भी पढ़े जाते हैं। डिफ़ॉल्ट 'ome-zarr'। Alpha।"
+      "source_sha256": "791885adfe83cec60a14e56788589b064a67e59e41e28f9c65c06220157dc38c",
+      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy in a v1 project; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. A v2 project keeps every field in images/fov.ome.zarr whatever the value: 'npy' and 'tiff' write no .npy there, and 'tiff' exports its TIFF copy from the store to reports/merged_tiff/. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
+      "translation": "Mask Generation वे फ़ील्ड कहाँ रखता है जिन्हें Measure पढ़ता है। 'ome-zarr' हर फ़ील्ड को प्रोजेक्ट फ़ोल्डर की fov.ome.zarr में रखता है: अधिग्रहीत चैनल अपने dtype में (कोई stack/ फ़ोल्डर नहीं) और हर चरण के मास्क लेबल छवियों के रूप में (कोई masks/ फ़ोल्डर नहीं); merged/*.npy नहीं लिखी जाती। 'npy' v1 प्रोजेक्ट में stack/*.npy और merged/*.npy लिखता है; 'tiff' merged_tiff/<field>.tif और <field>_<object>_mask.tif जोड़ता है। v2 प्रोजेक्ट मान चाहे जो हो हर फ़ील्ड को images/fov.ome.zarr में रखता है: 'npy' और 'tiff' वहाँ कोई .npy नहीं लिखते, और 'tiff' अपनी TIFF प्रति स्टोर से reports/merged_tiff/ में निर्यात करता है। टाइमलैप्स फ़्रेम t अक्ष पर और z स्लाइस z अक्ष पर रखे जाते हैं (पढ़ते समय प्रक्षेपित)। पुराने लेआउट (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) अब भी पढ़े जाते हैं। डिफ़ॉल्ट 'ome-zarr'। Alpha।"
     },
     {
       "table": "setting_tooltips",
@@ -11831,6 +11831,20 @@
       "source_sha256": "f8a1db92103d26e9e55d94f4b92ba7747d0accdc020f2310ea6467f3b98a692e",
       "source": "Run modules on source folders one after another while you keep adding jobs",
       "translation": "आप कार्य जोड़ते रहें और मॉड्यूल स्रोत फ़ोल्डरों पर एक के बाद एक चलते रहें"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source_sha256": "730093e3800f496007d4b1ccf866d070af0f10cf2fd5178f0e8fad725b7af523",
+      "source": "How many fields are sampled at random into test/merged (v1) or cache/measure_test/fov.ome.zarr (v2) when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "translation": "measure-and-crop पाइपलाइन में test_mode चालू होने पर test/merged (v1) या cache/measure_test/fov.ome.zarr (v2) में यादृच्छिक रूप से चुने जाने वाले फ़ील्ड की संख्या, ताकि मापन एक छोटे उपसमूह पर चले। यदि कुछ फ़ील्ड प्रतिनिधि नहीं हैं तो इसे बढ़ाएँ; हर अतिरिक्त फ़ाइल पर एक पूरा मापन पास लगता है। डिफ़ॉल्ट 10।"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source_sha256": "903b42cac84424a90940f4638dbcfea5d443bc84657dcb3c0159f1ad51bdedeb",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged fields into test/merged (v1) or into cache/measure_test/fov.ome.zarr (v2). Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "translation": "पूरे फ़ोल्डर के बजाय एक छोटे यादृच्छिक उपसमूह पर पाइपलाइन चलाता है। Mask Generation test_images (डिफ़ॉल्ट 10) पूर्ण छवि समूह <src>/test में कॉपी करता है और वहीं काम करता है; measure_crop test_nr (डिफ़ॉल्ट 10) मर्ज किए गए फ़ील्ड test/merged (v1) या cache/measure_test/fov.ome.zarr (v2) में कॉपी करता है। दोनों verbose और plot भी चालू कर देते हैं। पूरी प्लेट चलाने से पहले चैनल असाइनमेंट, व्यास और थ्रेशोल्ड जाँचने के लिए इसका उपयोग करें। डिफ़ॉल्ट False।"
     }
   ]
 }

@@ -530,6 +530,22 @@
       "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
       "translation": "Canaux d’image, indexés à partir de zéro, conservés dans merged/*.npy et mesurés par measure_crop ; chaque entrée produit ses propres colonnes d’intensité <object>_channel_<n>_*. La longueur de la liste détermine où se placent les masques : cell/nucleus/pathogen_mask_dim doivent donc être décalés si vous la modifiez. Le prétraitement la réinitialise silencieusement à range(n) lorsqu’elle ne correspond pas au nombre de dossiers de canaux trouvés. Valeur par défaut : [0,1,2,3]. External Masks démarre avec [] ; une liste vide y signifie tous les canaux d’intensité détectés, et non aucun canal.",
       "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
+      "translation": "Nombre de fichiers tirés au hasard de merged/ vers test/merged lorsque test_mode est activé dans le pipeline de mesure et de recadrage, afin que la mesure porte sur un petit sous-ensemble. Augmentez-le si quelques champs ne sont pas représentatifs ; chaque fichier supplémentaire coûte une passe de mesure complète. Valeur par défaut : 10.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
+      "translation": "Exécute le pipeline sur un petit sous-ensemble aléatoire au lieu de tout le dossier. La génération de masques copie test_images (10 par défaut) ensembles d’images complets dans <src>/test et y travaille ; measure_crop copie test_nr (10 par défaut) tableaux fusionnés dans test/merged. Les deux forcent aussi l’activation de verbose et plot. Utilisez-le pour vérifier l’attribution des canaux, les diamètres et les seuils avant de lancer une plaque complète. Valeur par défaut : False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -2248,13 +2264,6 @@
       "source": "How many fields spacr.diameter.estimate_diameters reads before it proposes cell_diameter, nucleus_diameter and pathogen_diameter from blob statistics instead of requiring manual estimation. Fields are taken on an even stride across the sorted plate, so rows and columns are both represented rather than the first few wells; each field costs about a second of CPU and loads neither torch nor Cellpose. Increase it to 10–20 when wells are heterogeneous or confidence is low; decrease it to 2–3 for a faster preliminary estimate. Default 5.",
       "source_sha256": "919d14124906195562dd63fa2f07bb337bd80bf624d4c14d40b44202cf2917d6",
       "translation": "Nombre de champs que lit spacr.diameter.estimate_diameters avant de proposer cell_diameter, nucleus_diameter et pathogen_diameter à partir de statistiques de taches, au lieu d’exiger une estimation manuelle. Les champs sont pris à pas régulier sur la plaque triée, de sorte que lignes et colonnes sont représentées plutôt que les premiers puits seulement ; chaque champ coûte environ une seconde de CPU et ne charge ni torch ni Cellpose. Augmentez-le à 10–20 lorsque les puits sont hétérogènes ou que la confiance est faible ; diminuez-le à 2–3 pour une estimation préliminaire plus rapide. Valeur par défaut : 5."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_nr",
-      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
-      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
-      "translation": "Nombre de fichiers tirés au hasard de merged/ vers test/merged lorsque test_mode est activé dans le pipeline de mesure et de recadrage, afin que la mesure porte sur un petit sous-ensemble. Augmentez-le si quelques champs ne sont pas représentatifs ; chaque fichier supplémentaire coûte une passe de mesure complète. Valeur par défaut : 10."
     },
     {
       "table": "setting_tooltips",
@@ -4509,13 +4518,6 @@
       "source": "Run the backbone's forward pass through torch.utils.checkpoint: intermediate activations are discarded and recomputed during the backward pass, trading extra compute for a large drop in activation memory. Enable when a bigger batch_size or image_size gives CUDA out-of-memory; disable for the fastest epochs when VRAM is not the constraint. Default True.",
       "source_sha256": "7b9cf49391d84e9eaf348e9f8d1063f4f8d0e082e5de16d83733c0c8479756ac",
       "translation": "Exécute la passe avant de l’architecture de base via torch.utils.checkpoint : les activations intermédiaires sont abandonnées et recalculées pendant la rétropropagation, échangeant du calcul supplémentaire contre une forte baisse de la mémoire des activations. Activez-le lorsqu’un batch_size ou un image_size plus grand provoque un manque de mémoire CUDA ; désactivez-le pour des époques plus rapides lorsque la VRAM n’est pas la contrainte. Valeur par défaut : True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_mode",
-      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
-      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
-      "translation": "Exécute le pipeline sur un petit sous-ensemble aléatoire au lieu de tout le dossier. La génération de masques copie test_images (10 par défaut) ensembles d’images complets dans <src>/test et y travaille ; measure_crop copie test_nr (10 par défaut) tableaux fusionnés dans test/merged. Les deux forcent aussi l’activation de verbose et plot. Utilisez-le pour vérifier l’attribution des canaux, les diamètres et les seuils avant de lancer une plaque complète. Valeur par défaut : False."
     },
     {
       "table": "setting_tooltips",

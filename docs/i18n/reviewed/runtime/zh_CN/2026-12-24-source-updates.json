@@ -1300,9 +1300,9 @@
     {
       "table": "setting_tooltips",
       "key": "mask_image_format",
-      "source_sha256": "068776c7fc34348a39ad0ecdc65b69e74ebf862cec920dd164af7fbd94b70adc",
-      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy as before; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
-      "translation": "Mask Generation 将 Measure 所读视野保存在何处。'ome-zarr' 将每个视野存储在项目文件夹的 fov.ome.zarr 中：采集的通道保持其自身 dtype（无 stack/ 文件夹），每个阶段的掩膜作为标签图像（无 masks/ 文件夹）；不写入 merged/*.npy。'npy' 与以前一样写入 stack/*.npy 和 merged/*.npy；'tiff' 增加 merged_tiff/<field>.tif 和 <field>_<object>_mask.tif。延时帧放在 t 轴上，z 切片放在 z 轴上（读取时投影）。较旧的布局（stack/、masks/、merged/*.npy、images/<plate>.ome.zarr）仍可读取。默认值 'ome-zarr'。Alpha。"
+      "source_sha256": "791885adfe83cec60a14e56788589b064a67e59e41e28f9c65c06220157dc38c",
+      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy in a v1 project; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. A v2 project keeps every field in images/fov.ome.zarr whatever the value: 'npy' and 'tiff' write no .npy there, and 'tiff' exports its TIFF copy from the store to reports/merged_tiff/. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
+      "translation": "Mask Generation 保存 Measure 所读视野的位置。'ome-zarr' 将每个视野存放在项目文件夹的 fov.ome.zarr 中：采集的通道保持各自的 dtype（无 stack/ 文件夹），各阶段的掩膜以标签图像保存（无 masks/ 文件夹）；不写入 merged/*.npy。'npy' 在 v1 项目中写入 stack/*.npy 和 merged/*.npy；'tiff' 另外写入 merged_tiff/<field>.tif 和 <field>_<object>_mask.tif。v2 项目无论取值如何都将每个视野保存在 images/fov.ome.zarr 中：'npy' 和 'tiff' 在其中不写入 .npy，'tiff' 从存储导出其 TIFF 副本到 reports/merged_tiff/。延时帧放在 t 轴上，z 层放在 z 轴上（读取时投影）。旧布局（stack/、masks/、merged/*.npy、images/<plate>.ome.zarr）仍可读取。默认 'ome-zarr'。Alpha。"
     },
     {
       "table": "setting_tooltips",
@@ -11831,6 +11831,20 @@
       "source_sha256": "f8a1db92103d26e9e55d94f4b92ba7747d0accdc020f2310ea6467f3b98a692e",
       "source": "Run modules on source folders one after another while you keep adding jobs",
       "translation": "在您继续添加作业的同时，让各模块依次在源文件夹上运行"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source_sha256": "903b42cac84424a90940f4638dbcfea5d443bc84657dcb3c0159f1ad51bdedeb",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged fields into test/merged (v1) or into cache/measure_test/fov.ome.zarr (v2). Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "translation": "在小型随机子集而不是整个文件夹上运行流程。Mask Generation 将 test_images（默认 10）组完整图像复制到 <src>/test 并在其中工作；measure_crop 将 test_nr（默认 10）个合并视野复制到 test/merged（v1）或 cache/measure_test/fov.ome.zarr（v2）。两者同时强制开启 verbose 和 plot。用于在处理整块板之前检查通道分配、直径和阈值。默认 False。"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source_sha256": "730093e3800f496007d4b1ccf866d070af0f10cf2fd5178f0e8fad725b7af523",
+      "source": "How many fields are sampled at random into test/merged (v1) or cache/measure_test/fov.ome.zarr (v2) when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "translation": "在 measure-and-crop 流程中开启 test_mode 时，随机抽取到 test/merged（v1）或 cache/measure_test/fov.ome.zarr（v2）的视野数量，使测量只在一个小子集上运行。若少数视野不具代表性，可调大该值；每多一个文件就多一次完整的测量。默认 10。"
     }
   ]
 }

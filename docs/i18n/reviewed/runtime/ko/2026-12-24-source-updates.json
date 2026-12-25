@@ -1321,9 +1321,9 @@
     {
       "table": "setting_tooltips",
       "key": "mask_image_format",
-      "source_sha256": "068776c7fc34348a39ad0ecdc65b69e74ebf862cec920dd164af7fbd94b70adc",
-      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy as before; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
-      "translation": "Mask Generation이 Measure가 읽는 시야를 보관하는 위치입니다. 'ome-zarr'는 각 시야를 프로젝트 폴더의 fov.ome.zarr 에 저장합니다. 획득한 채널은 자체 dtype으로(stack/ 폴더 없음), 모든 단계의 마스크는 레이블 이미지로(masks/ 폴더 없음) 저장하며 merged/*.npy는 기록되지 않습니다. 'npy'는 이전처럼 stack/*.npy와 merged/*.npy를 기록하고, 'tiff'는 merged_tiff/<field>.tif와 <field>_<object>_mask.tif 파일을 추가합니다. 타임랩스 프레임은 t 축에, z 슬라이스는 z 축에 놓입니다(읽을 때 투영). 이전 레이아웃(stack/, masks/, merged/*.npy, images/<plate>.ome.zarr)도 여전히 읽습니다. 기본값 'ome-zarr'. 알파."
+      "source_sha256": "791885adfe83cec60a14e56788589b064a67e59e41e28f9c65c06220157dc38c",
+      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy in a v1 project; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. A v2 project keeps every field in images/fov.ome.zarr whatever the value: 'npy' and 'tiff' write no .npy there, and 'tiff' exports its TIFF copy from the store to reports/merged_tiff/. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
+      "translation": "Mask Generation이 Measure가 읽는 시야를 보관하는 위치입니다. 'ome-zarr'는 각 시야를 프로젝트 폴더의 fov.ome.zarr 안에 저장합니다. 획득한 채널은 고유 dtype으로 저장되고(stack/ 폴더 없음), 모든 단계의 마스크는 레이블 이미지로 저장되며(masks/ 폴더 없음), merged/*.npy는 기록되지 않습니다. 'npy'는 v1 프로젝트에서 stack/*.npy와 merged/*.npy를 기록하고, 'tiff'는 merged_tiff/<field>.tif와 <field>_<object>_mask.tif 파일을 추가합니다. v2 프로젝트는 값과 관계없이 모든 시야를 images/fov.ome.zarr 안에 보관합니다. 'npy'와 'tiff'는 그곳에 .npy를 기록하지 않으며 'tiff'는 TIFF 사본을 저장소에서 reports/merged_tiff/로 내보냅니다. 타임랩스 프레임은 t축에, z 슬라이스는 z축에 놓입니다(읽을 때 투영). 이전 레이아웃(stack/, masks/, merged/*.npy, images/<plate>.ome.zarr)도 계속 읽습니다. 기본값 'ome-zarr'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -11831,6 +11831,20 @@
       "source_sha256": "f8a1db92103d26e9e55d94f4b92ba7747d0accdc020f2310ea6467f3b98a692e",
       "source": "Run modules on source folders one after another while you keep adding jobs",
       "translation": "작업을 계속 추가하는 동안 모듈을 소스 폴더에서 하나씩 차례로 실행합니다"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source_sha256": "730093e3800f496007d4b1ccf866d070af0f10cf2fd5178f0e8fad725b7af523",
+      "source": "How many fields are sampled at random into test/merged (v1) or cache/measure_test/fov.ome.zarr (v2) when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "translation": "measure-and-crop 파이프라인에서 test_mode가 켜져 있을 때 test/merged(v1) 또는 cache/measure_test/fov.ome.zarr(v2)로 무작위 추출하는 시야 수이며, 측정이 작은 부분집합에서 실행됩니다. 소수의 시야가 대표성이 없으면 값을 올리십시오. 파일이 하나 늘 때마다 측정을 한 번 더 전부 실행해야 합니다. 기본값 10."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source_sha256": "903b42cac84424a90940f4638dbcfea5d443bc84657dcb3c0159f1ad51bdedeb",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged fields into test/merged (v1) or into cache/measure_test/fov.ome.zarr (v2). Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "translation": "전체 폴더 대신 작은 무작위 부분집합에서 파이프라인을 실행합니다. Mask Generation은 test_images(기본값 10)개의 완전한 이미지 세트를 <src>/test에 복사하고 그곳에서 작업하며, measure_crop은 test_nr(기본값 10)개의 병합 시야를 test/merged(v1) 또는 cache/measure_test/fov.ome.zarr (v2)에 복사합니다. 둘 다 verbose와 plot도 켭니다. 전체 플레이트를 실행하기 전에 채널 지정, 지름, 임계값을 확인하는 데 사용합니다. 기본값 False."
     }
   ]
 }

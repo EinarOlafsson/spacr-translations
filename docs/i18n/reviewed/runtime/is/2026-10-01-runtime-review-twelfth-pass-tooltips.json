@@ -530,6 +530,22 @@
       "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
       "translation": "Núllvísaðar myndrásir sem haldið er í merged/*.npy og mældar af measure_crop; hver færsla gefur eigin styrkdálka <object>_channel_<n>_*. Lengd listans ákvarðar hvar grímurnar lenda, svo cell/nucleus/pathogen_mask_dim verða að færast ef þú breytir honum. Forvinnsla endurstillir hann þegjandi í range(n) þegar hann passar ekki við fjölda rásamappa sem finnast. Sjálfgefið [0,1,2,3]. External Masks byrjar með []; þar þýðir tómur listi hverja greinda styrkrás, ekki engar rásir.",
       "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
+      "translation": "Hve margar skrár eru teknar af handahófi úr merged/ í test/merged þegar test_mode er virkt í mæli- og skurðarferlinu, svo mælingin keyri á litlu undirsafni. Hækkaðu ef fáein sjónsvið eru ekki lýsandi; hver viðbótarskrá kostar heila mælingarumferð. Sjálfgefið 10.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
+      "translation": "Keyra ferlið á litlu slembiúrtaki í stað allrar möppunnar. Grímugerð afritar test_images (sjálfgefið 10) heil myndasöfn í <src>/test og vinnur þar; measure_crop afritar test_nr (sjálfgefið 10) sameinuð fylki í test/merged. Hvort tveggja þvingar einnig verbose og plot á. Notaðu þetta til að athuga úthlutun rása, þvermál og þröskulda áður en lagt er í heila plötu. Sjálfgefið False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -2248,13 +2264,6 @@
       "source": "How many fields spacr.diameter.estimate_diameters reads before it proposes cell_diameter, nucleus_diameter and pathogen_diameter from blob statistics instead of requiring manual estimation. Fields are taken on an even stride across the sorted plate, so rows and columns are both represented rather than the first few wells; each field costs about a second of CPU and loads neither torch nor Cellpose. Increase it to 10–20 when wells are heterogeneous or confidence is low; decrease it to 2–3 for a faster preliminary estimate. Default 5.",
       "source_sha256": "919d14124906195562dd63fa2f07bb337bd80bf624d4c14d40b44202cf2917d6",
       "translation": "Hve mörg sjónsvið spacr.diameter.estimate_diameters les áður en það stingur upp á cell_diameter, nucleus_diameter og pathogen_diameter út frá tölfræði klessa í stað þess að krefjast handvirks mats. Sjónsvið eru tekin með jöfnu skrefi yfir raðaða plötuna, svo bæði raðir og dálkar eiga fulltrúa frekar en fyrstu fáeinu brunnarnir; hvert sjónsvið kostar um sekúndu af CPU og hleður hvorki torch né Cellpose. Hækkaðu í 10–20 þegar brunnar eru ólíkir eða öryggi lítið; lækkaðu í 2–3 fyrir hraðara bráðabirgðamat. Sjálfgefið 5."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_nr",
-      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
-      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
-      "translation": "Hve margar skrár eru teknar af handahófi úr merged/ í test/merged þegar test_mode er virkt í mæli- og skurðarferlinu, svo mælingin keyri á litlu undirsafni. Hækkaðu ef fáein sjónsvið eru ekki lýsandi; hver viðbótarskrá kostar heila mælingarumferð. Sjálfgefið 10."
     },
     {
       "table": "setting_tooltips",
@@ -4432,13 +4441,6 @@
       "source": "Run the backbone's forward pass through torch.utils.checkpoint: intermediate activations are discarded and recomputed during the backward pass, trading extra compute for a large drop in activation memory. Enable when a bigger batch_size or image_size gives CUDA out-of-memory; disable for the fastest epochs when VRAM is not the constraint. Default True.",
       "source_sha256": "7b9cf49391d84e9eaf348e9f8d1063f4f8d0e082e5de16d83733c0c8479756ac",
       "translation": "Keyra framumferð grunnnetsins gegnum torch.utils.checkpoint: millivirkjunum er hent og þær endurreiknaðar í bakumferðinni, sem skiptir aukareikningi fyrir mikla minnkun á minni virkjana. Virkjaðu þegar stærri batch_size eða image_size gefur CUDA-minnisskort; slökktu fyrir hröðustu umferðirnar þegar VRAM er ekki takmörkunin. Sjálfgefið True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_mode",
-      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
-      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
-      "translation": "Keyra ferlið á litlu slembiúrtaki í stað allrar möppunnar. Grímugerð afritar test_images (sjálfgefið 10) heil myndasöfn í <src>/test og vinnur þar; measure_crop afritar test_nr (sjálfgefið 10) sameinuð fylki í test/merged. Hvort tveggja þvingar einnig verbose og plot á. Notaðu þetta til að athuga úthlutun rása, þvermál og þröskulda áður en lagt er í heila plötu. Sjálfgefið False."
     },
     {
       "table": "setting_tooltips",

@@ -490,6 +490,22 @@
       "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
       "translation": "merged/*.npy에 유지되고 measure_crop이 측정하는 0부터 시작하는 이미지 채널입니다. 각 항목은 자체 <object>_channel_<n>_* 강도 열을 생성합니다. 목록 길이가 마스크 위치를 정하므로, 이를 바꾸면 cell/nucleus/pathogen_mask_dim도 이동해야 합니다. 발견된 채널 폴더 수와 일치하지 않으면 전처리가 이를 조용히 range(n)으로 재설정합니다. 기본값 [0,1,2,3]. External Masks는 []로 시작하며, 그곳에서 빈 목록은 채널 없음이 아니라 검출된 모든 강도 채널을 의미합니다.",
       "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
+      "translation": "measure-and-crop 파이프라인에서 test_mode가 켜져 있을 때 merged/에서 test/merged로 무작위 샘플링하는 파일 수로, 측정이 작은 부분 집합에서 실행되게 합니다. 몇 개의 시야가 대표성이 없다면 높이십시오. 파일 하나가 추가될 때마다 전체 측정 한 번의 비용이 듭니다. 기본값 10.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
+      "translation": "폴더 전체 대신 작은 무작위 부분 집합으로 파이프라인을 실행합니다. 마스크 생성은 test_images(기본값 10)개의 전체 이미지 세트를 <src>/test로 복사하여 거기서 작업하고, measure_crop은 test_nr(기본값 10)개의 병합 배열을 test/merged로 복사합니다. 둘 다 verbose와 plot도 강제로 켭니다. 플레이트 전체를 처리하기 전에 채널 할당, 직경 및 임계값을 확인하는 데 사용하십시오. 기본값 False.",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -2082,13 +2098,6 @@
       "source": "How many fields spacr.diameter.estimate_diameters reads before it proposes cell_diameter, nucleus_diameter and pathogen_diameter from blob statistics instead of requiring manual estimation. Fields are taken on an even stride across the sorted plate, so rows and columns are both represented rather than the first few wells; each field costs about a second of CPU and loads neither torch nor Cellpose. Increase it to 10–20 when wells are heterogeneous or confidence is low; decrease it to 2–3 for a faster preliminary estimate. Default 5.",
       "source_sha256": "919d14124906195562dd63fa2f07bb337bd80bf624d4c14d40b44202cf2917d6",
       "translation": "spacr.diameter.estimate_diameters 함수가 수동 추정 대신 블롭 통계로부터 cell_diameter, nucleus_diameter 및 pathogen_diameter를 제안하기 전에 읽는 시야 수입니다. 시야는 정렬된 플레이트 전체에서 일정한 간격으로 선택되므로 처음 몇 개의 웰이 아니라 행과 열이 모두 대표됩니다. 시야당 CPU 약 1초가 들며 torch나 Cellpose를 불러오지 않습니다. 웰이 이질적이거나 신뢰도가 낮으면 10–20으로 늘리고, 빠른 예비 추정에는 2–3으로 줄이십시오. 기본값 5."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_nr",
-      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
-      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
-      "translation": "measure-and-crop 파이프라인에서 test_mode가 켜져 있을 때 merged/에서 test/merged로 무작위 샘플링하는 파일 수로, 측정이 작은 부분 집합에서 실행되게 합니다. 몇 개의 시야가 대표성이 없다면 높이십시오. 파일 하나가 추가될 때마다 전체 측정 한 번의 비용이 듭니다. 기본값 10."
     },
     {
       "table": "setting_tooltips",
@@ -4000,13 +4009,6 @@
       "source": "Run the backbone's forward pass through torch.utils.checkpoint: intermediate activations are discarded and recomputed during the backward pass, trading extra compute for a large drop in activation memory. Enable when a bigger batch_size or image_size gives CUDA out-of-memory; disable for the fastest epochs when VRAM is not the constraint. Default True.",
       "source_sha256": "7b9cf49391d84e9eaf348e9f8d1063f4f8d0e082e5de16d83733c0c8479756ac",
       "translation": "백본의 순방향 계산을 torch.utils.checkpoint 함수로 실행합니다. 중간 활성화를 버리고 역방향 계산 중에 다시 계산하여, 추가 계산을 대가로 활성화 메모리를 크게 줄입니다. 더 큰 batch_size나 image_size에서 CUDA 메모리 부족이 발생하면 활성화하고, VRAM이 제약이 아니면 가장 빠른 에포크를 위해 비활성화하십시오. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_mode",
-      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
-      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
-      "translation": "폴더 전체 대신 작은 무작위 부분 집합으로 파이프라인을 실행합니다. 마스크 생성은 test_images(기본값 10)개의 전체 이미지 세트를 <src>/test로 복사하여 거기서 작업하고, measure_crop은 test_nr(기본값 10)개의 병합 배열을 test/merged로 복사합니다. 둘 다 verbose와 plot도 강제로 켭니다. 플레이트 전체를 처리하기 전에 채널 할당, 직경 및 임계값을 확인하는 데 사용하십시오. 기본값 False."
     },
     {
       "table": "setting_tooltips",

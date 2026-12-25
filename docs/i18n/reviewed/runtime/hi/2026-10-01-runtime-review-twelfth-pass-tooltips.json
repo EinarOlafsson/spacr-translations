@@ -506,6 +506,22 @@
       "source_sha256": "7beb99685c36298b4bb708f2fc66377324b093b8f0923080d1aa6566a6a65b62",
       "translation": "merged/*.npy में रखे गए और measure_crop द्वारा मापे गए शून्य-सूचकांकित छवि चैनल; हर प्रविष्टि अपने <object>_channel_<n>_* तीव्रता कॉलम बनाती है। सूची की लंबाई तय करती है कि मास्क कहाँ आते हैं, इसलिए इसे बदलने पर cell/nucleus/pathogen_mask_dim को खिसकाना होगा। जब यह मिले चैनल फ़ोल्डरों की संख्या से मेल नहीं खाता तो प्रीप्रोसेसिंग इसे चुपचाप range(n) पर रीसेट करती है। डिफ़ॉल्ट [0,1,2,3]। External Masks [] से शुरू होता है; वहाँ खाली सूची का अर्थ हर पहचाना गया तीव्रता चैनल है, न कि शून्य चैनल।",
       "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
+      "translation": "measure-and-crop पाइपलाइन में test_mode चालू होने पर merged/ से test/merged में कितनी फ़ाइलें यादृच्छिक रूप से ली जाती हैं, ताकि माप एक छोटे उपसमुच्चय पर चले। यदि कुछ दृश्य-क्षेत्र प्रतिनिधि न हों तो अधिक मान का उपयोग करें; हर अतिरिक्त फ़ाइल एक पूर्ण माप पास लेती है। डिफ़ॉल्ट 10।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
+      "translation": "पूरे फ़ोल्डर के बजाय एक छोटे यादृच्छिक उपसमुच्चय पर पाइपलाइन चलाएँ। मास्क निर्माण test_images (डिफ़ॉल्ट 10) पूर्ण छवि सेट <src>/test में कॉपी करता है और वहीं काम करता है; measure_crop test_nr (डिफ़ॉल्ट 10) merged ऐरे test/merged में कॉपी करता है। दोनों verbose और plot को भी चालू करते हैं। पूरी प्लेट चलाने से पहले चैनल असाइनमेंट, व्यास और सीमाएँ जाँचने के लिए इसका उपयोग करें। डिफ़ॉल्ट False।",
+      "retired": "2026-12-24: the English source changed (train 1617); the current wording is reviewed in 2026-12-24-source-updates.json."
     }
   ],
   "retirement_2026_10_04": "The glm_transform_conflict setting was retired (8456beae0); its source-bound reviews are kept here for history and no longer load.",
@@ -2231,13 +2247,6 @@
       "source": "How many fields spacr.diameter.estimate_diameters reads before it proposes cell_diameter, nucleus_diameter and pathogen_diameter from blob statistics instead of requiring manual estimation. Fields are taken on an even stride across the sorted plate, so rows and columns are both represented rather than the first few wells; each field costs about a second of CPU and loads neither torch nor Cellpose. Increase it to 10–20 when wells are heterogeneous or confidence is low; decrease it to 2–3 for a faster preliminary estimate. Default 5.",
       "source_sha256": "919d14124906195562dd63fa2f07bb337bd80bf624d4c14d40b44202cf2917d6",
       "translation": "spacr.diameter.estimate_diameters कितने दृश्य-क्षेत्र पढ़ता है, इससे पहले कि वह मैन्युअल अनुमान माँगने के बजाय blob सांख्यिकी से cell_diameter, nucleus_diameter और pathogen_diameter प्रस्तावित करे। दृश्य-क्षेत्र क्रमबद्ध प्लेट पर समान अंतराल पर लिए जाते हैं, इसलिए पहले कुछ वेल के बजाय पंक्तियाँ और कॉलम दोनों प्रतिनिधित्व पाते हैं; हर दृश्य-क्षेत्र लगभग एक सेकंड CPU लेता है और न torch न Cellpose लोड करता है। जब वेल विषम हों या विश्वास कम हो तो इसे 10–20 तक बढ़ाएँ; तेज़ प्रारंभिक अनुमान के लिए इसे 2–3 तक घटाएँ। डिफ़ॉल्ट 5।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_nr",
-      "source": "How many files are sampled at random from merged/ into test/merged when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
-      "source_sha256": "5009fad293fd375a75e2aa615a97e91d9e80a7380db54264b2175be5a191eb31",
-      "translation": "measure-and-crop पाइपलाइन में test_mode चालू होने पर merged/ से test/merged में कितनी फ़ाइलें यादृच्छिक रूप से ली जाती हैं, ताकि माप एक छोटे उपसमुच्चय पर चले। यदि कुछ दृश्य-क्षेत्र प्रतिनिधि न हों तो अधिक मान का उपयोग करें; हर अतिरिक्त फ़ाइल एक पूर्ण माप पास लेती है। डिफ़ॉल्ट 10।"
     },
     {
       "table": "setting_tooltips",
@@ -4429,13 +4438,6 @@
       "source": "Run the backbone's forward pass through torch.utils.checkpoint: intermediate activations are discarded and recomputed during the backward pass, trading extra compute for a large drop in activation memory. Enable when a bigger batch_size or image_size gives CUDA out-of-memory; disable for the fastest epochs when VRAM is not the constraint. Default True.",
       "source_sha256": "7b9cf49391d84e9eaf348e9f8d1063f4f8d0e082e5de16d83733c0c8479756ac",
       "translation": "बैकबोन का forward पास torch.utils.checkpoint से चलाएँ: मध्यवर्ती सक्रियताएँ त्याग दी जाती हैं और backward पास के दौरान पुनः गणना की जाती हैं, अतिरिक्त गणना के बदले सक्रियण मेमोरी में बड़ी कमी। जब बड़ा batch_size या image_size CUDA मेमोरी-समाप्ति दे तो सक्षम करें; जब VRAM बाधा न हो तो सबसे तेज़ एपॉक के लिए बंद करें। डिफ़ॉल्ट True।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_mode",
-      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged arrays into test/merged. Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
-      "source_sha256": "56913ff97d92c5f890514b4e9d8c6708f7546106ce6e7810ddbbab87ce0cd190",
-      "translation": "पूरे फ़ोल्डर के बजाय एक छोटे यादृच्छिक उपसमुच्चय पर पाइपलाइन चलाएँ। मास्क निर्माण test_images (डिफ़ॉल्ट 10) पूर्ण छवि सेट <src>/test में कॉपी करता है और वहीं काम करता है; measure_crop test_nr (डिफ़ॉल्ट 10) merged ऐरे test/merged में कॉपी करता है। दोनों verbose और plot को भी चालू करते हैं। पूरी प्लेट चलाने से पहले चैनल असाइनमेंट, व्यास और सीमाएँ जाँचने के लिए इसका उपयोग करें। डिफ़ॉल्ट False।"
     },
     {
       "table": "setting_tooltips",

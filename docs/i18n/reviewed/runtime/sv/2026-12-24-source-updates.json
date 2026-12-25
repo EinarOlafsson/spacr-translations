@@ -1216,9 +1216,9 @@
     {
       "table": "setting_tooltips",
       "key": "mask_image_format",
-      "source_sha256": "068776c7fc34348a39ad0ecdc65b69e74ebf862cec920dd164af7fbd94b70adc",
-      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy as before; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
-      "translation": "Var Mask Generation lagrar bildfälten som Measure läser. 'ome-zarr' lagrar varje bildfält i fov.ome.zarr i projektmappen: de inspelade kanalerna i sin egen dtype (ingen mapp stack/) och masken för varje steg som etikettbilder (ingen mapp masks/); ingen merged/*.npy skrivs. 'npy' skriver stack/*.npy och merged/*.npy som tidigare; 'tiff' lägger till merged_tiff/<field>.tif och <field>_<object>_mask.tif. Tidsserieramar läggs på en t-axel, z-skivor på en z-axel (projicerade vid läsning). Äldre upplägg (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) läses fortfarande. Standard 'ome-zarr'. Alfa."
+      "source_sha256": "791885adfe83cec60a14e56788589b064a67e59e41e28f9c65c06220157dc38c",
+      "source": "Where Mask Generation keeps the fields Measure reads. 'ome-zarr' stores each field in fov.ome.zarr in the project folder: the acquired channels in their own dtype (no stack/ folder) and the masks of every stage as label images (no masks/ folder); no merged/*.npy is written. 'npy' writes stack/*.npy and merged/*.npy in a v1 project; 'tiff' adds merged_tiff/<field>.tif and <field>_<object>_mask.tif. A v2 project keeps every field in images/fov.ome.zarr whatever the value: 'npy' and 'tiff' write no .npy there, and 'tiff' exports its TIFF copy from the store to reports/merged_tiff/. Timelapse frames go on a t axis, z slices on a z axis (projected when read). Older layouts (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) still read. Default 'ome-zarr'. Alpha.",
+      "translation": "Var Mask Generation lagrar de fält som Measure läser. 'ome-zarr' lagrar varje fält i fov.ome.zarr i projektmappen: de insamlade kanalerna med sin egen dtype (ingen stack/-mapp) och masker från varje steg som etikettbilder (ingen masks/-mapp); ingen merged/*.npy skrivs. 'npy' skriver stack/*.npy och merged/*.npy i ett v1-projekt; 'tiff' lägger till merged_tiff/<field>.tif och <field>_<object>_mask.tif. Ett v2-projekt behåller varje fält i images/fov.ome.zarr oavsett värde: 'npy' och 'tiff' skriver där inga .npy, och 'tiff' exporterar sin TIFF-kopia från lagret till reports/merged_tiff/. Tidsserieramar läggs på en t-axel, z-skikt på en z-axel (projiceras vid läsning). Äldre layouter (stack/, masks/, merged/*.npy, images/<plate>.ome.zarr) läses fortfarande. Standard 'ome-zarr'. Alpha."
     },
     {
       "table": "setting_tooltips",
@@ -11831,6 +11831,20 @@
       "source_sha256": "f8a1db92103d26e9e55d94f4b92ba7747d0accdc020f2310ea6467f3b98a692e",
       "source": "Run modules on source folders one after another while you keep adding jobs",
       "translation": "Kör moduler på källmappar efter varandra medan du fortsätter lägga till jobb"
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_nr",
+      "source_sha256": "730093e3800f496007d4b1ccf866d070af0f10cf2fd5178f0e8fad725b7af523",
+      "source": "How many fields are sampled at random into test/merged (v1) or cache/measure_test/fov.ome.zarr (v2) when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
+      "translation": "Antal fält som dras slumpmässigt till test/merged (v1) eller cache/measure_test/fov.ome.zarr (v2) när test_mode är på i pipelinen measure-and-crop, så att mätningen körs på en liten delmängd. Höj värdet om några få fält inte är representativa; varje extra fil kostar ett helt mätningsvarv. Standard 10."
+    },
+    {
+      "table": "setting_tooltips",
+      "key": "test_mode",
+      "source_sha256": "903b42cac84424a90940f4638dbcfea5d443bc84657dcb3c0159f1ad51bdedeb",
+      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged fields into test/merged (v1) or into cache/measure_test/fov.ome.zarr (v2). Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
+      "translation": "Kör pipelinen på en liten slumpmässig delmängd i stället för hela mappen. Mask Generation kopierar test_images (standard 10) kompletta bilduppsättningar till <src>/test och arbetar där; measure_crop kopierar test_nr (standard 10) sammanfogade fält till test/merged (v1) eller till cache/measure_test/fov.ome.zarr (v2). Båda tvingar också verbose och plot till på. Använd det för att kontrollera kanaltilldelning, diametrar och trösklar innan en hel platta körs. Standard False."
     }
   ]
 }

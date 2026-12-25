@@ -137,13 +137,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source_sha256": "b56e919a93e72a0a624de43639111cce090bdca6ef0071937f9358d8343d0d38",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. The offset cannot be estimated from the images, and an estimated value can subtract genuine background signal; set it only from a dark-frame measurement. Default 0.0.",
-      "translation": "원시 카운트로 나타낸 카메라 암전류 오프셋으로, 게인을 적용하기 전에 뺍니다. 오프셋은 이미지에서 추정할 수 없으며 추정값은 실제 배경 신호를 뺄 수 있으므로, 암전류 프레임 측정으로만 설정하십시오. 기본값 0.0."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "threshold",
       "source_sha256": "17b3e609c74aa8265b2265949017fdbf1d317e65c200aebea2f3e3336a647848",
       "source": "Cut-off applied to 'measurement' before the annotation grid loads, so that only the selected objects are labelled. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
@@ -3945,24 +3938,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "extra_nuclei",
-      "source_sha256": "875006e3d19d5319baa95bac7299e93989d09dbfa48a21d73b329115017d3a1d",
-      "source": "'keep_all' keeps every nucleus of a cell that holds several, each as its own nucleus row linked to that cell, and the cell row gets nucleus_count, binucleate and nucleus_ids (its nucleus labels joined by ';'), so the cell table stays one row per physical cell. Measure already keeps every nucleus in the nucleus table; 'drop' adds no columns. The same option in OPS keeps the second nucleus the OPS pairing otherwise drops. Default 'drop'. Alpha.",
-      "translation": "'keep_all'은 여러 핵을 가진 세포의 모든 핵을 각각 그 세포에 연결된 별도의 핵 행으로 유지하며, 세포 행에는 nucleus_count, binucleate, nucleus_ids(핵 레이블을 ';'로 연결한 값)가 추가되므로 세포 표는 실제 세포당 한 행으로 유지됩니다. Measure는 이미 모든 핵을 핵 표에 유지하며, 'drop'은 열을 추가하지 않습니다. OPS의 같은 옵션은 OPS 짝짓기에서 버려지는 두 번째 핵을 유지합니다. 기본값 'drop'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gpu_deterministic",
       "source_sha256": "89582f80ff12af516216f5b73dcb80f210ac64e1f5e409749ca428adc38761dc",
       "source": "Make every GPU segmentation repeatable: torch uses only deterministic algorithms, cuDNN is set to deterministic with benchmarking off, and CUBLAS_WORKSPACE_CONFIG is set to :4096:8 before the model is built. Two runs of the same data then give identical masks, where otherwise they can differ by an object. It is a little slower, and an operation without a deterministic version stops the run with an error naming this setting. It does not change the masks of a run that was already repeatable. Set it before the first model is built in the session. Default False.",
       "translation": "모든 GPU 분할을 재현 가능하게 합니다. torch는 결정론적 알고리즘만 사용하고, cuDNN은 벤치마킹을 끈 결정론적 모드로 설정되며, 모델을 만들기 전에 CUBLAS_WORKSPACE_CONFIG가 :4096:8로 설정됩니다. 그러면 같은 데이터를 두 번 실행해도 동일한 마스크가 나오며, 그렇지 않으면 객체 하나만큼 달라질 수 있습니다. 약간 느리고, 결정론적 버전이 없는 연산이 있으면 이 설정을 명시한 오류와 함께 실행이 중단됩니다. 이미 재현 가능했던 실행의 마스크는 바꾸지 않습니다. 세션에서 첫 모델을 만들기 전에 설정하십시오. 기본값 False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "gpu_fields_in_flight",
-      "source_sha256": "80afdbb776a96e398d37e25a375b6300bba5aea13c00eff613bfb814a2e3e470",
-      "source": "How many phenotype fields ph_segment runs on the GPU at once when ops_ph_segment_overlap is on. 'auto' measures the GPU memory of the first field and runs as many fields as fit in the free memory (or the VRAM cap of the run when smaller), keeping 10 % of the card (of the cap when smaller) and at least 1 GiB free; the count is checked again before each field. A whole number runs that many. After an out-of-memory error the count is lowered and the field runs again. The masks are the same for any value; the tile batch does not change. Default 'auto'.",
-      "translation": "ops_ph_segment_overlap이 켜져 있을 때 ph_segment가 GPU에서 한 번에 실행하는 표현형 시야의 수입니다. 'auto'는 첫 번째 시야의 GPU 메모리를 측정하여 여유 메모리(또는 더 작으면 실행의 VRAM 상한)에 들어가는 만큼의 시야를 실행하며, 카드(더 작으면 상한)의 10 % 만큼과 최소 1 GiB는 비워 두고, 개수는 각 시야 전에 다시 확인합니다. 정수는 그만큼 실행합니다. 메모리 부족 오류가 나면 개수를 낮추고 시야를 다시 실행합니다. 마스크는 값에 관계없이 같으며 타일 배치는 바뀌지 않습니다. 기본값 'auto'."
     },
     {
       "table": "setting_tooltips",

@@ -1,0 +1,34 @@
+{
+  "language": "zh_CN",
+  "records": [
+    {
+      "key": "extra_nuclei",
+      "source": "What happens to a cell with several nuclei, the rule OPS uses (ops_ph_extra_nuclei). 'drop_exclude': the cell keeps one nucleus row, the nucleus it overlaps most; the others get no row, and no nucleus counts as cytoplasm. 'merge': all nuclei of the cell are measured as one nucleus. Both add n_nuclei to the cell row. 'keep_all': every nucleus keeps its own row linked to the cell, and the cell row gets nucleus_count, binucleate and nucleus_ids. 'drop': every nucleus keeps its own row; no column is added. Default 'drop_exclude'; settings files saved before schema 1184 keep 'drop'. Alpha.",
+      "source_sha256": "31427aa28495d5cf102cd3596d99efc169fd5af8715d4c55d23419679fee18b9",
+      "table": "setting_tooltips",
+      "translation": "含多个细胞核的细胞如何处理，即 OPS 使用的规则（ops_ph_extra_nuclei）。'drop_exclude'：细胞保留一个细胞核行，即与其重叠最多的细胞核；其余细胞核没有行，且没有细胞核计为细胞质。'merge'：细胞的所有细胞核作为一个细胞核进行测量。两者都会在细胞行中增加 n_nuclei。'keep_all'：每个细胞核保留与该细胞关联的自己的行，细胞行会增加 nucleus_count、binucleate 和 nucleus_ids。'drop'：每个细胞核保留自己的行；不增加列。默认值 'drop_exclude'；在架构 1184 之前保存的设置文件保持 'drop'。Alpha。"
+    },
+    {
+      "key": "gpu_fields_in_flight",
+      "source": "How many phenotype fields (OPS ph_segment with ops_ph_segment_overlap) or resident batches (Make Masks) run on the GPU at once. 'auto' measures one and runs as many as fit in the free memory or the VRAM cap of the run, keeping 10 % of it and at least 1 GiB free, checked again before each one. A whole number runs that many. After an out-of-memory error the count is lowered and that one runs again. The masks are the same for any value. Make Masks runs one at a time on the CPU, with mask_workers_per_gpu above 1 and for timelapse or z/t stacks. Default 'auto'.",
+      "source_sha256": "0365a153ec36eaec09b589a622f8b0f40a89b89c6c5c3dcb305e65fe0d0591e5",
+      "table": "setting_tooltips",
+      "translation": "同时在 GPU 上运行多少个表型视野（OPS ph_segment 配合 ops_ph_segment_overlap）或常驻批次（Make Masks）。'auto' 先测量一个，然后运行空闲内存或运行的显存上限所能容纳的数量，并保留其 10 % 以及至少 1 GiB 空闲，每个运行之前都会再次检查。整数则运行该数量。发生内存不足错误后，会调低数量并重新运行出错的那个。任何取值下掩膜都相同。Make Masks 在 mask_workers_per_gpu 大于 1 时，以及对延时或 z/t 堆栈，在 CPU 上逐个运行。默认值 'auto'。"
+    },
+    {
+      "key": "illumination_dark",
+      "source": "Camera dark offset in raw counts, subtracted before the flat field divides the pixels and added back after it. The offset cannot be estimated from the images, and an estimated value can subtract genuine background signal; set it only from a dark-frame measurement. Default 0.0.",
+      "source_sha256": "088c5a714b9b7fab538406e64946d58aa25325a8df3a69bc784970b905074780",
+      "table": "setting_tooltips",
+      "translation": "相机暗偏移，以原始计数计，在平场除以像素之前减去，之后再加回。该偏移无法由图像估计，估计值可能减去真实的背景信号；只能依据暗帧测量设置。默认值 0.0。"
+    },
+    {
+      "key": "png_size",
+      "source": "Output crop size as [width, height] in pixels, centred on the object centroid and cut by the OPS crop cutter (spacr.crops.object_window and cut_object_crop), so a PNG crop and an OPS crop of one object and size hold the same pixels; larger keeps more surroundings, smaller clips large objects. Should match the classifier input size (default [224,224]). With several crop_mode entries pass a list of lists, one size per mode, or a single size is reused for all.",
+      "source_sha256": "a4e8c8bc115f46a9028b2d62a2c7a886eb1ccfcfcf252e4386275a32d6bf001c",
+      "table": "setting_tooltips",
+      "translation": "输出裁剪图尺寸，以像素为单位的 [宽, 高]，以对象质心为中心，由 OPS 裁剪器（spacr.crops.object_window 和 cut_object_crop）裁出，因此同一对象、同一尺寸的 PNG 裁剪图与 OPS 裁剪图包含相同的像素；较大的值保留更多周围区域，较小的值会裁掉大型对象。应与分类器输入尺寸一致（默认值 [224,224]）。有多个 crop_mode 条目时，传入嵌套列表，每个模式一个尺寸；或传入单个尺寸供所有模式复用。"
+    }
+  ],
+  "schema": 1
+}

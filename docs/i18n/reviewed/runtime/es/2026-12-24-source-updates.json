@@ -116,13 +116,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source_sha256": "b56e919a93e72a0a624de43639111cce090bdca6ef0071937f9358d8343d0d38",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. The offset cannot be estimated from the images, and an estimated value can subtract genuine background signal; set it only from a dark-frame measurement. Default 0.0.",
-      "translation": "Desplazamiento de oscuridad de la cámara en cuentas sin procesar, que se resta antes de aplicar la ganancia. El desplazamiento no se puede estimar a partir de las imágenes, y un valor estimado puede restar señal de fondo real; defínalo solo a partir de una medición de fotograma oscuro. Valor predeterminado: 0.0."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "threshold",
       "source_sha256": "17b3e609c74aa8265b2265949017fdbf1d317e65c200aebea2f3e3336a647848",
       "source": "Cut-off applied to 'measurement' before the annotation grid loads, so that only the selected objects are labelled. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
@@ -3931,24 +3924,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "extra_nuclei",
-      "source_sha256": "875006e3d19d5319baa95bac7299e93989d09dbfa48a21d73b329115017d3a1d",
-      "source": "'keep_all' keeps every nucleus of a cell that holds several, each as its own nucleus row linked to that cell, and the cell row gets nucleus_count, binucleate and nucleus_ids (its nucleus labels joined by ';'), so the cell table stays one row per physical cell. Measure already keeps every nucleus in the nucleus table; 'drop' adds no columns. The same option in OPS keeps the second nucleus the OPS pairing otherwise drops. Default 'drop'. Alpha.",
-      "translation": "'keep_all' conserva todos los núcleos de una célula que contiene varios, cada uno como su propia fila de núcleo vinculada a esa célula, y la fila de la célula recibe nucleus_count, binucleate y nucleus_ids (sus etiquetas de núcleo unidas con ';'), de modo que la tabla de células sigue teniendo una fila por célula física. Measure ya conserva todos los núcleos en la tabla de núcleos; 'drop' no añade columnas. La misma opción en OPS conserva el segundo núcleo que el emparejamiento de OPS descartaría. Valor predeterminado: 'drop'. Alfa."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gpu_deterministic",
       "source_sha256": "89582f80ff12af516216f5b73dcb80f210ac64e1f5e409749ca428adc38761dc",
       "source": "Make every GPU segmentation repeatable: torch uses only deterministic algorithms, cuDNN is set to deterministic with benchmarking off, and CUBLAS_WORKSPACE_CONFIG is set to :4096:8 before the model is built. Two runs of the same data then give identical masks, where otherwise they can differ by an object. It is a little slower, and an operation without a deterministic version stops the run with an error naming this setting. It does not change the masks of a run that was already repeatable. Set it before the first model is built in the session. Default False.",
       "translation": "Hace repetible cada segmentación en GPU: torch usa solo algoritmos deterministas, cuDNN se configura como determinista con la evaluación comparativa desactivada y CUBLAS_WORKSPACE_CONFIG se establece en :4096:8 antes de construir el modelo. Dos ejecuciones con los mismos datos dan entonces máscaras idénticas, mientras que de otro modo pueden diferir en un objeto. Es algo más lento, y una operación sin versión determinista detiene la ejecución con un error que nombra este ajuste. No cambia las máscaras de una ejecución que ya era repetible. Defínalo antes de construir el primer modelo de la sesión. Valor predeterminado: False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "gpu_fields_in_flight",
-      "source_sha256": "80afdbb776a96e398d37e25a375b6300bba5aea13c00eff613bfb814a2e3e470",
-      "source": "How many phenotype fields ph_segment runs on the GPU at once when ops_ph_segment_overlap is on. 'auto' measures the GPU memory of the first field and runs as many fields as fit in the free memory (or the VRAM cap of the run when smaller), keeping 10 % of the card (of the cap when smaller) and at least 1 GiB free; the count is checked again before each field. A whole number runs that many. After an out-of-memory error the count is lowered and the field runs again. The masks are the same for any value; the tile batch does not change. Default 'auto'.",
-      "translation": "Cuántos campos de fenotipo ejecuta ph_segment a la vez en la GPU cuando ops_ph_segment_overlap está activado. 'auto' mide la memoria de GPU del primer campo y ejecuta tantos campos como quepan en la memoria libre (o en el límite de VRAM de la ejecución cuando es menor), dejando libre el 10 % de la tarjeta (del límite cuando es menor) y al menos 1 GiB; el número se vuelve a comprobar antes de cada campo. Un número entero ejecuta esa cantidad. Tras un error de falta de memoria, el número se reduce y el campo se ejecuta de nuevo. Las máscaras son las mismas con cualquier valor; el lote de teselas no cambia. Valor predeterminado: 'auto'."
     },
     {
       "table": "setting_tooltips",

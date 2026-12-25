@@ -151,13 +151,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "illumination_dark",
-      "source_sha256": "b56e919a93e72a0a624de43639111cce090bdca6ef0071937f9358d8343d0d38",
-      "source": "Camera dark offset in raw counts, subtracted before the gain is applied. The offset cannot be estimated from the images, and an estimated value can subtract genuine background signal; set it only from a dark-frame measurement. Default 0.0.",
-      "translation": "相机暗偏移，以原始计数计，在应用增益之前减去。该偏移无法由图像估计，估计值可能减去真实的背景信号；只能依据暗帧测量设置。默认值 0.0。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "threshold",
       "source_sha256": "17b3e609c74aa8265b2265949017fdbf1d317e65c200aebea2f3e3336a647848",
       "source": "Cut-off applied to 'measurement' before the annotation grid loads, so that only the selected objects are labelled. Accepts a number or a quantile code 'q1'-'q9' (q3 = the 30th percentile of that column), or one entry per measurement when measurement is a list. Empty or None loads every object unfiltered. Default 2000 where a numeric cutoff is used; empty where the setting is optional.",
@@ -3931,24 +3924,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "extra_nuclei",
-      "source_sha256": "875006e3d19d5319baa95bac7299e93989d09dbfa48a21d73b329115017d3a1d",
-      "source": "'keep_all' keeps every nucleus of a cell that holds several, each as its own nucleus row linked to that cell, and the cell row gets nucleus_count, binucleate and nucleus_ids (its nucleus labels joined by ';'), so the cell table stays one row per physical cell. Measure already keeps every nucleus in the nucleus table; 'drop' adds no columns. The same option in OPS keeps the second nucleus the OPS pairing otherwise drops. Default 'drop'. Alpha.",
-      "translation": "'keep_all' 保留含多个细胞核的细胞中的每一个细胞核，各自作为与该细胞关联的细胞核行；细胞行会增加 nucleus_count、binucleate 和 nucleus_ids（其细胞核标签以 ';' 连接），因此细胞表仍然每个实际细胞占一行。Measure 已在细胞核表中保留每个细胞核；'drop' 不增加列。OPS 中的同一选项会保留 OPS 配对原本丢弃的第二个细胞核。默认值 'drop'。Alpha。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "gpu_deterministic",
       "source_sha256": "89582f80ff12af516216f5b73dcb80f210ac64e1f5e409749ca428adc38761dc",
       "source": "Make every GPU segmentation repeatable: torch uses only deterministic algorithms, cuDNN is set to deterministic with benchmarking off, and CUBLAS_WORKSPACE_CONFIG is set to :4096:8 before the model is built. Two runs of the same data then give identical masks, where otherwise they can differ by an object. It is a little slower, and an operation without a deterministic version stops the run with an error naming this setting. It does not change the masks of a run that was already repeatable. Set it before the first model is built in the session. Default False.",
       "translation": "使每次 GPU 分割可重复：torch 只使用确定性算法，cuDNN 设为确定性并关闭基准测试，在构建模型之前将 CUBLAS_WORKSPACE_CONFIG 设为 :4096:8。同一数据的两次运行因而给出相同的掩膜，否则它们可能相差一个对象。这会稍慢；没有确定性版本的操作会使运行停止，并给出点名此设置的错误。它不会改变本来就可重复的运行的掩膜。请在会话中构建第一个模型之前设置。默认值 False。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "gpu_fields_in_flight",
-      "source_sha256": "80afdbb776a96e398d37e25a375b6300bba5aea13c00eff613bfb814a2e3e470",
-      "source": "How many phenotype fields ph_segment runs on the GPU at once when ops_ph_segment_overlap is on. 'auto' measures the GPU memory of the first field and runs as many fields as fit in the free memory (or the VRAM cap of the run when smaller), keeping 10 % of the card (of the cap when smaller) and at least 1 GiB free; the count is checked again before each field. A whole number runs that many. After an out-of-memory error the count is lowered and the field runs again. The masks are the same for any value; the tile batch does not change. Default 'auto'.",
-      "translation": "当 ops_ph_segment_overlap 开启时，ph_segment 在 GPU 上同时运行多少个表型视野。'auto' 测量第一个视野的 GPU 内存，并运行空闲内存（或运行的显存上限，若更小）所能容纳的视野数，同时保留显卡（或上限，若更小）的 10 % 以及至少 1 GiB 空闲；每个视野之前都会再次检查该数量。整数则运行该数量。发生内存不足错误后，会调低数量并重新运行该视野。任何取值下掩膜都相同；图块批大小不变。默认值 'auto'。"
     },
     {
       "table": "setting_tooltips",

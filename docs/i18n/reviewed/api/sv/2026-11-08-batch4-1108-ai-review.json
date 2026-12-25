@@ -1458,18 +1458,20 @@
       "label": "spacr.ops_tvn#4",
       "source": "Two implementations are given. :func:`tvn_in_memory` holds every cell at once, as Brieflow does. :func:`fit_tvn_streamed` reads one batch at a time and keeps only the control cells and a PCA sample, so a plate or a pool of plates never sits in memory; :meth:`TVNModel.transform` then applies the fitted model batch by batch.",
       "source_sha256": "ee0d5dc90521fb90af68c8ee91ea693ca01412cbdb5da62b1bf685ea8b2a74d9",
-      "translation": "Två implementeringar finns. :func:`tvn_in_memory` håller alla celler på en gång, så som Brieflow gör. :func:`fit_tvn_streamed` läser en batch i taget och behåller bara kontrollcellerna och ett PCA-urval, så att en platta eller en sammanslagning av plattor aldrig ligger i minnet; :meth:`TVNModel.transform` tillämpar sedan den anpassade modellen batch för batch."
+      "translation": "Två implementeringar finns. :func:`tvn_in_memory` håller alla celler på en gång, så som Brieflow gör. :func:`fit_tvn_streamed` läser en batch i taget och behåller bara kontrollcellerna och ett PCA-urval, så att en platta eller en sammanslagning av plattor aldrig ligger i minnet; :meth:`TVNModel.transform` tillämpar sedan den anpassade modellen batch för batch.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The whitening makes the low-variance tail sensitive to the PCA fit sample. Step 4 divides every axis by its control spread, so an axis that holds almost no control variance is blown up to the same weight as the first one. Which weak directions survive step 3 depends on the cells in the PCA sample, so two fits that differ only in that sample (or in the order the batches are read) agree on the strong axes but not on the tail. On laboratory microplate A of Funk et al. 2022 the in-memory and the streamed fits give gene-pair cosines that correlate at only r = 0.82, while their string auprc is the same. ``whiten_epsilon`` is added to every axis's control variance at both scaling steps (``x / sqrt(var + epsilon)`` instead of ``x / sqrt(var)``), which shrinks the weak axes: at 3, the default, the two fits correlate at r = 0.93 and the string auprc is at or above Brieflow's. ``whiten_epsilon=0`` is Brieflow's TVN exactly, the setting that reproduces the laboratory microplate A pilot. ``components`` keeps only the leading control axes; it did not help on laboratory microplate A and is off by default.",
-      "label": "spacr.ops_tvn#5",
+      "label": "spacr.ops_tvn#6",
       "source": "THE WHITENING MAKES THE LOW-VARIANCE TAIL SENSITIVE TO THE PCA FIT SAMPLE. Step 4 divides every axis by its control spread, so an axis that holds almost no control variance is blown up to the same weight as the first one. Which weak directions survive step 3 depends on the cells in the PCA sample, so two fits that differ only in that sample (or in the order the batches are read) agree on the strong axes but not on the tail. On plate A of Funk et al. 2022 the in-memory and the streamed fits give gene-pair cosines that correlate at only r = 0.82, while their STRING AUPRC is the same. ``whiten_epsilon`` is added to every axis's control variance at both scaling steps (``x / sqrt(var + epsilon)`` instead of ``x / sqrt(var)``), which shrinks the weak axes: at 3, the default, the two fits correlate at r = 0.93 and the STRING AUPRC is at or above Brieflow's. ``whiten_epsilon=0`` is Brieflow's TVN exactly, the setting that reproduces the plate A pilot. ``components`` keeps only the leading control axes; it did not help on plate A and is off by default.",
       "source_sha256": "5f25cda97f4a2a2db3f88c309ead6a36df750830df0c4af04890f9a38d548bfc",
       "translation": "VITTRANSFORMERINGEN GÖR LÅGVARIANSSVANSEN KÄNSLIG FÖR PCA:NS ANPASSNINGSURVAL. Steg 4 dividerar varje axel med dess kontrollspridning, så en axel som nästan inte bär någon kontrollvarians blåses upp till samma vikt som den första. Vilka svaga riktningar som överlever steg 3 beror på cellerna i PCA-urvalet, så två anpassningar som bara skiljer sig åt i det urvalet (eller i den ordning batcherna läses) stämmer överens om de starka axlarna men inte om svansen. På platta A från Funk et al. 2022 ger anpassningen i minnet och den strömmade anpassningen cosinusvärden för genpar som korrelerar med endast r = 0,82, medan deras STRING AUPRC är densamma. ``whiten_epsilon`` läggs till varje axels kontrollvarians i båda skalningsstegen (``x / sqrt(var + epsilon)`` i stället för ``x / sqrt(var)``), vilket krymper de svaga axlarna: vid 3, standardvärdet, korrelerar de två anpassningarna med r = 0,93 och STRING AUPRC är i nivå med eller över Brieflows. ``whiten_epsilon=0`` är exakt Brieflows TVN, den inställning som reproducerar pilotstudien på platta A. ``components`` behåller bara de ledande kontrollaxlarna; det hjälpte inte på platta A och är avstängt som standard."
     },
     {
       "context": "This is the cell-level TVN of an optical pooled screening experiment. :func:`spacr.batch_correction.spherize_features` is the sphering of microplate sample position-level profiles that pycytominer calls TVN; it is a different step.",
-      "label": "spacr.ops_tvn#6",
+      "label": "spacr.ops_tvn#7",
       "source": "This is the cell-level TVN of an optical pooled screen. :func:`spacr.batch_correction.spherize_features` is the sphering of well-level profiles that pycytominer calls TVN; it is a different step.",
       "source_sha256": "33a57854fd8a528c6746a30fcba2a7d737ba814ed7023b367d61690a1346f2b2",
       "translation": "Detta är TVN på cellnivå för en optisk poolad screen. :func:`spacr.batch_correction.spherize_features` är den sfärisering av profiler på brunnsnivå som pycytominer kallar TVN; det är ett annat steg."
@@ -1737,21 +1739,21 @@
     },
     {
       "context": "``(embedding, info)``: float32 TVN components, one row per cell, and ``info`` with the columns kept, the PCA size and the :func:`tvn_on_controls` notes.",
-      "label": "spacr.ops_tvn.tvn_in_memory#12",
+      "label": "spacr.ops_tvn.tvn_in_memory#13",
       "source": "``(embedding, info)``: float32 TVN components, one row per cell, and ``info`` with the columns kept, the PCA size and the :func:`tvn_on_controls` notes.",
       "source_sha256": "21c8ebecb43789b257c2a3e894f778acb9a579a3611827f22972ee5c1ceca90a",
       "translation": "``(embedding, info)``: TVN-komponenter som float32, en rad per cell, och ``info`` med de behållna kolumnerna, PCA:ns storlek och anteckningarna från :func:`tvn_on_controls`."
     },
     {
       "context": "for an option out of range, mismatched lengths or no control cells.",
-      "label": "spacr.ops_tvn.tvn_in_memory#13",
+      "label": "spacr.ops_tvn.tvn_in_memory#14",
       "source": "for an option out of range, mismatched lengths or no control cells.",
       "source_sha256": "73e59d3d0dde790b7e4d55fd879be7af31089871f1299c6f05818ea929c8a0bd",
       "translation": "för ett alternativ utanför tillåtet intervall, längder som inte stämmer överens eller inga kontrollceller."
     },
     {
       "context": "The PCA sample is centred and scaled on itself, batch by batch, before the fit, which is what the laboratory microplate A pilot did. Everything after that sees every cell. The result therefore depends on ``pca_sample`` and ``seed`` through the PCA axes; see the module notes on the low-variance tail.",
-      "label": "spacr.ops_tvn.tvn_in_memory#14",
+      "label": "spacr.ops_tvn.tvn_in_memory#15",
       "source": "The PCA sample is centred and scaled on itself, batch by batch, before the fit, which is what the plate A pilot did. Everything after that sees every cell. The result therefore depends on ``pca_sample`` and ``seed`` through the PCA axes; see the module notes on the low-variance tail.",
       "source_sha256": "ccfb0689f851212e59b64ec7806dfcecd0304ee299c083e898cda6bd091a2163",
       "translation": "PCA-urvalet centreras och skalas på sig självt, batch för batch, före anpassningen, vilket är vad pilotstudien på platta A gjorde. Allt därefter ser alla celler. Resultatet beror därför på ``pca_sample`` och ``seed`` via PCA-axlarna; se modulens anmärkningar om lågvarianssvansen."
@@ -1903,14 +1905,18 @@
       "label": "spacr.ops_tvn.tvn_options#1",
       "source": "read for ``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components`` and ``ops_tvn_whiten_epsilon``.",
       "source_sha256": "eb45826c9f0d109f5acf60b963fc195bc09108071175c5483e1bbb1c6c3b608c",
-      "translation": "läses för ``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components`` och ``ops_tvn_whiten_epsilon``."
+      "translation": "läses för ``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components`` och ``ops_tvn_whiten_epsilon``.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "keyword arguments for :func:`tvn_in_memory` and :func:`fit_tvn_streamed`; a missing or empty setting takes its default from :data:`TVN_DEFAULTS`.",
       "label": "spacr.ops_tvn.tvn_options#2",
       "source": "keyword arguments for :func:`tvn_in_memory` and :func:`fit_tvn_streamed`; a missing or empty setting takes its default from :data:`TVN_DEFAULTS`.",
       "source_sha256": "2230241802baf6a46c6987cf75beb55a3f814c19c82277b39184ac99b6282e13",
-      "translation": "nyckelordsargument för :func:`tvn_in_memory` och :func:`fit_tvn_streamed`; en saknad eller tom inställning tar sitt standardvärde från :data:`TVN_DEFAULTS`."
+      "translation": "nyckelordsargument för :func:`tvn_in_memory` och :func:`fit_tvn_streamed`; en saknad eller tom inställning tar sitt standardvärde från :data:`TVN_DEFAULTS`.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Guide and gene profiles from per-cell TVN components.",

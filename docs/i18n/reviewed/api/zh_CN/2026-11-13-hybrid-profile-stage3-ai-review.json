@@ -23,7 +23,9 @@
       "label": "spacr.ops_reference.hybrid_profile_rows#1",
       "source": "The Hybrid profile of the OPS profile path is the Brieflow cell recipe's gene table (:func:`spacr.ops_tvn.profile_cell_tables` with the ``brieflow`` recipe) embedded at the gene level: columns with 5 % or more missing values are dropped, other gaps take the column median, constant columns are dropped, the rest are standardised and a PCA keeping ``variance`` of the variance is fitted on the gene rows (:func:`embed_gene_profiles`). The guide rows go through that same fitted transform, so a guide bootstrap (:func:`spacr.ops_clusters.guide_bootstrap_profiles`) moves a gene within the space it is clustered in, without refitting the embedding per draw.",
       "source_sha256": "f56158088b4827e8b72d51066e0ec8a58707e239c79a131ba4f97e9dc0fdb5fa",
-      "translation": "OPS 谱路径中的 Hybrid 谱，是 Brieflow 细胞方案的基因表（:func:`spacr.ops_tvn.profile_cell_tables`，使用 ``brieflow`` 方案）在基因水平上的嵌入：缺失值占 5 % 或以上的列被丢弃，其余缺失以该列中位数填补，恒定列被丢弃，剩余列经标准化后，在基因行上拟合一个保留 ``variance`` 方差的 PCA（:func:`embed_gene_profiles`）。引导 RNA 行经过同一个已拟合的变换，因此引导 RNA 自助抽样（:func:`spacr.ops_clusters.guide_bootstrap_profiles`）会在基因被聚类的同一空间内移动该基因，而无需每次抽样都重新拟合嵌入。"
+      "translation": "OPS 谱路径中的 Hybrid 谱，是 Brieflow 细胞方案的基因表（:func:`spacr.ops_tvn.profile_cell_tables`，使用 ``brieflow`` 方案）在基因水平上的嵌入：缺失值占 5 % 或以上的列被丢弃，其余缺失以该列中位数填补，恒定列被丢弃，剩余列经标准化后，在基因行上拟合一个保留 ``variance`` 方差的 PCA（:func:`embed_gene_profiles`）。引导 RNA 行经过同一个已拟合的变换，因此引导 RNA 自助抽样（:func:`spacr.ops_clusters.guide_bootstrap_profiles`）会在基因被聚类的同一空间内移动该基因，而无需每次抽样都重新拟合嵌入。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the gene table: ``gene``, ``n_cells`` and the profile columns; every row is embedded (filter on ``n_cells`` first).",
@@ -100,14 +102,18 @@
       "label": "spacr.ops_tvn.cells_to_profiles#11",
       "source": "``(genes, guides, info)``: ``genes`` has ``gene``, ``n_cells`` and ``PC_*``; ``guides`` has ``guide``, ``gene``, ``n_cells`` and ``PC_*``; ``info`` has ``cells``, ``pcs``, ``tvn_dims``, ``runtime`` and ``kept_cells`` (``(components, meta)`` or None).",
       "source_sha256": "f450e1ce117335302b3d50654336217dfc51fd5af414bfc55236d14655091d5d",
-      "translation": "``(genes, guides, info)``：``genes`` 包含 ``gene``、``n_cells`` 和 ``PC_*``；``guides`` 包含 ``guide``、``gene``、``n_cells`` 和 ``PC_*``；``info`` 包含 ``cells``、``pcs``、``tvn_dims``、``runtime`` 和 ``kept_cells``（``(components, meta)`` 或 None）。"
+      "translation": "``(genes, guides, info)``：``genes`` 包含 ``gene``、``n_cells`` 和 ``PC_*``；``guides`` 包含 ``guide``、``gene``、``n_cells`` 和 ``PC_*``；``info`` 包含 ``cells``、``pcs``、``tvn_dims``、``runtime`` 和 ``kept_cells``（``(components, meta)`` 或 None）。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a list of one float array per microplate sample position, cells by features, the same columns in every microplate sample position. A ``'c0'`` recipe scales them in place, and the list is emptied once the PCA has used them, to free the memory.",
       "label": "spacr.ops_tvn.cells_to_profiles#2",
       "source": "a list of one float array per well, cells by features, the same columns in every well. A ``'c0'`` recipe scales them in place, and the list is emptied once the PCA has used them, to free the memory.",
       "source_sha256": "0da90c4fe59168f3f256d4753e2a590a4360999380d1791fbcf16d67d6b9a30e",
-      "translation": "由每个孔一个浮点数组组成的列表，行为细胞、列为特征，各孔的列相同。``'c0'`` 方案会原地缩放这些数组；PCA 使用完后列表会被清空，以释放内存。"
+      "translation": "由每个孔一个浮点数组组成的列表，行为细胞、列为特征，各孔的列相同。``'c0'`` 方案会原地缩放这些数组；PCA 使用完后列表会被清空，以释放内存。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "one table per microplate sample position, row for row: ``gene_symbol_0`` (control genes suffixed ``_<guide>``), ``cell_barcode_0`` and ``batch_values``.",
@@ -163,18 +169,22 @@
       "label": "spacr.ops_tvn.profile_cell_tables#1",
       "source": "The cells of every well are filtered and imputed (:func:`_profile_well`), embedded by a PCA keeping 99 % of the variance (:func:`_profile_embedding`), normalised by TVN on the control cells with the well as batch (:func:`tvn_on_controls`, whitening epsilon ``ops_tvn_whiten_epsilon``; 0 is Brieflow's TVN and is computed at single precision as Brieflow does, a positive value at double), and reduced to guides (median of cells) and genes (median of guides, or of cells; with the ``gene_trim`` recipe both take the 10 % trimmed mean of their cells), keeping rows with more than ``ops_profile_min_cells`` cells (:func:`cells_to_profiles`). A hits table can then keep only active genes and the control rows.",
       "source_sha256": "35bea21fb4b474e90adeb00fc7840312fa9f2e6b904a98bcb97399d53386647a",
-      "translation": "每个孔的细胞先经过过滤和插补（:func:`_profile_well`），再由保留 99 % 方差的 PCA 嵌入（:func:`_profile_embedding`），以孔为批次在对照细胞上进行 TVN 归一化（:func:`tvn_on_controls`，白化 epsilon 为 ``ops_tvn_whiten_epsilon``；0 即 Brieflow 的 TVN，并像 Brieflow 一样以单精度计算，正值则以双精度计算），然后汇总为引导 RNA（细胞的中位数）和基因（引导 RNA 的中位数，或细胞的中位数；使用 ``gene_trim`` 方案时两者都取其细胞的 10 % 截尾均值），并保留细胞数多于 ``ops_profile_min_cells`` 的行（:func:`cells_to_profiles`）。随后可用命中表只保留活性基因和对照行。"
+      "translation": "每个孔的细胞先经过过滤和插补（:func:`_profile_well`），再由保留 99 % 方差的 PCA 嵌入（:func:`_profile_embedding`），以孔为批次在对照细胞上进行 TVN 归一化（:func:`tvn_on_controls`，白化 epsilon 为 ``ops_tvn_whiten_epsilon``；0 即 Brieflow 的 TVN，并像 Brieflow 一样以单精度计算，正值则以双精度计算），然后汇总为引导 RNA（细胞的中位数）和基因（引导 RNA 的中位数，或细胞的中位数；使用 ``gene_trim`` 方案时两者都取其细胞的 10 % 截尾均值），并保留细胞数多于 ``ops_profile_min_cells`` 的行（:func:`cells_to_profiles`）。随后可用命中表只保留活性基因和对照行。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "any of the :data:`PROFILE_RECIPE` structured-data names. ``lof`` 1 drops the 1 % of cells a local outlier factor finds on the mean intensities; ``impute`` ``'knn'`` fills gaps by five nearest neighbours, as Brieflow does; ``pca`` ``'brieflow'`` fits the PCA on 100,000 cells standardised by well with Brieflow's sampling; ``agg`` ``'gene'`` takes the median of all of a gene's cells, and ``'gene_trim'`` their 10 % trimmed mean (:data:`PROFILE_TRIM_FRACTION` cut from each end, ``scipy.stats.trim_mean``; guide rows then take the same trimmed mean of their cells); ``nt`` ``'barcode'`` keeps each non-targeting guide as its own row; ``tvn`` ``'brieflow'`` finds the TVN control axes as Brieflow does (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), which the Hybrid profile needs to match Brieflow's recipe value for value.",
       "label": "spacr.ops_tvn.profile_recipe#1",
       "source": "any of the :data:`PROFILE_RECIPE` keys. ``lof`` 1 drops the 1 % of cells a local outlier factor finds on the mean intensities; ``impute`` ``'knn'`` fills gaps by five nearest neighbours, as Brieflow does; ``pca`` ``'brieflow'`` fits the PCA on 100,000 cells standardised by well with Brieflow's sampling; ``agg`` ``'gene'`` takes the median of all of a gene's cells, and ``'gene_trim'`` their 10 % trimmed mean (:data:`PROFILE_TRIM_FRACTION` cut from each end, ``scipy.stats.trim_mean``; guide rows then take the same trimmed mean of their cells); ``nt`` ``'barcode'`` keeps each non-targeting guide as its own row; ``tvn`` ``'brieflow'`` finds the TVN control axes as Brieflow does (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), which the Hybrid profile needs to match Brieflow's recipe value for value.",
       "source_sha256": "2078c0fe9bbab327372b6137fa73520268d18b132c3ec0e07084f7a836b71575",
-      "translation": ":data:`PROFILE_RECIPE` 中的任意键。``lof`` 为 1 时，丢弃局部离群因子在平均强度上找出的 1 % 细胞；``impute`` 为 ``'knn'`` 时，像 Brieflow 一样用五个最近邻填补缺失；``pca`` 为 ``'brieflow'`` 时，按 Brieflow 的抽样方式在 100,000 个按孔标准化的细胞上拟合 PCA；``agg`` 为 ``'gene'`` 时取一个基因所有细胞的中位数，为 ``'gene_trim'`` 时取这些细胞的 10 % 截尾均值（从两端各截去 :data:`PROFILE_TRIM_FRACTION`，``scipy.stats.trim_mean``；引导 RNA 行随后也取其细胞的同样截尾均值）；``nt`` 为 ``'barcode'`` 时，将每个非靶向引导 RNA 各自保留为一行；``tvn`` 为 ``'brieflow'`` 时，像 Brieflow 一样求取 TVN 对照轴（:func:`tvn_on_controls` ``rotation`` ``'brieflow'``），Hybrid 谱需要这一点才能逐值重现 Brieflow 的方案。"
+      "translation": ":data:`PROFILE_RECIPE` 中的任意键。``lof`` 为 1 时，丢弃局部离群因子在平均强度上找出的 1 % 细胞；``impute`` 为 ``'knn'`` 时，像 Brieflow 一样用五个最近邻填补缺失；``pca`` 为 ``'brieflow'`` 时，按 Brieflow 的抽样方式在 100,000 个按孔标准化的细胞上拟合 PCA；``agg`` 为 ``'gene'`` 时取一个基因所有细胞的中位数，为 ``'gene_trim'`` 时取这些细胞的 10 % 截尾均值（从两端各截去 :data:`PROFILE_TRIM_FRACTION`，``scipy.stats.trim_mean``；引导 RNA 行随后也取其细胞的同样截尾均值）；``nt`` 为 ``'barcode'`` 时，将每个非靶向引导 RNA 各自保留为一行；``tvn`` 为 ``'brieflow'`` 时，像 Brieflow 一样求取 TVN 对照轴（:func:`tvn_on_controls` ``rotation`` ``'brieflow'``），Hybrid 谱需要这一点才能逐值重现 Brieflow 的方案。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The steps follow Brieflow's ``tvn_on_controls``: centre and scale on all control cells, rotate onto the principal axes of the control cells, centre and scale every axis on each batch's control cells, then CORAL.",
-      "label": "spacr.ops_tvn.tvn_on_controls#10",
+      "label": "spacr.ops_tvn.tvn_on_controls#11",
       "source": "The steps follow Brieflow's ``tvn_on_controls``: centre and scale on all control cells, rotate onto the principal axes of the control cells, centre and scale every axis on each batch's control cells, then CORAL.",
       "source_sha256": "073ac81334395e1424f821c20b06b26312185143e5143a383498deaa7248d38d",
       "translation": "各步骤遵循 Brieflow 的 ``tvn_on_controls``：在全部对照细胞上居中和缩放，旋转到对照细胞的主轴上，在每个批次的对照细胞上对每个轴居中和缩放，然后进行 CORAL。"
@@ -188,14 +198,14 @@
     },
     {
       "context": "``(embedding, info)``. ``info`` lists the axes kept and the batches CORAL skipped because they had fewer control cells than axes or a singular covariance.",
-      "label": "spacr.ops_tvn.tvn_on_controls#8",
+      "label": "spacr.ops_tvn.tvn_on_controls#9",
       "source": "``(embedding, info)``. ``info`` lists the axes kept and the batches CORAL skipped because they had fewer control cells than axes or a singular covariance.",
       "source_sha256": "e6d0ab8079d9ae1df4cac42c5cf75a5c4410a3e9fa1e8b476e630fab9456616c",
       "translation": "``(embedding, info)``。``info`` 列出保留的轴，以及因对照细胞数少于轴数或协方差奇异而被 CORAL 跳过的批次。"
     },
     {
       "context": "when there are no control cells or ``rotation`` is unknown.",
-      "label": "spacr.ops_tvn.tvn_on_controls#9",
+      "label": "spacr.ops_tvn.tvn_on_controls#10",
       "source": "when there are no control cells or ``rotation`` is unknown.",
       "source_sha256": "1fd21eff63ecaf6f78911b71f74d51243c3b6423a12b51ec420a9ec0502f4ecc",
       "translation": "当没有对照细胞或 ``rotation`` 未知时。"

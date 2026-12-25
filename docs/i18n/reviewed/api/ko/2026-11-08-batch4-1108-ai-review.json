@@ -1458,18 +1458,20 @@
       "label": "spacr.ops_tvn#4",
       "source": "Two implementations are given. :func:`tvn_in_memory` holds every cell at once, as Brieflow does. :func:`fit_tvn_streamed` reads one batch at a time and keeps only the control cells and a PCA sample, so a plate or a pool of plates never sits in memory; :meth:`TVNModel.transform` then applies the fitted model batch by batch.",
       "source_sha256": "ee0d5dc90521fb90af68c8ee91ea693ca01412cbdb5da62b1bf685ea8b2a74d9",
-      "translation": "두 가지 구현이 제공됩니다. :func:`tvn_in_memory` 는 Brieflow처럼 모든 세포를 한꺼번에 메모리에 둡니다. :func:`fit_tvn_streamed` 는 배치를 하나씩 읽고 대조군 세포와 PCA 표본만 유지하므로, 플레이트 하나나 여러 플레이트를 합친 데이터가 메모리에 올라가지 않습니다. 이후 :meth:`TVNModel.transform` 이 적합된 모델을 배치별로 적용합니다."
+      "translation": "두 가지 구현이 제공됩니다. :func:`tvn_in_memory` 는 Brieflow처럼 모든 세포를 한꺼번에 메모리에 둡니다. :func:`fit_tvn_streamed` 는 배치를 하나씩 읽고 대조군 세포와 PCA 표본만 유지하므로, 플레이트 하나나 여러 플레이트를 합친 데이터가 메모리에 올라가지 않습니다. 이후 :meth:`TVNModel.transform` 이 적합된 모델을 배치별로 적용합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The whitening makes the low-variance tail sensitive to the PCA fit sample. Step 4 divides every axis by its control spread, so an axis that holds almost no control variance is blown up to the same weight as the first one. Which weak directions survive step 3 depends on the cells in the PCA sample, so two fits that differ only in that sample (or in the order the batches are read) agree on the strong axes but not on the tail. On laboratory microplate A of Funk et al. 2022 the in-memory and the streamed fits give gene-pair cosines that correlate at only r = 0.82, while their string auprc is the same. ``whiten_epsilon`` is added to every axis's control variance at both scaling steps (``x / sqrt(var + epsilon)`` instead of ``x / sqrt(var)``), which shrinks the weak axes: at 3, the default, the two fits correlate at r = 0.93 and the string auprc is at or above Brieflow's. ``whiten_epsilon=0`` is Brieflow's TVN exactly, the setting that reproduces the laboratory microplate A pilot. ``components`` keeps only the leading control axes; it did not help on laboratory microplate A and is off by default.",
-      "label": "spacr.ops_tvn#5",
+      "label": "spacr.ops_tvn#6",
       "source": "THE WHITENING MAKES THE LOW-VARIANCE TAIL SENSITIVE TO THE PCA FIT SAMPLE. Step 4 divides every axis by its control spread, so an axis that holds almost no control variance is blown up to the same weight as the first one. Which weak directions survive step 3 depends on the cells in the PCA sample, so two fits that differ only in that sample (or in the order the batches are read) agree on the strong axes but not on the tail. On plate A of Funk et al. 2022 the in-memory and the streamed fits give gene-pair cosines that correlate at only r = 0.82, while their STRING AUPRC is the same. ``whiten_epsilon`` is added to every axis's control variance at both scaling steps (``x / sqrt(var + epsilon)`` instead of ``x / sqrt(var)``), which shrinks the weak axes: at 3, the default, the two fits correlate at r = 0.93 and the STRING AUPRC is at or above Brieflow's. ``whiten_epsilon=0`` is Brieflow's TVN exactly, the setting that reproduces the plate A pilot. ``components`` keeps only the leading control axes; it did not help on plate A and is off by default.",
       "source_sha256": "5f25cda97f4a2a2db3f88c309ead6a36df750830df0c4af04890f9a38d548bfc",
       "translation": "백색화는 낮은 분산 꼬리를 PCA 적합 표본에 민감하게 만듭니다. 4단계는 모든 축을 그 대조군 퍼짐으로 나누므로, 대조군 분산을 거의 담지 않은 축도 첫 번째 축과 같은 무게로 부풀려집니다. 어떤 약한 방향이 3단계에서 살아남는지는 PCA 표본의 세포에 달려 있으므로, 그 표본(또는 배치를 읽는 순서)만 다른 두 적합은 강한 축에서는 일치하지만 꼬리에서는 일치하지 않습니다. Funk et al. 2022의 plate A에서 in-memory 적합과 streamed 적합이 주는 유전자 쌍 코사인은 r = 0.82로만 상관되지만, STRING AUPRC는 같습니다. ``whiten_epsilon`` 은 두 스케일링 단계 모두에서 각 축의 대조군 분산에 더해지며(``x / sqrt(var + epsilon)`` 을 ``x / sqrt(var)`` 대신 사용), 약한 축을 줄여 줍니다. 기본값인 3에서는 두 적합이 r = 0.93으로 상관되고 STRING AUPRC는 Brieflow와 같거나 더 높습니다. ``whiten_epsilon=0`` 은 Brieflow의 TVN과 정확히 같으며, plate A 파일럿을 재현하는 설정입니다. ``components`` 는 상위 대조군 축만 유지하며, plate A에서는 도움이 되지 않았고 기본적으로 꺼져 있습니다."
     },
     {
       "context": "This is the cell-level TVN of an optical pooled screening experiment. :func:`spacr.batch_correction.spherize_features` is the sphering of microplate sample position-level profiles that pycytominer calls TVN; it is a different step.",
-      "label": "spacr.ops_tvn#6",
+      "label": "spacr.ops_tvn#7",
       "source": "This is the cell-level TVN of an optical pooled screen. :func:`spacr.batch_correction.spherize_features` is the sphering of well-level profiles that pycytominer calls TVN; it is a different step.",
       "source_sha256": "33a57854fd8a528c6746a30fcba2a7d737ba814ed7023b367d61690a1346f2b2",
       "translation": "이것은 광학 풀링 스크린의 세포 수준 TVN입니다. :func:`spacr.batch_correction.spherize_features` 는 pycytominer가 TVN이라고 부르는 웰 수준 프로파일의 구형화이며, 별개의 단계입니다."
@@ -1737,21 +1739,21 @@
     },
     {
       "context": "``(embedding, info)``: float32 TVN components, one row per cell, and ``info`` with the columns kept, the PCA size and the :func:`tvn_on_controls` notes.",
-      "label": "spacr.ops_tvn.tvn_in_memory#12",
+      "label": "spacr.ops_tvn.tvn_in_memory#13",
       "source": "``(embedding, info)``: float32 TVN components, one row per cell, and ``info`` with the columns kept, the PCA size and the :func:`tvn_on_controls` notes.",
       "source_sha256": "21c8ebecb43789b257c2a3e894f778acb9a579a3611827f22972ee5c1ceca90a",
       "translation": "``(embedding, info)``: 세포마다 한 행인 float32 TVN 성분, 그리고 ``info`` (유지된 열, PCA 크기, :func:`tvn_on_controls` 의 메모)."
     },
     {
       "context": "for an option out of range, mismatched lengths or no control cells.",
-      "label": "spacr.ops_tvn.tvn_in_memory#13",
+      "label": "spacr.ops_tvn.tvn_in_memory#14",
       "source": "for an option out of range, mismatched lengths or no control cells.",
       "source_sha256": "73e59d3d0dde790b7e4d55fd879be7af31089871f1299c6f05818ea929c8a0bd",
       "translation": "옵션이 범위를 벗어나거나, 길이가 맞지 않거나, 대조군 세포가 없는 경우."
     },
     {
       "context": "The PCA sample is centred and scaled on itself, batch by batch, before the fit, which is what the laboratory microplate A pilot did. Everything after that sees every cell. The result therefore depends on ``pca_sample`` and ``seed`` through the PCA axes; see the module notes on the low-variance tail.",
-      "label": "spacr.ops_tvn.tvn_in_memory#14",
+      "label": "spacr.ops_tvn.tvn_in_memory#15",
       "source": "The PCA sample is centred and scaled on itself, batch by batch, before the fit, which is what the plate A pilot did. Everything after that sees every cell. The result therefore depends on ``pca_sample`` and ``seed`` through the PCA axes; see the module notes on the low-variance tail.",
       "source_sha256": "ccfb0689f851212e59b64ec7806dfcecd0304ee299c083e898cda6bd091a2163",
       "translation": "PCA 표본은 적합 전에 배치별로 자기 자신에서 중심 맞춤하고 스케일링하며, 이는 plate A 파일럿에서 한 방식과 같습니다. 그 이후의 모든 단계는 모든 세포를 봅니다. 따라서 결과는 PCA 축을 통해 ``pca_sample`` 과 ``seed`` 에 의존합니다. 낮은 분산 꼬리에 관한 모듈 설명을 참고하십시오."
@@ -1903,14 +1905,18 @@
       "label": "spacr.ops_tvn.tvn_options#1",
       "source": "read for ``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components`` and ``ops_tvn_whiten_epsilon``.",
       "source_sha256": "eb45826c9f0d109f5acf60b963fc195bc09108071175c5483e1bbb1c6c3b608c",
-      "translation": "``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components``, ``ops_tvn_whiten_epsilon`` 을 읽습니다."
+      "translation": "``ops_tvn_pca_sample``, ``ops_tvn_seed``, ``ops_tvn_components``, ``ops_tvn_whiten_epsilon`` 을 읽습니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "keyword arguments for :func:`tvn_in_memory` and :func:`fit_tvn_streamed`; a missing or empty setting takes its default from :data:`TVN_DEFAULTS`.",
       "label": "spacr.ops_tvn.tvn_options#2",
       "source": "keyword arguments for :func:`tvn_in_memory` and :func:`fit_tvn_streamed`; a missing or empty setting takes its default from :data:`TVN_DEFAULTS`.",
       "source_sha256": "2230241802baf6a46c6987cf75beb55a3f814c19c82277b39184ac99b6282e13",
-      "translation": ":func:`tvn_in_memory` 와 :func:`fit_tvn_streamed` 에 쓰는 키워드 인수이며, 없거나 비어 있는 설정은 :data:`TVN_DEFAULTS` 에서 기본값을 가져옵니다."
+      "translation": ":func:`tvn_in_memory` 와 :func:`fit_tvn_streamed` 에 쓰는 키워드 인수이며, 없거나 비어 있는 설정은 :data:`TVN_DEFAULTS` 에서 기본값을 가져옵니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Guide and gene profiles from per-cell TVN components.",

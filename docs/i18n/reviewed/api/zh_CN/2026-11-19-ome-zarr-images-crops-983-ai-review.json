@@ -15,7 +15,9 @@
       "source": "Each crop is its object's bounding box plus a margin, stored at its own size. A well's crops of one object class go into flat pixel pools inside the well's crop store, ``crops/plate=<P>/well=<W>.zarr`` (the per-well store of item 974): ``<class>/pool/<k>`` holds the pixels ``(C, n)`` and ``<class>/mask/<k>`` the object's own mask pixels ``(n,)``, one pool array per shard of ``crops_per_shard`` crops, written whole by the one writer. The crop table gives each crop its pool, offset, height and width, so a crop is one contiguous read.",
       "source_sha256": "968cd136a017626e7f57a8e9ba27fd81be99e54a16b6b08880108aa4768f5e08",
       "translation": "每个裁剪图是对象的边界框加边距，以各自的尺寸存储。一个孔中某一对象类别的裁剪图进入该孔裁剪图存储 ``crops/plate=<P>/well=<W>.zarr`` 内的扁平像素池（条目 974 的按孔存储）：``<class>/pool/<k>`` 保存像素 ``(C, n)``，``<class>/mask/<k>`` 保存对象自身的掩膜像素 ``(n,)``。每个包含 ``crops_per_shard`` 个裁剪图的分片对应一个池数组，由唯一写入器完整写入。裁剪图表给出每个裁剪图的池、偏移量、高度和宽度，因此读取一个裁剪图只需一次连续读取。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "This is spaCR's own image-region format, not an OME-Zarr image: viewers open the images, not the pools. :func:`export_crops` writes extracted image regions out as TIFF, PNG or npy for other tools.",
@@ -101,7 +103,7 @@
     },
     {
       "context": "Pools are written whole as they fill. :meth:`commit` then records them, with their table rows, as the class's committed set; a stopped run leaves pools that no commit lists, and :meth:`discard_uncommitted` removes them before a rerun. :meth:`read_commit` gives back what was committed, so a converter or a resumed run can skip the microplate sample positions it has. Open the microplate sample position's extracted image region store and start an empty shard buffer.",
-      "label": "spacr.crop_store.CropPoolWriter#10",
+      "label": "spacr.crop_store.CropPoolWriter#11",
       "source": "Pools are written whole as they fill. :meth:`commit` then records them, with their table rows, as the class's committed set; a stopped run leaves pools that no commit lists, and :meth:`discard_uncommitted` removes them before a rerun. :meth:`read_commit` gives back what was committed, so a converter or a resumed run can skip the wells it has. Open the well's crop store and start an empty shard buffer.",
       "source_sha256": "ed07835432a19a443dbfeec1abb489f329f69ea5f6fdb80777693c215023fb89",
       "translation": "池填满后会完整写入。随后 :meth:`commit` 将这些池及其表行记录为该类别的已提交集合；中止的运行会留下没有任何提交记录列出的池，:meth:`discard_uncommitted` 会在重新运行前移除它们。:meth:`read_commit` 返回已提交的内容，使转换器或恢复的运行能够跳过已有的孔。打开孔的裁剪图存储，并启动一个空的分片缓冲区。",
@@ -401,7 +403,7 @@
     },
     {
       "context": "the project folder.",
-      "label": "spacr.crop_store.class_dir#1",
+      "label": "spacr.crop_store.class_dir#2",
       "source": "the project folder.",
       "source_sha256": "c4edcca7ec8015bf06eba2b31e3564bb8428ee8c4d2dfa0b5ed5c0a9457209c0",
       "translation": "项目文件夹。",
@@ -409,7 +411,7 @@
     },
     {
       "context": "the plate name.",
-      "label": "spacr.crop_store.class_dir#2",
+      "label": "spacr.crop_store.class_dir#3",
       "source": "the plate name.",
       "source_sha256": "3e28f17163ab61e4bed912e3d61e38e6b11f90475fa391987588657c1a75314e",
       "translation": "板名。",
@@ -417,7 +419,7 @@
     },
     {
       "context": "the microplate sample position name.",
-      "label": "spacr.crop_store.class_dir#3",
+      "label": "spacr.crop_store.class_dir#4",
       "source": "the well name.",
       "source_sha256": "8b063c3b2ccc8f5f7eab3ff47093d5fc2b1d402e10b98d26144847c357045e15",
       "translation": "孔名。",
@@ -425,7 +427,7 @@
     },
     {
       "context": "the object class.",
-      "label": "spacr.crop_store.class_dir#4",
+      "label": "spacr.crop_store.class_dir#5",
       "source": "the object class.",
       "source_sha256": "9e930e98fe538f85ed542a131c7cda649b0b488bbb823e8c9468e862ae60e3c3",
       "translation": "对象类别。",
@@ -485,7 +487,9 @@
       "source": "the project folder holding ``crops/``.",
       "source_sha256": "73c27629baf197e8f5ffe26cf4845f3f814f3a5c09c93901e8fc196081f29d75",
       "translation": "包含 ``crops/`` 的项目文件夹。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the rows :meth:`CropPoolWriter.commit` recorded, in path order.",
@@ -589,7 +593,9 @@
       "source": "the field ``(C, Y, X)``.",
       "source_sha256": "897017a22f5a69cffbe4d1c5799efbcb7d7c1caf235d5127e48d192c2461e374",
       "translation": "视野 ``(C, Y, X)``。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the object labels ``(Y, X)``.",
@@ -629,7 +635,9 @@
       "source": "one record per object: ``object_label``, ``pixels`` ``(C, h, w)``, ``mask`` ``(h, w)`` bool, ``bbox_y0/x0/y1/x1`` (the cut box, end-exclusive), ``margin_px`` and ``clipped_at_edge``.",
       "source_sha256": "9f5dffbe305169046a0ef1512c3388c2d6ebbbd12aad2a727b8d0e12e519d79c",
       "translation": "每个对象一条记录：``object_label``、``pixels`` ``(C, h, w)``、``mask`` ``(h, w)`` bool、``bbox_y0/x0/y1/x1``（裁剪框，不包含结束位置）、``margin_px`` 和 ``clipped_at_edge``。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Remove the pools of one microplate sample position and class that no commit lists.",
@@ -829,7 +837,9 @@
       "source": "Whether ``root`` holds OME-Zarr crops: a per-well store and its table.",
       "source_sha256": "a156d26133aab10b7f0a931d913f1d15b7d2600eb1b9d14fb71779d00c930121",
       "translation": "``root`` 是否包含 OME-Zarr 裁剪图：按孔存储及其表。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the project folder (the one holding ``crops/`` and ``measurements/measurements.db``).",
@@ -837,7 +847,9 @@
       "source": "the project folder (the one holding ``crops/`` and ``measurements/measurements.db``).",
       "source_sha256": "490fd573a1b78f7513fa978809529c211aa1f8c732c72736d026e1a6a1cafe4f",
       "translation": "项目文件夹（包含 ``crops/`` 和 ``measurements/measurements.db``）。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Start the extracted image region sink of one Measure run in this (the writing) process.",
@@ -989,11 +1001,13 @@
       "source": "One crop and its mask from its ssCell_Crops row.",
       "source_sha256": "0807c1a1fca69c4af93be8ca2c08f3a57353a93595ea026655050e6d44fd4c65",
       "translation": "从 ssCell_Crops 行读取一个裁剪图及其掩膜。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the project folder.",
-      "label": "spacr.crop_store.read_crop#1",
+      "label": "spacr.crop_store.read_crop#2",
       "source": "the project folder.",
       "source_sha256": "c4edcca7ec8015bf06eba2b31e3564bb8428ee8c4d2dfa0b5ed5c0a9457209c0",
       "translation": "项目文件夹。",
@@ -1001,7 +1015,7 @@
     },
     {
       "context": "the extracted image region's table row (``crop_store``, ``crop_array``, ``offset``, ``height``, ``width``, ``mask_offset``).",
-      "label": "spacr.crop_store.read_crop#2",
+      "label": "spacr.crop_store.read_crop#3",
       "source": "the crop's table row (``crop_store``, ``crop_array``, ``offset``, ``height``, ``width``, ``mask_offset``).",
       "source_sha256": "ceda6e6b4cb631ed7576d9ea913545c7aabc9e70e162e4c415787f9dcbbb3532",
       "translation": "裁剪图的表行（``crop_store``、``crop_array``、``offset``、``height``、``width``、``mask_offset``）。",
@@ -1019,7 +1033,7 @@
     },
     {
       "context": "``(h, w)`` to resize to, nearest-neighbour and therefore deterministic; the stored size when None.",
-      "label": "spacr.crop_store.read_crop#4",
+      "label": "spacr.crop_store.read_crop#5",
       "source": "``(h, w)`` to resize to, nearest-neighbour and therefore deterministic; the stored size when None.",
       "source_sha256": "e9185ed9a88b4ad63582853ecf45fd827143d5649ca80b119c01de3b93aa350b",
       "translation": "要调整到的 ``(h, w)`` 尺寸，使用最近邻，因此结果确定；为 None 时使用存储尺寸。",
@@ -1483,11 +1497,13 @@
       "source": "the field ``(C, Y, X)`` or ``(Y, X)``, or None to write labels only.",
       "source_sha256": "89fef8591f79c332459234479064481c3c9c070ffb0b7eb4a26c499cff58d32f",
       "translation": "视野 ``(C, Y, X)`` 或 ``(Y, X)``，或 None，表示只写入标签。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the field's store structured-data name.",
-      "label": "spacr.image_store.PlateWriter.write_field#3",
+      "label": "spacr.image_store.PlateWriter.write_field#6",
       "source": "the field's store key.",
       "source_sha256": "ff89861652916cc7dd0a1f077299e119ee258c33f4eb8f1fbeb871bf3b35b3f8",
       "translation": "视野的存储键。",
@@ -1495,7 +1511,7 @@
     },
     {
       "context": "Each array is written to a temporary group, closed and renamed into place, and the field enters the ledger last, so a crash leaves an uncommitted field that the next run rewrites.",
-      "label": "spacr.image_store.PlateWriter.write_field#4",
+      "label": "spacr.image_store.PlateWriter.write_field#7",
       "source": "Each array is written to a temporary group, closed and renamed into place, and the field enters the ledger last, so a crash leaves an uncommitted field that the next run rewrites.",
       "source_sha256": "2b8750f611cb0f1c79f31f1f06612484097b39a1a913f1078e38186989ca8911",
       "translation": "每个数组先写入临时分组，关闭后重命名到目标位置，最后才将视野加入记录簿，因此崩溃会留下未提交的视野，由下次运行重写。",
@@ -1507,11 +1523,13 @@
       "source": "Only ``(C, Y, X)`` and ``(Y, X)`` are written. A field with time or depth axes is refused before anything is written, never flattened into channels: the HCS layout here has no ``t`` or ``z`` axis yet.",
       "source_sha256": "a288e5a9214a181e376bc618132dd14c092fbd702bdb503fc4d55c2688ef9c67",
       "translation": "只写入 ``(C, Y, X)`` 和 ``(Y, X)``。具有时间轴或深度轴的视野会在任何写入发生前被拒绝，绝不会展平为通道：此处的 HCS 布局尚不包含 ``t`` 或 ``z`` 轴。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the microplate sample position name, e.g. ``'B03'``.",
-      "label": "spacr.image_store.PlateWriter.write_field#6",
+      "label": "spacr.image_store.PlateWriter.write_field#9",
       "source": "the well name, e.g. ``'B03'``.",
       "source_sha256": "8c8850b97a100b960362d1acbaf7b7d08587e7d2e2affad77514614c86f7e181",
       "translation": "孔名，例如 ``'B03'``。",
@@ -1519,7 +1537,7 @@
     },
     {
       "context": "the field number.",
-      "label": "spacr.image_store.PlateWriter.write_field#7",
+      "label": "spacr.image_store.PlateWriter.write_field#10",
       "source": "the field number.",
       "source_sha256": "30eb56c9f7c025b03e333eefa61b6de05c9d6affb44545032f1f3ec501523ddd",
       "translation": "视野编号。",
@@ -1531,7 +1549,9 @@
       "source": "the image is not 2-D or 3-D, or a label image is not 2-D.",
       "source_sha256": "3eecb6264f4a3bbd4399f6b5ade14146ca7057007633bbb6cdf7a0a05313d2c4",
       "translation": "图像不是 2-D 或 3-D，或标签图像不是 2-D。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Write every ``<src>/merged`` microscope field of view in ``fmt`` (Mask Generation, item 983).",
@@ -1555,7 +1575,9 @@
       "source": "``'ome-zarr'``: one plate store per plate under ``<src>/images/``, with the masks as labels. ``'tiff'``: ``<src>/merged_tiff/<field>.tif`` (the image, planes first) and ``<field>_<object>_mask.tif`` beside it, each in its own dtype. ``'npy'`` writes nothing.",
       "source_sha256": "0e529db8c0e77b4fe629a87434a591669830cf7ef6e97be8bd35d2bd6e58c274",
       "translation": "``'ome-zarr'``：在 ``<src>/images/`` 下为每个板建立一个板存储，将掩膜作为标签保存。``'tiff'``：``<src>/merged_tiff/<field>.tif``（图像，平面轴在前）及其旁的 ``<field>_<object>_mask.tif``，各自保留原有 dtype。``'npy'`` 不写入任何内容。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "processes reading the merged stacks; the parent writes.",
@@ -1757,7 +1779,9 @@
       "source": "``'plate1_B03_2.npy'`` -> ``('plate1', 'B03', 2)``, spaCR's field name.",
       "source_sha256": "627e31dca558b63597a26306cb989b8a138c3fd59ba8697deb52c1b797a3e6a2",
       "translation": "``'plate1_B03_2.npy'`` -> ``('plate1', 'B03', 2)``，spaCR 的视野名称。",
-      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff."
+      "review_basis": "Codex (OpenAI) AI translation and review on 2026-11-19 of the item 983/984 spacr.image_store, spacr.crop_store and spacr.crops docstring blocks and the five image/crop format settings. No human or native-speaker signoff.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The name is read as :func:`spacr.schema.parse_field_stem` reads it: the laboratory microplate (with its underscores escaped), the microplate sample position and the microscope field of view, then the timepoint Mask Generation appends to every stack (``plate1_E01_10_1.npy`` is plate1, E01, microscope field of view 10), which a single microscope field of view's identity leaves out.",

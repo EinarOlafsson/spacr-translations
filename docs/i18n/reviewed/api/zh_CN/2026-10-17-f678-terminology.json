@@ -1660,7 +1660,9 @@
       "label": "spacr.external_masks#1",
       "source": "This is the entry point for segmentation performed outside spaCR.  It accepts one or more mixed folders/files, detects intensity images and label images, lets callers override every proposed role/object type, builds the canonical ``stack/``, ``masks/`` and ``merged/`` folders, and then delegates all feature extraction and crop generation to :func:`spacr.measure.measure_crop`.",
       "source_sha256": "66f0bd166a1ed533db96fe497e87995d77260c186b84773e2266e5d6f347bc72",
-      "translation": "这是在 spaCR 以外进行的分割的输入点。 它接受一个或多个混合文件夹/文件, 检测强度图像和标签图像, 允许呼叫者超越任何提议的角色/对象类型, 创建 ``stack/`` 频道。 ``masks/`` 和 ``merged/`` 文件夹, 然后将所有属性提取和提取图像区域分配到 :func:`spacr.measure.measure_crop`。"
+      "translation": "这是在 spaCR 以外进行的分割的输入点。 它接受一个或多个混合文件夹/文件, 检测强度图像和标签图像, 允许呼叫者超越任何提议的角色/对象类型, 创建 ``stack/`` 频道。 ``masks/`` 和 ``merged/`` 文件夹, 然后将所有属性提取和提取图像区域分配到 :func:`spacr.measure.measure_crop`。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "feature family used for browsing and search filtering.",
@@ -3584,21 +3586,27 @@
       "label": "spacr.model_zoo#9",
       "source": "**Every download is checksummed, and verification happens before use.** A checkpoint truncated by a dropped connection, or swapped for a different one at the same URL, still loads. It does not raise; it produces silently different masks, and the run that used it looks exactly like the run that did not. So :func:`fetch` hashes what arrived and compares it to the hash the catalogue published: a mismatch deletes the file and raises :class:`ChecksumMismatch` — the entry is never registered. The hash that was actually computed is stored on the returned entry, so \"verified\" means \"these bytes\", not \"this filename\".",
       "source_sha256": "9c50c4113fa90f3b39a8f3d6bc256261267b8264254d09c757bea16b4371215f",
-      "translation": "**每个下载都被检查,并且在使用前进行验证.** 由下载连接或交换到相同URL的另一个控制点,仍在加载。 它不会扔掉; 它静静地产生了不同的掩膜,它所使用的运行看起来就像没有运行的。 因此, :func:`fetch` 将到达的标签与发布的目录标签进行比较:错误会删除文件并将 :class:`ChecksumMismatch` 扔掉 - 输入从未注册。 实际计算的哈希存储在返回输入上,因此 \"verified\" 意味着 \"these bytes\",而不是 \"this filename\"."
+      "translation": "**每个下载都被检查,并且在使用前进行验证.** 由下载连接或交换到相同URL的另一个控制点,仍在加载。 它不会扔掉; 它静静地产生了不同的掩膜,它所使用的运行看起来就像没有运行的。 因此, :func:`fetch` 将到达的标签与发布的目录标签进行比较:错误会删除文件并将 :class:`ChecksumMismatch` 扔掉 - 输入从未注册。 实际计算的哈希存储在返回输入上,因此 \"verified\" 意味着 \"these bytes\",而不是 \"this filename\".",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "**Every download is atomic, and never overwrites.** Bytes stream into a temporary file *in the destination directory* (so the final ``os.replace`` is a same-filesystem rename, which is atomic) and the rename happens only after the checksum passes. An interrupted or cancelled download therefore leaves nothing behind that looks like a model — the failure mode where half a checkpoint sits at the real filename, loads, and segments badly, cannot happen.",
       "label": "spacr.model_zoo#11",
       "source": "**Every download is atomic, and never overwrites.** Bytes stream into a temporary file *in the destination directory* (so the final ``os.replace`` is a same-filesystem rename, which is atomic) and the rename happens only after the checksum passes. An interrupted or cancelled download therefore leaves nothing behind that looks like a model — the failure mode where half a checkpoint sits at the real filename, loads, and segments badly, cannot happen.",
       "source_sha256": "b93eeecb06c7abbcd2ad6b997bd10a3f9bb55f65a2edc9d19b192012a8b19e83",
-      "translation": "**每个下载都是原始的,并且永远不会过写。**在目的地目录*中将流量转换为临时文件*(因此最终的``os.replace``是相同的文件系统改名,即原始)并且改名只发生在检查交付后。 因此,中断或取消的下载不会留下任何看起来像一个模型 - 失败模式,其中一半的检查点坐在真实的文件名,负载和分割,不可能发生。"
+      "translation": "**每个下载都是原始的,并且永远不会过写。**在目的地目录*中将流量转换为临时文件*(因此最终的``os.replace``是相同的文件系统改名,即原始)并且改名只发生在检查交付后。 因此,中断或取消的下载不会留下任何看起来像一个模型 - 失败模式,其中一半的检查点坐在真实的文件名,负载和分割,不可能发生。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "There is no ground truth here. :func:`benchmark` runs one model over N microscope fields of view and reports what came out: object counts, timings and the :mod:`spacr.seg_qc` verdict per microscope field of view (fused? shattered? empty? all on the border?). That is a *quality-control* score, not an accuracy — it can tell you a model collapsed on your data, it cannot tell you which of two plausible segmentations is right. :data:`RANK_KEYS` therefore offers exactly two structured-data names, ``'qc'`` and ``'seconds'``, and no structured-data name that would read as accuracy. To compare two models against each other, use :func:`compare_entries`, which hands both to :func:`spacr.model_compare.compare_models` — the A/B harness that is explicit about neither side being the truth.",
       "label": "spacr.model_zoo#18",
       "source": "There is no ground truth here. :func:`benchmark` runs one model over N fields and reports what came out: object counts, timings and the :mod:`spacr.seg_qc` verdict per field (fused? shattered? empty? all on the border?). That is a *quality-control* score, not an accuracy — it can tell you a model collapsed on your data, it cannot tell you which of two plausible segmentations is right. :data:`RANK_KEYS` therefore offers exactly two keys, ``'qc'`` and ``'seconds'``, and no key that would read as accuracy. To compare two models against each other, use :func:`compare_entries`, which hands both to :func:`spacr.model_compare.compare_models` — the A/B harness that is explicit about neither side being the truth.",
       "source_sha256": "d95766e1ea9048659932fff4f63644469f3f4e43a89105f9d9326ab788b68681",
-      "translation": "这里没有根本的真相。 :func:`benchmark` 运行一个模型在 N 显微镜的视野,并报告出现在什么:对象计算,时间表和 :mod:`spacr.seg_qc` 判决每显微观视野(混合? 破碎了? 空了吗? 全部在边境。 这是一个*质量控制*分数,而不是一个准确性 - 它可以告诉你一个模型崩溃在你的数据,它不能告诉你哪两个可靠的分割是正确的。 因此,:data:`RANK_KEYS`提供了两个结构化数据名称,``'qc'``和``'seconds'``,并且没有结构化的数据名单会被称为准确性。 要比较两种模型,使用:func:`compare_entries`,这两种手都与:func:`spacr.model_compare.compare_models`相匹配,即A/B的特征是明确的,任何一方都不是真理。"
+      "translation": "这里没有根本的真相。 :func:`benchmark` 运行一个模型在 N 显微镜的视野,并报告出现在什么:对象计算,时间表和 :mod:`spacr.seg_qc` 判决每显微观视野(混合? 破碎了? 空了吗? 全部在边境。 这是一个*质量控制*分数,而不是一个准确性 - 它可以告诉你一个模型崩溃在你的数据,它不能告诉你哪两个可靠的分割是正确的。 因此,:data:`RANK_KEYS`提供了两个结构化数据名称,``'qc'``和``'seconds'``,并且没有结构化的数据名单会被称为准确性。 要比较两种模型,使用:func:`compare_entries`,这两种手都与:func:`spacr.model_compare.compare_models`相匹配,即A/B的特征是明确的,任何一方都不是真理。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "See Also: :mod:`spacr.model_compare` — the A/B harness this module reuses for segmentation and for the two-model comparison. :mod:`spacr.train_compare` — run discovery and settings recovery, reused wholesale for the machine-learning classification model half of the zoo. :func:`spacr.utils.download_models` — the legacy bulk pull of the bundled Hugging Face model pack, wrapped by :func:`download_bundled_models`.",
@@ -3667,7 +3675,9 @@
       "label": "spacr.model_zoo.is_third_party#1",
       "source": "Item 691. Such a row is offered by spaCR, with its download and checksum in :data:`BUNDLED_REMOTE_MODELS`, but its weights belong to someone else and carry their own licence and citation, so it is listed under ``Third-party`` rather than ``spaCR``.",
       "source_sha256": "b1a3e5c7531f8e6b15bd3f979901a6f62d66858a5aaa8bf257483582c814f1e6",
-      "translation": "此类序列由 spaCR 提供,其下载和检查为 :data:`BUNDLED_REMOTE_MODELS`,但其权重属于其他人,并携带自己的许可证和引用,因此它被列入 ``Third-party`` 而不是 ``spaCR``。"
+      "translation": "此类序列由 spaCR 提供,其下载和检查为 :data:`BUNDLED_REMOTE_MODELS`,但其权重属于其他人,并携带自己的许可证和引用,因此它被列入 ``Third-party`` 而不是 ``spaCR``。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The MitoNet v1 mini weights on this machine, downloaded on first use.",
@@ -3713,7 +3723,9 @@
       "label": "spacr.model_zoo.stock_cellpose_entries#1",
       "source": "These are not spaCR's files and carry no checksum of ours: Cellpose downloads and verifies them, and the name is the path -- passing \"cpsam\" to Cellpose resolves it. They are listed so that the zoo shows every model the user can segment with, not only the models trained for spaCR.",
       "source_sha256": "392bbdafdb3118cbb26c470f8422fd55f7190831acbad9a06df6c45088ec3b42",
-      "translation": "这些不是 spaCR 的档案,并且没有我们的检查: Cellpose 下载并检查它们,名称是路径 - 通过 \"cpsam\" 到 Cellpose 解决它。 它们被列出,以便动物园展示用户可以分割的每个模型,而不仅仅是为spaCR训练的模型。"
+      "translation": "这些不是 spaCR 的档案,并且没有我们的检查: Cellpose 下载并检查它们,名称是路径 - 通过 \"cpsam\" 到 Cellpose 解决它。 它们被列出,以便动物园展示用户可以分割的每个模型,而不仅仅是为spaCR训练的模型。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "``foo.CP_model`` -> ``foo.CP_model``, then ``foo_v2.CP_model``, ``foo_v3.CP_model``… An existing checkpoint is never overwritten: two models with the same filename are a normal thing to have (the same author retrained, or two people picked the same name), and the failure mode of overwriting — a processing session that used the old weights becoming unreproducible with no trace — is silent.",
@@ -4475,7 +4487,9 @@
       "label": "spacr.ops_store#3",
       "source": "Readiness is checked before any channel is read: no sequencing or phenotype channel is read until ``ops_objects`` is on disk and its row count checked. :func:`objects_ready` performs this check and returns a reason when the answer is no, so the operator can see which condition failed.",
       "source_sha256": "e3dd075f58aaad1e61e8323c791c5cf24c4ebc8dbf9db08a7c2a642d86b32427",
-      "translation": "在任何通道被阅读之前,准备性进行检查:没有序列或现象通道在``ops_objects``在磁盘上进行检查,并且其序列数被检查。 :func:`objects_ready` 进行此检查并返回答案不时的理由,以便运营商可以看到哪个条件失败。"
+      "translation": "在任何通道被阅读之前,准备性进行检查:没有序列或现象通道在``ops_objects``在磁盘上进行检查,并且其序列数被检查。 :func:`objects_ready` 进行此检查并返回答案不时的理由,以便运营商可以看到哪个条件失败。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Check whether ``ops_objects`` is ready so that channels may be read.",
@@ -4745,7 +4759,7 @@
     },
     {
       "context": "Threshold on the ``coefficient`` column — positive filters ``> threshold``, negative filters ``< threshold``.",
-      "label": "spacr.plot.create_venn_diagram#4",
+      "label": "spacr.plot.create_venn_diagram#5",
       "source": "Threshold on the ``coefficient`` column — positive filters ``> threshold``, negative filters ``< threshold``.",
       "source_sha256": "93c7e8c98bbdeb72edf8dcbac2b6ac459c613516892b7b52a4aead5b3768f57f",
       "translation": "列 ``coefficient`` 的阈值 — 积极过滤器 ``> threshold``,负过滤者 ``< threshold``。"
@@ -5900,7 +5914,9 @@
       "label": "spacr.qt.screens.make_masks.MakeMasksScreen.run_cellpose#1",
       "source": "The two panes are filled BEFORE the mask is touched, and they are filled even when the run found nothing at all. A run that returns an empty mask is exactly the run whose probability map you need to see: it says whether the network found nothing, or found plenty and the threshold threw it away.",
       "source_sha256": "47f0dbfb0621e6ea3d2950edee1cefb8948eebc86d292edd15548be74c375af9",
-      "translation": "两个面板被填充之前掩膜被触摸,并且它们被填补,即使运行根本没有找到任何东西. 返回一个空的掩膜的运行正是你需要看到的确率地图的走路:它说是否网络找不到任何东西,或者发现了很多,阈值扔掉它。"
+      "translation": "两个面板被填充之前掩膜被触摸,并且它们被填补,即使运行根本没有找到任何东西. 返回一个空的掩膜的运行正是你需要看到的确率地图的走路:它说是否网络找不到任何东西,或者发现了很多,阈值扔掉它。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The image goes in as a **batch of one**, which is what :func:`spacr.spacr_cellpose.parse_cellpose4_output` — the repository's own reader of this return value — is written for. Handed a bare 2-D array instead, ``eval`` returns a flat three-member flows list and that function reads ``len(masks)`` as the number of images and finds the image height, so the parse fails on an image that segmented perfectly well.",
@@ -5914,7 +5930,9 @@
       "label": "spacr.qt.screens.make_masks.cellprob_heatmap#1",
       "source": "A greyscale probability map beside a greyscale image is two pictures that look alike and mean different things. A colour ramp says at a glance which pixels the network was confident about, which is the whole reason to look at this map before moving a threshold.",
       "source_sha256": "3435216a34bf603a8ac353dbb550b5b3bf937db7f0cad8a26e0d17172cedf2e9",
-      "translation": "灰色概率地图旁边的灰色图像是两张相似的图像,意思是不同的东西。 一个颜色拉姆说,在一眼中,哪个像素的网络是自信的,这是整个原因,看看这个地图之前移动一个阈值。"
+      "translation": "灰色概率地图旁边的灰色图像是两张相似的图像,意思是不同的东西。 一个颜色拉姆说,在一眼中,哪个像素的网络是自信的,这是整个原因,看看这个地图之前移动一个阈值。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": ":func:`spacr.utils._resolve_cellpose_pretrained` is what the workflow itself calls: it maps every pre-SAM name onto ``cpsam``, keeps a fine-tuned checkpoint path as itself, and raises rather than quietly substituting stock weights for a checkpoint that is not there. Going around it with a second, simpler call would give this screen a different answer from the processing session it is meant to be correcting.",
@@ -7464,7 +7482,7 @@
     },
     {
       "context": "A microscope field of view is picked at RANDOM rather than taking the first. Sorted first is always the same well and the same microscope field of view, so a preview that always opens on `E01` microscope field of view 1 tells the user about one corner of one condition -- and if that microscope field of view happens to be clean, an extracted image region size that cuts cells in half everywhere else looks fine.",
-      "label": "spacr.qt.widgets.measure_preview.resolve_merged_source#5",
+      "label": "spacr.qt.widgets.measure_preview.resolve_merged_source#6",
       "source": "A field is picked at RANDOM rather than taking the first. Sorted first is always the same well and the same field, so a preview that always opens on `E01` field 1 tells the user about one corner of one condition -- and if that field happens to be clean, a crop size that cuts cells in half everywhere else looks fine.",
       "source_sha256": "89fe68e52579bf9096349337263f12dbae470e42b4434ec22b454556c7244cb3",
       "translation": "序列的第一是相同的孔和相同微镜的视野,所以一个预览,总是打开在 `E01` 微镜视野 1 告诉用户一个角落的一个条件 - 如果这个微观视野发生是干净的,一个提取的图像区域大小,切断细胞在半到其他地方看起来很好。"
@@ -9823,7 +9841,9 @@
       "label": "spacr.style_base.FigureStyle#1",
       "source": "Plot-specific options, such as an effect-size threshold or a colour-by column, belong on the corresponding subclass. Keeping only portable values here allows a saved house style to be applied across plot types.",
       "source_sha256": "589e268a839e19002d5d4c53d280abb7a2174a05190328093aa577003f437882",
-      "translation": "定位的选项,如效果大小阈值或颜色列,属于相应的子类。 只保留可携带值在这里允许一个保存的房间风格应用到各个字符类型。"
+      "translation": "定位的选项,如效果大小阈值或颜色列,属于相应的子类。 只保留可携带值在这里允许一个保存的房间风格应用到各个字符类型。",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "shared Matplotlib text weight.",
@@ -11198,7 +11218,7 @@
     },
     {
       "context": "3-channel ``(H, W, 3)`` image already scaled to ``[0, 1]``. It is added to the colormap rather than blended, so a ``[0, 255]`` image swamps the heatmap and the result is a near-uniform wash. A 2-D grayscale array fails to broadcast against the 3-channel heatmap. An image negative enough that the blend has no positive pixel left raises ``ValueError`` rather than returning a black frame, because a black attribution map cannot be distinguished from a map with no attribution.",
-      "label": "spacr.utils.show_cam_on_image#2",
+      "label": "spacr.utils.show_cam_on_image#3",
       "source": "3-channel ``(H, W, 3)`` image already scaled to ``[0, 1]``. It is added to the colormap rather than blended, so a ``[0, 255]`` image swamps the heatmap and the result is a near-uniform wash. A 2-D grayscale array fails to broadcast against the 3-channel heatmap. An image negative enough that the blend has no positive pixel left raises ``ValueError`` rather than returning a black frame, because a black attribution map cannot be distinguished from a map with no attribution.",
       "source_sha256": "cd129f571303aff46e23b01b120e0189968d885d5bf2c07dec74c6a199137f4a",
       "translation": "3通道 ``(H, W, 3)`` 图像已经扩展到 ``[0, 1]``。 它被添加到颜色图,而不是混合,因此``[0, 255]``图像将加热图和结果是近均的洗衣。 一个 2D 灰色轨道的序列无法在 3 通道的热地图上播出。 一个图像负面足以使混合物没有积极的像素左上涨``ValueError``而不是返回一个黑色框架,因为一个黑色的分配地图不能与没有分配的地图区分。"

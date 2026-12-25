@@ -3200,7 +3200,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Every download is atomic, and never overwrites.** Bytes stream into a temporary file *in the destination directory* (so the final ``os.replace`` is a same-filesystem rename, which is atomic) and the rename happens only after the checksum passes. An interrupted or cancelled download therefore leaves nothing behind that looks like a model — the failure mode where half a checkpoint sits at the real filename, loads, and segments badly, cannot happen.",
       "source_sha256": "b93eeecb06c7abbcd2ad6b997bd10a3f9bb55f65a2edc9d19b192012a8b19e83",
-      "translation": "**모든 다운로드는 원자적이며 절대 덮어쓰지 않습니다.** 바이트는 *대상 디렉터리 안의* 임시 파일로 스트리밍되며(따라서 마지막 ``os.replace``는 같은 파일 시스템 내 이름 변경으로 원자적입니다), 이름 변경은 체크섬이 통과한 후에만 일어납니다. 따라서 중단되거나 취소된 다운로드는 모델처럼 보이는 것을 아무것도 남기지 않습니다 — 체크포인트의 절반이 실제 파일 이름으로 남아 로드되고 분할을 잘못 수행하는 실패 양상은 일어날 수 없습니다."
+      "translation": "**모든 다운로드는 원자적이며 절대 덮어쓰지 않습니다.** 바이트는 *대상 디렉터리 안의* 임시 파일로 스트리밍되며(따라서 마지막 ``os.replace``는 같은 파일 시스템 내 이름 변경으로 원자적입니다), 이름 변경은 체크섬이 통과한 후에만 일어납니다. 따라서 중단되거나 취소된 다운로드는 모델처럼 보이는 것을 아무것도 남기지 않습니다 — 체크포인트의 절반이 실제 파일 이름으로 남아 로드되고 분할을 잘못 수행하는 실패 양상은 일어날 수 없습니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The destination is versioned rather than overwritten (:func:`versioned_path`: ``foo.CP_model``, ``foo_v2.CP_model``, …). Two models with the same filename are a normal thing to have; losing the first one to the second is not.",
@@ -3216,7 +3218,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Provenance is recorded, and \"unknown\" is written out in full.** A Cellpose model fine-tuned on 60x confluent HeLa is not interchangeable with one trained on 20x sparse fibroblasts, whatever their benchmark scores. :class:`ModelEntry` therefore carries :attr:`~ModelEntry.trained_on` and :attr:`~ModelEntry.trained_by`, both recovered from the settings snapshots spaCR already writes beside its models (``<file>_settings.csv`` for a Cellpose model, ``<dst>/settings.csv`` for a classifier — read through :func:`spacr.train_compare.load_run`, which already knows where to look).",
       "source_sha256": "0fe142355b03f2779c04c1ff6300c0a5c2d301e2d7f753b8d7781058f7531ea2",
-      "translation": "**출처 정보가 기록되며, \"unknown\"은 생략 없이 기록됩니다.** 60x 컨플루언트 HeLa로 미세 조정된 Cellpose 모델은 벤치마크 점수와 관계없이 20x 희소 섬유아세포로 학습된 모델과 서로 바꿔 쓸 수 없습니다. 따라서 :class:`ModelEntry`는 :attr:`~ModelEntry.trained_on`과 :attr:`~ModelEntry.trained_by`를 지니며, 둘 다 spaCR가 이미 모델 옆에 기록하는 설정 스냅샷(Cellpose 모델의 경우 ``<file>_settings.csv``, 분류기의 경우 ``<dst>/settings.csv`` — 이미 어디를 찾아야 하는지 아는 :func:`spacr.train_compare.load_run`을 통해 읽음)에서 복구됩니다."
+      "translation": "**출처 정보가 기록되며, \"unknown\"은 생략 없이 기록됩니다.** 60x 컨플루언트 HeLa로 미세 조정된 Cellpose 모델은 벤치마크 점수와 관계없이 20x 희소 섬유아세포로 학습된 모델과 서로 바꿔 쓸 수 없습니다. 따라서 :class:`ModelEntry`는 :attr:`~ModelEntry.trained_on`과 :attr:`~ModelEntry.trained_by`를 지니며, 둘 다 spaCR가 이미 모델 옆에 기록하는 설정 스냅샷(Cellpose 모델의 경우 ``<file>_settings.csv``, 분류기의 경우 ``<dst>/settings.csv`` — 이미 어디를 찾아야 하는지 아는 :func:`spacr.train_compare.load_run`을 통해 읽음)에서 복구됩니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Where it could not be recovered the field reads ``'unknown'``, never ``''``. A blank cell in a provenance table reads as \"no constraints\"; that is the opposite of what it means.",
@@ -3232,7 +3236,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Benchmarks are only comparable inside one field set.** A model's score on your three fields does not predict its score on somebody else's, and a table that sorts the two together produces a ranking of two unrelated numbers. So every :class:`BenchmarkResult` records a :func:`fieldset_id` — a hash of the actual pixels, not the folder name — and :func:`rank` **raises** :class:`IncomparableBenchmarks` when handed results from more than one field set. :func:`rank_groups` and :func:`format_benchmarks` are the supported alternative: they group by field set, rank within each group, and label the groups.",
       "source_sha256": "931a8364df621f798947374ceb9688ee322f7cb13d59ba474af4806f542f4bb9",
-      "translation": "**벤치마크는 하나의 시야 집합 안에서만 비교할 수 있습니다.** 사용자의 세 시야에 대한 모델 점수는 다른 사람의 시야에 대한 점수를 예측하지 못하며, 둘을 함께 정렬하는 표는 서로 무관한 두 숫자의 순위를 만들어 냅니다. 따라서 모든 :class:`BenchmarkResult`는 :func:`fieldset_id`(폴더 이름이 아닌 실제 픽셀의 해시)를 기록하며, :func:`rank`는 둘 이상의 시야 집합에서 나온 결과를 받으면 :class:`IncomparableBenchmarks`를 **발생시킵니다**. :func:`rank_groups`와 :func:`format_benchmarks`가 지원되는 대안입니다. 이들은 시야 집합별로 그룹화하고, 각 그룹 안에서 순위를 매기며, 그룹에 레이블을 붙입니다."
+      "translation": "**벤치마크는 하나의 시야 집합 안에서만 비교할 수 있습니다.** 사용자의 세 시야에 대한 모델 점수는 다른 사람의 시야에 대한 점수를 예측하지 못하며, 둘을 함께 정렬하는 표는 서로 무관한 두 숫자의 순위를 만들어 냅니다. 따라서 모든 :class:`BenchmarkResult`는 :func:`fieldset_id`(폴더 이름이 아닌 실제 픽셀의 해시)를 기록하며, :func:`rank`는 둘 이상의 시야 집합에서 나온 결과를 받으면 :class:`IncomparableBenchmarks`를 **발생시킵니다**. :func:`rank_groups`와 :func:`format_benchmarks`가 지원되는 대안입니다. 이들은 시야 집합별로 그룹화하고, 각 그룹 안에서 순위를 매기며, 그룹에 레이블을 붙입니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "A model file that is missing, empty, or not a torch checkpoint at all fails in :func:`inspect_checkpoint` with a message naming the file, before anything tries to load it. The default failure — a ``KeyError`` on a state-dictionary entry name from deep inside torch — names nothing the user chose.",
@@ -3256,7 +3262,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "There is no ground truth here. :func:`benchmark` runs one model over N fields and reports what came out: object counts, timings and the :mod:`spacr.seg_qc` verdict per field (fused? shattered? empty? all on the border?). That is a *quality-control* score, not an accuracy — it can tell you a model collapsed on your data, it cannot tell you which of two plausible segmentations is right. :data:`RANK_KEYS` therefore offers exactly two keys, ``'qc'`` and ``'seconds'``, and no key that would read as accuracy. To compare two models against each other, use :func:`compare_entries`, which hands both to :func:`spacr.model_compare.compare_models` — the A/B harness that is explicit about neither side being the truth.",
       "source_sha256": "d95766e1ea9048659932fff4f63644469f3f4e43a89105f9d9326ab788b68681",
-      "translation": "여기에는 정답 데이터가 없습니다. :func:`benchmark`는 한 모델을 N개 시야에 대해 실행하고 나온 결과를 보고합니다. 즉 객체 수, 소요 시간, 시야별 :mod:`spacr.seg_qc` 판정(융합? 파편화? 비어 있음? 모두 경계에 있음?)입니다. 이는 정확도가 아니라 *품질 관리* 점수입니다 — 모델이 사용자 데이터에서 무너졌는지는 알려 줄 수 있지만, 그럴듯한 두 분할 중 어느 것이 옳은지는 알려 줄 수 없습니다. 따라서 :data:`RANK_KEYS`는 정확히 두 키 ``'qc'``와 ``'seconds'``만 제공하며, 정확도로 읽힐 수 있는 키는 제공하지 않습니다. 두 모델을 서로 비교하려면 :func:`compare_entries`를 사용하십시오. 이 함수는 둘 다 :func:`spacr.model_compare.compare_models`에 넘기며, 이는 어느 쪽도 정답이 아님을 명시하는 A/B 하네스입니다."
+      "translation": "여기에는 정답 데이터가 없습니다. :func:`benchmark`는 한 모델을 N개 시야에 대해 실행하고 나온 결과를 보고합니다. 즉 객체 수, 소요 시간, 시야별 :mod:`spacr.seg_qc` 판정(융합? 파편화? 비어 있음? 모두 경계에 있음?)입니다. 이는 정확도가 아니라 *품질 관리* 점수입니다 — 모델이 사용자 데이터에서 무너졌는지는 알려 줄 수 있지만, 그럴듯한 두 분할 중 어느 것이 옳은지는 알려 줄 수 없습니다. 따라서 :data:`RANK_KEYS`는 정확히 두 키 ``'qc'``와 ``'seconds'``만 제공하며, 정확도로 읽힐 수 있는 키는 제공하지 않습니다. 두 모델을 서로 비교하려면 :func:`compare_entries`를 사용하십시오. 이 함수는 둘 다 :func:`spacr.model_compare.compare_models`에 넘기며, 이는 어느 쪽도 정답이 아님을 명시하는 A/B 하네스입니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Cellpose 4 accepts and ignores ``model_type``, ``diam_mean``, ``nchan``, ``channels`` and ``rescale``; only ``diameter`` at ``eval`` still changes the masks. :class:`BenchmarkResult` carries the resolved ``honoured`` and ``ignored`` parameter key-value mappings straight from :class:`spacr.model_compare.ModelConfig` so a benchmark cannot silently be a benchmark of settings nothing read.",
@@ -3304,7 +3312,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**what is here** — :func:`discover_local` walks folders and returns the checkpoints, classified as Cellpose or classifier, with whatever provenance is recoverable from the settings snapshots spaCR already writes;",
       "source_sha256": "097bd48089f345346145bc45e0ed9c9210cab9954cb2fd6d8aa825023764b458",
-      "translation": "**무엇이 있는가** — :func:`discover_local`은 폴더를 탐색하여 체크포인트를 반환하며, 이를 Cellpose 또는 분류기로 구분하고 spaCR가 이미 기록하는 설정 스냅샷에서 복구할 수 있는 출처 정보를 함께 제공합니다."
+      "translation": "**무엇이 있는가** — :func:`discover_local`은 폴더를 탐색하여 체크포인트를 반환하며, 이를 Cellpose 또는 분류기로 구분하고 spaCR가 이미 기록하는 설정 스냅샷에서 복구할 수 있는 출처 정보를 함께 제공합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "**is it the right bytes** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, which downloads atomically, checksums what arrived, and refuses to install a mismatch;",
@@ -3312,7 +3322,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**is it the right bytes** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, which downloads atomically, checksums what arrived, and refuses to install a mismatch;",
       "source_sha256": "f3f8edf2c7dda6b59d4623d4510b5e0079fc240bd001d7d7bce6cb0af7cfab7e",
-      "translation": "**올바른 바이트인가** — :func:`sha256_file` / :func:`verify` / :func:`fetch`. 원자적으로 다운로드하고, 도착한 내용의 체크섬을 계산하며, 불일치하는 파일의 설치를 거부합니다."
+      "translation": "**올바른 바이트인가** — :func:`sha256_file` / :func:`verify` / :func:`fetch`. 원자적으로 다운로드하고, 도착한 내용의 체크섬을 계산하며, 불일치하는 파일의 설치를 거부합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "**what does it do on my data** — :func:`benchmark`, which is :mod:`spacr.model_compare`'s \"three fields\" harness pointed at one model instead of two.",
@@ -3320,7 +3332,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**what does it do on my data** — :func:`benchmark`, which is :mod:`spacr.model_compare`'s \"three fields\" harness pointed at one model instead of two.",
       "source_sha256": "99db880ad60d0c21561a757a8043d6294885e4cd34657609c4fbdb6ca5947ac4",
-      "translation": "**내 데이터에서 무엇을 하는가** — :func:`benchmark`. 이는 :mod:`spacr.model_compare`의 \"three fields\" 하네스를 두 모델 대신 한 모델에 적용한 것입니다."
+      "translation": "**내 데이터에서 무엇을 하는가** — :func:`benchmark`. 이는 :mod:`spacr.model_compare`의 \"three fields\" 하네스를 두 모델 대신 한 모델에 적용한 것입니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Nothing here imports torch or cellpose at module import time. Browsing the zoo, reading provenance, checksumming a file and rendering the table all work on a machine with neither installed; only :func:`benchmark` (through :func:`spacr.model_compare.segment_with_cellpose`) needs them, and only when it is called. ``tests/test_model_zoo.py`` asserts that.",
@@ -3328,7 +3342,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Nothing here imports torch or cellpose at module import time. Browsing the zoo, reading provenance, checksumming a file and rendering the table all work on a machine with neither installed; only :func:`benchmark` (through :func:`spacr.model_compare.segment_with_cellpose`) needs them, and only when it is called. ``tests/test_model_zoo.py`` asserts that.",
       "source_sha256": "24fc8b111abec1c65e7ea4a47a89aa0b635c6cc49278a5cf1714a33840412be3",
-      "translation": "모듈을 가져올 때 torch나 cellpose를 가져오는 부분은 없습니다. 모델 저장소 탐색, 출처 정보 읽기, 파일 체크섬 계산, 표 렌더링은 둘 다 설치되지 않은 컴퓨터에서도 모두 동작합니다. :func:`benchmark`만(:func:`spacr.model_compare.segment_with_cellpose`를 통해) 이들을 필요로 하며, 호출될 때만 필요합니다. ``tests/test_model_zoo.py``가 이를 검증합니다."
+      "translation": "모듈을 가져올 때 torch나 cellpose를 가져오는 부분은 없습니다. 모델 저장소 탐색, 출처 정보 읽기, 파일 체크섬 계산, 표 렌더링은 둘 다 설치되지 않은 컴퓨터에서도 모두 동작합니다. :func:`benchmark`만(:func:`spacr.model_compare.segment_with_cellpose`를 통해) 이들을 필요로 하며, 호출될 때만 필요합니다. ``tests/test_model_zoo.py``가 이를 검증합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Safeguards",
@@ -3344,7 +3360,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Every download is checksummed, and verification happens before use.** A checkpoint truncated by a dropped connection, or swapped for a different one at the same URL, still loads. It does not raise; it produces silently different masks, and the run that used it looks exactly like the run that did not. So :func:`fetch` hashes what arrived and compares it to the hash the catalogue published: a mismatch deletes the file and raises :class:`ChecksumMismatch` — the entry is never registered. The hash that was actually computed is stored on the returned entry, so \"verified\" means \"these bytes\", not \"this filename\".",
       "source_sha256": "9c50c4113fa90f3b39a8f3d6bc256261267b8264254d09c757bea16b4371215f",
-      "translation": "**모든 다운로드는 체크섬으로 확인되며, 검증은 사용 전에 이루어집니다.** 연결이 끊겨 잘린 체크포인트나 같은 URL에서 다른 것으로 바뀐 체크포인트도 여전히 로드됩니다. 예외가 발생하지 않고 조용히 다른 마스크를 생성하며, 이를 사용한 실행은 사용하지 않은 실행과 똑같아 보입니다. 따라서 :func:`fetch`는 도착한 내용을 해싱하여 카탈로그가 게시한 해시와 비교합니다. 불일치하면 파일을 삭제하고 :class:`ChecksumMismatch`를 발생시키며, 항목은 절대 등록되지 않습니다. 실제로 계산된 해시가 반환된 항목에 저장되므로, \"verified\"는 \"this filename\"이 아니라 \"these bytes\"를 의미합니다."
+      "translation": "**모든 다운로드는 체크섬으로 확인되며, 검증은 사용 전에 이루어집니다.** 연결이 끊겨 잘린 체크포인트나 같은 URL에서 다른 것으로 바뀐 체크포인트도 여전히 로드됩니다. 예외가 발생하지 않고 조용히 다른 마스크를 생성하며, 이를 사용한 실행은 사용하지 않은 실행과 똑같아 보입니다. 따라서 :func:`fetch`는 도착한 내용을 해싱하여 카탈로그가 게시한 해시와 비교합니다. 불일치하면 파일을 삭제하고 :class:`ChecksumMismatch`를 발생시키며, 항목은 절대 등록되지 않습니다. 실제로 계산된 해시가 반환된 항목에 저장되므로, \"verified\"는 \"this filename\"이 아니라 \"these bytes\"를 의미합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the model that ran.",
@@ -3464,7 +3482,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A quality-control verdict on this model's own masks — it says the masks are not obviously broken, not that they are right. There is no ground truth in a benchmark (see the module docstring), so the zoo reports no accuracy score.",
       "source_sha256": "22a4032148c6fc06c10c8a84abf5d9fb5dc37938a41773dee8255b06bd6db969",
-      "translation": "이 모델 자체의 마스크에 대한 품질 관리 판정 — 마스크가 명백히 망가지지 않았다는 뜻이지 옳다는 뜻은 아닙니다. 벤치마크에는 정답 데이터가 없으므로(모듈 docstring 참조) 모델 저장소는 정확도 점수를 보고하지 않습니다."
+      "translation": "이 모델 자체의 마스크에 대한 품질 관리 판정 — 마스크가 명백히 망가지지 않았다는 뜻이지 옳다는 뜻은 아닙니다. 벤치마크에는 정답 데이터가 없으므로(모듈 docstring 참조) 모델 저장소는 정확도 점수를 보고하지 않습니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a one-line summary.",
@@ -3910,7 +3930,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "1. ``*.CP_model`` is a Cellpose checkpoint — that is what :func:`spacr.submodules.train_cellpose` names its output. 2. ``*.pth`` / ``*.pt`` is a classifier checkpoint (:func:`spacr.io._save_model` writes ``<model_type>_epoch_<n>_channels_<ch>.pth``) **unless** it sits in a Cellpose folder or has ``cellpose``/``cp_model`` in its name. 3. An **extensionless** file inside a Cellpose folder is a Cellpose checkpoint only if its first bytes are a torch save. ``cellpose.train`` writes ``<save_path>/models/<name>`` with no suffix, and that folder also holds READMEs and logs — the magic-byte check is what keeps a ``README`` out of the zoo. 4. Anything else is not a model. CSVs, PNGs, ``.npy`` masks and settings snapshots all land here and are ignored.",
       "source_sha256": "533fbfc5ce68d7ad663bab5b534c13ad5f49cc98083eb50da4c1dab4f99a95cc",
-      "translation": "1. ``*.CP_model``은 Cellpose 체크포인트입니다 — :func:`spacr.submodules.train_cellpose`가 출력에 붙이는 이름입니다. 2. ``*.pth`` / ``*.pt``는 분류기 체크포인트입니다(:func:`spacr.io._save_model`이 ``<model_type>_epoch_<n>_channels_<ch>.pth``를 기록함). **단**, Cellpose 폴더 안에 있거나 이름에 ``cellpose``/``cp_model``이 들어 있으면 예외입니다. 3. Cellpose 폴더 안의 **확장자 없는** 파일은 첫 바이트가 torch 저장 형식일 때만 Cellpose 체크포인트입니다. ``cellpose.train``은 접미사 없이 ``<save_path>/models/<name>``을 기록하며, 그 폴더에는 READMEs와 로그도 있습니다 — 매직 바이트 검사가 ``README``를 모델 저장소에서 걸러 냅니다. 4. 그 밖의 것은 모델이 아닙니다. CSV, PNG, ``.npy`` 마스크, 설정 스냅샷은 모두 여기에 해당하며 무시됩니다."
+      "translation": "1. ``*.CP_model``은 Cellpose 체크포인트입니다 — :func:`spacr.submodules.train_cellpose`가 출력에 붙이는 이름입니다. 2. ``*.pth`` / ``*.pt``는 분류기 체크포인트입니다(:func:`spacr.io._save_model`이 ``<model_type>_epoch_<n>_channels_<ch>.pth``를 기록함). **단**, Cellpose 폴더 안에 있거나 이름에 ``cellpose``/``cp_model``이 들어 있으면 예외입니다. 3. Cellpose 폴더 안의 **확장자 없는** 파일은 첫 바이트가 torch 저장 형식일 때만 Cellpose 체크포인트입니다. ``cellpose.train``은 접미사 없이 ``<save_path>/models/<name>``을 기록하며, 그 폴더에는 READMEs와 로그도 있습니다 — 매직 바이트 검사가 ``README``를 모델 저장소에서 걸러 냅니다. 4. 그 밖의 것은 모델이 아닙니다. CSV, PNG, ``.npy`` 마스크, 설정 스냅샷은 모두 여기에 해당하며 무시됩니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a file path.",
@@ -3926,7 +3948,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "These are shown only when the user asks for them, because an unreviewed checkpoint sitting beside a measured one invites the reader to treat them alike. Every row carries :data:`COMMUNITY_WARNING`, and the checksum comes from the uploader's own submission record -- it proves the file has not changed since it was uploaded, not that the model performs well.",
       "source_sha256": "9d42f751b35e7efec09be69b23f1c65d14a7f2f85d8769e485c3eb3fc4d30534",
-      "translation": "검토되지 않은 체크포인트가 측정된 체크포인트 옆에 있으면 독자가 둘을 같게 취급하기 쉬우므로, 이 항목들은 사용자가 요청할 때만 표시됩니다. 모든 행은 :data:`COMMUNITY_WARNING`을 지니며, 체크섬은 업로더 자신의 제출 기록에서 나옵니다 -- 이는 파일이 업로드된 이후 변경되지 않았음을 증명할 뿐, 모델이 잘 동작함을 증명하지는 않습니다."
+      "translation": "검토되지 않은 체크포인트가 측정된 체크포인트 옆에 있으면 독자가 둘을 같게 취급하기 쉬우므로, 이 항목들은 사용자가 요청할 때만 표시됩니다. 모든 행은 :data:`COMMUNITY_WARNING`을 지니며, 체크섬은 업로더 자신의 제출 기록에서 나옵니다 -- 이는 파일이 업로드된 이후 변경되지 않았음을 증명할 뿐, 모델이 잘 동작함을 증명하지는 않습니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Straight delegation to :func:`spacr.model_compare.compare_models` — the metrics, the split/merge attribution and the \"neither model is ground truth\" wording all come from there, unchanged. This function's only job is turning two :class:`ModelEntry` objects into two :class:`~spacr.model_compare.ModelConfig` objects.",
@@ -4070,7 +4094,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Nothing is downloaded and nothing is hashed unless ``compute_hashes`` is set: this is the function behind a list widget, and it has to be fast enough to run on a folder the user just typed.",
       "source_sha256": "5fa2077c6fbb6a11cadd688801e174362e792d5a9b270d1daca4ad728fe5d7f2",
-      "translation": "``compute_hashes``가 설정되지 않으면 아무것도 다운로드하거나 해싱하지 않습니다. 이 함수는 목록 위젯을 뒷받침하므로, 사용자가 방금 입력한 폴더에 대해 실행할 수 있을 만큼 빨라야 합니다."
+      "translation": "``compute_hashes``가 설정되지 않으면 아무것도 다운로드하거나 해싱하지 않습니다. 이 함수는 목록 위젯을 뒷받침하므로, 사용자가 방금 입력한 폴더에 대해 실행할 수 있을 만큼 빨라야 합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a folder, a file, or an iterable of them; None uses :func:`default_local_roots`.",
@@ -4294,7 +4320,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "no URI, or no checksum with ``require_checksum``.",
       "source_sha256": "8dedfb8c16a9716a1a683266daa988e4016c5c47eabcd8123973f78841afa5e5",
-      "translation": "URI가 없거나, ``require_checksum``인데 체크섬이 없는 경우."
+      "translation": "URI가 없거나, ``require_checksum``인데 체크섬이 없는 경우.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "1. bytes stream into a temporary file **inside** ``dest``, so the rename in step 4 is a same-filesystem ``os.replace`` and therefore atomic; 2. the checksum of what actually arrived is computed; 3. if it does not match the published digest the temporary file is deleted and :class:`ChecksumMismatch` is raised — nothing is installed, and the destination still holds whatever it held before; 4. only now is the temporary file renamed, to a :func:`versioned_path` that does not exist yet.",
@@ -4302,7 +4330,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "1. bytes stream into a temporary file **inside** ``dest``, so the rename in step 4 is a same-filesystem ``os.replace`` and therefore atomic; 2. the checksum of what actually arrived is computed; 3. if it does not match the published digest the temporary file is deleted and :class:`ChecksumMismatch` is raised — nothing is installed, and the destination still holds whatever it held before; 4. only now is the temporary file renamed, to a :func:`versioned_path` that does not exist yet.",
       "source_sha256": "45564185525c72e2d8d71d27a37d09276ffeeb0e09a7329261f311187d59eee6",
-      "translation": "1. 바이트는 ``dest`` **안의** 임시 파일로 스트리밍되므로, 4단계의 이름 변경은 같은 파일 시스템 내 ``os.replace``이며 따라서 원자적입니다. 2. 실제로 도착한 내용의 체크섬이 계산됩니다. 3. 게시된 다이제스트와 일치하지 않으면 임시 파일이 삭제되고 :class:`ChecksumMismatch`가 발생합니다 — 아무것도 설치되지 않으며, 대상은 이전에 있던 내용을 그대로 유지합니다. 4. 그제야 임시 파일의 이름이 아직 존재하지 않는 :func:`versioned_path`로 변경됩니다."
+      "translation": "1. 바이트는 ``dest`` **안의** 임시 파일로 스트리밍되므로, 4단계의 이름 변경은 같은 파일 시스템 내 ``os.replace``이며 따라서 원자적입니다. 2. 실제로 도착한 내용의 체크섬이 계산됩니다. 3. 게시된 다이제스트와 일치하지 않으면 임시 파일이 삭제되고 :class:`ChecksumMismatch`가 발생합니다 — 아무것도 설치되지 않으며, 대상은 이전에 있던 내용을 그대로 유지합니다. 4. 그제야 임시 파일의 이름이 아직 존재하지 않는 :func:`versioned_path`로 변경됩니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Every failure — a dead server, a cancel, a bad hash, a full disk — leaves the destination directory exactly as it was. There is no window in which a half-written file sits at a name that looks like a model.",
@@ -4758,7 +4788,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "The file is the TorchScript checkpoint of Zenodo record 6861565 (CC-BY-4.0; cite Conrad and Narayan, Cell Systems 2023). It is cached in the folder the Model Zoo downloads into, ``~/.spacr/models`` unless ``dest`` names another, and a cached copy is used only when its sha256 is the published one. A download goes through :func:`fetch`, so it is checksummed and written atomically.",
       "source_sha256": "ba96b219e2cfe1b2234f4526cbd9f6a9b26601179a84ed67901893dcffc33fc8",
-      "translation": "이 파일은 TorchScript 체크포인트로, Zenodo 레코드 6861565에 해당합니다(CC-BY-4.0; Conrad and Narayan, Cell Systems 2023을 인용하십시오). 모델 저장소가 다운로드하는 폴더, 즉 ``~/.spacr/models``(``dest``가 다른 폴더를 지정하지 않는 경우)에 캐시되며, 캐시된 사본은 sha256이 게시된 값일 때만 사용됩니다. 다운로드는 :func:`fetch`를 거치므로 체크섬이 확인되고 원자적으로 기록됩니다."
+      "translation": "이 파일은 TorchScript 체크포인트로, Zenodo 레코드 6861565에 해당합니다(CC-BY-4.0; Conrad and Narayan, Cell Systems 2023을 인용하십시오). 모델 저장소가 다운로드하는 폴더, 즉 ``~/.spacr/models``(``dest``가 다른 폴더를 지정하지 않는 경우)에 캐시되며, 캐시된 사본은 sha256이 게시된 값일 때만 사용됩니다. 다운로드는 :func:`fetch`를 거치므로 체크섬이 확인되고 원자적으로 기록됩니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the folder to look in and download into.",
@@ -4878,7 +4910,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "The checksum is computed here, from the file that was actually uploaded. :func:`fetch` refuses an entry it cannot verify, so a row written by hand without a hash produces a model nobody can install without disabling the check.",
       "source_sha256": "076a8b50f9d6efe8525cd44c062ffa3ed246cbdcf78ef60270b218b7f95d77a6",
-      "translation": "체크섬은 실제로 업로드된 파일에서 여기서 계산됩니다. :func:`fetch`는 검증할 수 없는 항목을 거부하므로, 해시 없이 직접 작성한 행은 검사를 비활성화하지 않고는 아무도 설치할 수 없는 모델을 만들어 냅니다."
+      "translation": "체크섬은 실제로 업로드된 파일에서 여기서 계산됩니다. :func:`fetch`는 검증할 수 없는 항목을 거부하므로, 해시 없이 직접 작성한 행은 검사를 비활성화하지 않고는 아무도 설치할 수 없는 모델을 만들어 냅니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Publishing does not distribute the model on its own: add the returned row to the shared catalogue (:data:`REMOTE_CATALOGUE_URI`) and every spaCR user sees it within :data:`CATALOGUE_CACHE_SECONDS`.",
@@ -4894,7 +4928,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "``<user>/<repo>`` -- a repository under your own account.",
       "source_sha256": "933afdd00a0f96834765c378c1933cfb8f2b407bc19f07ce17edc8161df326d2",
-      "translation": "``<user>/<repo>`` -- 자신의 계정 아래에 있는 저장소."
+      "translation": "``<user>/<repo>`` -- 자신의 계정 아래에 있는 저장소.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the short name spaCR will offer the model under.",
@@ -4958,7 +4994,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A model's numbers on your three fields say nothing about its numbers on somebody else's: different cell density, different exposure, different magnification. Sorting results from two field sets into one list would produce a ranking that looks valid but compares unrelated numbers, so this function raises instead.",
       "source_sha256": "7a098d5dd9c9c939448239b84adeebe152bdf1668e0ae6525240283f73a3ae66",
-      "translation": "사용자의 세 시야에 대한 모델의 수치는 다른 사람의 시야에 대한 수치에 대해 아무것도 말해 주지 않습니다. 세포 밀도, 노출, 배율이 다르기 때문입니다. 두 시야 집합의 결과를 하나의 목록으로 정렬하면 유효해 보이지만 무관한 숫자를 비교하는 순위가 만들어지므로, 이 함수는 대신 예외를 발생시킵니다."
+      "translation": "사용자의 세 시야에 대한 모델의 수치는 다른 사람의 시야에 대한 수치에 대해 아무것도 말해 주지 않습니다. 세포 밀도, 노출, 배율이 다르기 때문입니다. 두 시야 집합의 결과를 하나의 목록으로 정렬하면 유효해 보이지만 무관한 숫자를 비교하는 순위가 만들어지므로, 이 함수는 대신 예외를 발생시킵니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "benchmarks, all from the same field set.",
@@ -5030,7 +5068,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A path that exists wins over a key: pointing the zoo at a file you just trained has to work without registering it anywhere first.",
       "source_sha256": "dcdd1ab001004aea5c00c8de2b001deb57501e1beaf239a205d02e713badd87e",
-      "translation": "존재하는 경로가 키보다 우선합니다. 방금 학습한 파일을 모델 저장소에 지정하는 것은 먼저 어딘가에 등록하지 않아도 동작해야 합니다."
+      "translation": "존재하는 경로가 키보다 우선합니다. 방금 학습한 파일을 모델 저장소에 지정하는 것은 먼저 어딘가에 등록하지 않아도 동작해야 합니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "an entry key, a model filename, or a path to a file.",
@@ -5318,7 +5358,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A corrupt or hostile catalogue is the failure that would go unnoticed, so entries that do not parse are dropped individually, and an entry without a ``sha256`` still cannot be installed by :func:`fetch` without an explicit override. A catalogue row is a claim about where a file lives; the checksum is what makes it a claim about which file.",
       "source_sha256": "7fd1b872742eae343093c60d8cf19caf8b692825c8e837dbd1333bca1ec63df8",
-      "translation": "손상되었거나 악의적인 카탈로그는 눈에 띄지 않고 지나갈 실패이므로, 파싱되지 않는 항목은 개별적으로 제외되며, ``sha256``이 없는 항목은 여전히 명시적 재정의 없이는 :func:`fetch`로 설치할 수 없습니다. 카탈로그 행은 파일이 어디에 있는지에 대한 주장이며, 체크섬이 그것을 어떤 파일인지에 대한 주장으로 만듭니다."
+      "translation": "손상되었거나 악의적인 카탈로그는 눈에 띄지 않고 지나갈 실패이므로, 파싱되지 않는 항목은 개별적으로 제외되며, ``sha256``이 없는 항목은 여전히 명시적 재정의 없이는 :func:`fetch`로 설치할 수 없습니다. 카탈로그 행은 파일이 어디에 있는지에 대한 주장이며, 체크섬이 그것을 어떤 파일인지에 대한 주장으로 만듭니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "For a caller that wants to do the waiting somewhere it is allowed to -- a background execution unit -- rather than get the cached answer and not know it was one.",
@@ -5344,7 +5386,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A shared or community row is spaCR's when it is the file a bundled record names (key and checksum) or when it is fetched from a repository owned by the einarolafsson account (:func:`is_spacr_owned`). Anything else uploaded by somebody else stays under ``spaCR community``.",
       "source_sha256": "ed12ae35580dd6b53ff8c371a168ff657f33a923df3ed30a8d403ddda541c9ae",
-      "translation": "공유 또는 커뮤니티 행은 번들 기록이 지정하는 파일(키와 체크섬)이거나 einarolafsson 계정이 소유한 저장소에서 다운로드한 것(:func:`is_spacr_owned`)일 때 spaCR의 것입니다. 다른 사람이 업로드한 그 밖의 것은 ``spaCR community`` 아래에 남습니다."
+      "translation": "공유 또는 커뮤니티 행은 번들 기록이 지정하는 파일(키와 체크섬)이거나 einarolafsson 계정이 소유한 저장소에서 다운로드한 것(:func:`is_spacr_owned`)일 때 spaCR의 것입니다. 다른 사람이 업로드한 그 밖의 것은 ``spaCR community`` 아래에 남습니다.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "A row that matches nothing is filed under ``spaCR`` and a warning is logged. It is the fallback rather than a sixth heading because a model under the wrong heading is still visible, while a model under no heading appears to the user as a missing model.",

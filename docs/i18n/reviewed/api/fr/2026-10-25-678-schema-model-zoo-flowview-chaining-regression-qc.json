@@ -4304,7 +4304,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Every download is atomic, and never overwrites.** Bytes stream into a temporary file *in the destination directory* (so the final ``os.replace`` is a same-filesystem rename, which is atomic) and the rename happens only after the checksum passes. An interrupted or cancelled download therefore leaves nothing behind that looks like a model — the failure mode where half a checkpoint sits at the real filename, loads, and segments badly, cannot happen.",
       "source_sha256": "b93eeecb06c7abbcd2ad6b997bd10a3f9bb55f65a2edc9d19b192012a8b19e83",
-      "translation": "**Chaque téléchargement est atomique et n’écrase jamais rien.** Les octets sont transmis en flux dans un fichier temporaire *situé dans le répertoire de destination* (de sorte que le ``os.replace`` final est un renommage au sein du même système de fichiers, donc atomique), et le renommage n’a lieu qu’après la réussite de la somme de contrôle. Un téléchargement interrompu ou annulé ne laisse donc rien qui ressemble à un modèle — le mode de défaillance dans lequel la moitié d’un point de contrôle se trouve sous le vrai nom de fichier, se charge et segmente mal ne peut pas se produire."
+      "translation": "**Chaque téléchargement est atomique et n’écrase jamais rien.** Les octets sont transmis en flux dans un fichier temporaire *situé dans le répertoire de destination* (de sorte que le ``os.replace`` final est un renommage au sein du même système de fichiers, donc atomique), et le renommage n’a lieu qu’après la réussite de la somme de contrôle. Un téléchargement interrompu ou annulé ne laisse donc rien qui ressemble à un modèle — le mode de défaillance dans lequel la moitié d’un point de contrôle se trouve sous le vrai nom de fichier, se charge et segmente mal ne peut pas se produire.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The destination is versioned rather than overwritten (:func:`versioned_path`: ``foo.CP_model``, ``foo_v2.CP_model``, …). Two models with the same filename are a normal thing to have; losing the first one to the second is not.",
@@ -4328,7 +4330,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Benchmarks are only comparable inside one field set.** A model's score on your three fields does not predict its score on somebody else's, and a table that sorts the two together produces a ranking of two unrelated numbers. So every :class:`BenchmarkResult` records a :func:`fieldset_id` — a hash of the actual pixels, not the folder name — and :func:`rank` **raises** :class:`IncomparableBenchmarks` when handed results from more than one field set. :func:`rank_groups` and :func:`format_benchmarks` are the supported alternative: they group by field set, rank within each group, and label the groups.",
       "source_sha256": "931a8364df621f798947374ceb9688ee322f7cb13d59ba474af4806f542f4bb9",
-      "translation": "**Les évaluations comparatives ne sont comparables qu’au sein d’un même ensemble de champs.** Le score d’un modèle sur vos trois champs ne prédit pas son score sur ceux de quelqu’un d’autre, et une table qui trie les deux ensemble produit un classement de deux nombres sans rapport. C’est pourquoi chaque :class:`BenchmarkResult` enregistre un :func:`fieldset_id` — une empreinte des pixels réels, et non du nom de dossier — et :func:`rank` **lève** :class:`IncomparableBenchmarks` lorsqu’il reçoit des résultats provenant de plusieurs ensembles de champs. :func:`rank_groups` et :func:`format_benchmarks` constituent l’alternative prise en charge : ils regroupent par ensemble de champs, classent au sein de chaque groupe et étiquettent les groupes."
+      "translation": "**Les évaluations comparatives ne sont comparables qu’au sein d’un même ensemble de champs.** Le score d’un modèle sur vos trois champs ne prédit pas son score sur ceux de quelqu’un d’autre, et une table qui trie les deux ensemble produit un classement de deux nombres sans rapport. C’est pourquoi chaque :class:`BenchmarkResult` enregistre un :func:`fieldset_id` — une empreinte des pixels réels, et non du nom de dossier — et :func:`rank` **lève** :class:`IncomparableBenchmarks` lorsqu’il reçoit des résultats provenant de plusieurs ensembles de champs. :func:`rank_groups` et :func:`format_benchmarks` constituent l’alternative prise en charge : ils regroupent par ensemble de champs, classent au sein de chaque groupe et étiquettent les groupes.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "A model file that is missing, empty, or not a torch checkpoint at all fails in :func:`inspect_checkpoint` with a message naming the file, before anything tries to load it. The default failure — a ``KeyError`` on a state-dictionary entry name from deep inside torch — names nothing the user chose.",
@@ -4352,7 +4356,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "There is no ground truth here. :func:`benchmark` runs one model over N fields and reports what came out: object counts, timings and the :mod:`spacr.seg_qc` verdict per field (fused? shattered? empty? all on the border?). That is a *quality-control* score, not an accuracy — it can tell you a model collapsed on your data, it cannot tell you which of two plausible segmentations is right. :data:`RANK_KEYS` therefore offers exactly two keys, ``'qc'`` and ``'seconds'``, and no key that would read as accuracy. To compare two models against each other, use :func:`compare_entries`, which hands both to :func:`spacr.model_compare.compare_models` — the A/B harness that is explicit about neither side being the truth.",
       "source_sha256": "d95766e1ea9048659932fff4f63644469f3f4e43a89105f9d9326ab788b68681",
-      "translation": "Il n’y a pas de vérité terrain ici. :func:`benchmark` exécute un modèle sur N champs et rapporte ce qui en est sorti : nombres d’objets, durées et verdict de :mod:`spacr.seg_qc` par champ (fusionné ? fragmenté ? vide ? tout sur le bord ?). Il s’agit d’un score de *contrôle qualité*, et non d’une exactitude — il peut vous indiquer qu’un modèle s’est effondré sur vos données, mais pas laquelle de deux segmentations plausibles est correcte. :data:`RANK_KEYS` propose donc exactement deux clés, ``'qc'`` et ``'seconds'``, et aucune clé qui se lirait comme une exactitude. Pour comparer deux modèles entre eux, utiliser :func:`compare_entries`, qui les transmet tous deux à :func:`spacr.model_compare.compare_models` — le banc d’essai A/B qui indique explicitement qu’aucun des deux côtés n’est la vérité."
+      "translation": "Il n’y a pas de vérité terrain ici. :func:`benchmark` exécute un modèle sur N champs et rapporte ce qui en est sorti : nombres d’objets, durées et verdict de :mod:`spacr.seg_qc` par champ (fusionné ? fragmenté ? vide ? tout sur le bord ?). Il s’agit d’un score de *contrôle qualité*, et non d’une exactitude — il peut vous indiquer qu’un modèle s’est effondré sur vos données, mais pas laquelle de deux segmentations plausibles est correcte. :data:`RANK_KEYS` propose donc exactement deux clés, ``'qc'`` et ``'seconds'``, et aucune clé qui se lirait comme une exactitude. Pour comparer deux modèles entre eux, utiliser :func:`compare_entries`, qui les transmet tous deux à :func:`spacr.model_compare.compare_models` — le banc d’essai A/B qui indique explicitement qu’aucun des deux côtés n’est la vérité.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Cellpose 4 accepts and ignores ``model_type``, ``diam_mean``, ``nchan``, ``channels`` and ``rescale``; only ``diameter`` at ``eval`` still changes the masks. :class:`BenchmarkResult` carries the resolved ``honoured`` and ``ignored`` parameter key-value mappings straight from :class:`spacr.model_compare.ModelConfig` so a benchmark cannot silently be a benchmark of settings nothing read.",
@@ -4392,7 +4398,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**what is here** — :func:`discover_local` walks folders and returns the checkpoints, classified as Cellpose or classifier, with whatever provenance is recoverable from the settings snapshots spaCR already writes;",
       "source_sha256": "097bd48089f345346145bc45e0ed9c9210cab9954cb2fd6d8aa825023764b458",
-      "translation": "**ce qui est présent** — :func:`discover_local` parcourt des dossiers et renvoie les points de contrôle, classés comme Cellpose ou classifieur, avec toute la provenance récupérable à partir des instantanés de paramètres que spaCR écrit déjà ;"
+      "translation": "**ce qui est présent** — :func:`discover_local` parcourt des dossiers et renvoie les points de contrôle, classés comme Cellpose ou classifieur, avec toute la provenance récupérable à partir des instantanés de paramètres que spaCR écrit déjà ;",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "**is it the right bytes** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, which downloads atomically, checksums what arrived, and refuses to install a mismatch;",
@@ -4400,7 +4408,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**is it the right bytes** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, which downloads atomically, checksums what arrived, and refuses to install a mismatch;",
       "source_sha256": "f3f8edf2c7dda6b59d4623d4510b5e0079fc240bd001d7d7bce6cb0af7cfab7e",
-      "translation": "**s’agit-il des bons octets** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, qui télécharge de manière atomique, calcule la somme de contrôle de ce qui est arrivé et refuse d’installer un fichier non concordant ;"
+      "translation": "**s’agit-il des bons octets** — :func:`sha256_file` / :func:`verify` / :func:`fetch`, qui télécharge de manière atomique, calcule la somme de contrôle de ce qui est arrivé et refuse d’installer un fichier non concordant ;",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "**what does it do on my data** — :func:`benchmark`, which is :mod:`spacr.model_compare`'s \"three fields\" harness pointed at one model instead of two.",
@@ -4408,7 +4418,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**what does it do on my data** — :func:`benchmark`, which is :mod:`spacr.model_compare`'s \"three fields\" harness pointed at one model instead of two.",
       "source_sha256": "99db880ad60d0c21561a757a8043d6294885e4cd34657609c4fbdb6ca5947ac4",
-      "translation": "**que donne-t-il sur mes données** — :func:`benchmark`, qui est le banc d’essai \"three fields\" de :mod:`spacr.model_compare` appliqué à un seul modèle au lieu de deux."
+      "translation": "**que donne-t-il sur mes données** — :func:`benchmark`, qui est le banc d’essai \"three fields\" de :mod:`spacr.model_compare` appliqué à un seul modèle au lieu de deux.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Nothing here imports torch or cellpose at module import time. Browsing the zoo, reading provenance, checksumming a file and rendering the table all work on a machine with neither installed; only :func:`benchmark` (through :func:`spacr.model_compare.segment_with_cellpose`) needs them, and only when it is called. ``tests/test_model_zoo.py`` asserts that.",
@@ -4416,7 +4428,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Nothing here imports torch or cellpose at module import time. Browsing the zoo, reading provenance, checksumming a file and rendering the table all work on a machine with neither installed; only :func:`benchmark` (through :func:`spacr.model_compare.segment_with_cellpose`) needs them, and only when it is called. ``tests/test_model_zoo.py`` asserts that.",
       "source_sha256": "24fc8b111abec1c65e7ea4a47a89aa0b635c6cc49278a5cf1714a33840412be3",
-      "translation": "Rien ici n’importe torch ou cellpose au moment de l’importation du module. Parcourir le zoo, lire la provenance, calculer la somme de contrôle d’un fichier et produire la table fonctionnent tous sur une machine où aucun des deux n’est installé ; seul :func:`benchmark` (via :func:`spacr.model_compare.segment_with_cellpose`) en a besoin, et uniquement lorsqu’il est appelé. ``tests/test_model_zoo.py`` le vérifie."
+      "translation": "Rien ici n’importe torch ou cellpose au moment de l’importation du module. Parcourir le zoo, lire la provenance, calculer la somme de contrôle d’un fichier et produire la table fonctionnent tous sur une machine où aucun des deux n’est installé ; seul :func:`benchmark` (via :func:`spacr.model_compare.segment_with_cellpose`) en a besoin, et uniquement lorsqu’il est appelé. ``tests/test_model_zoo.py`` le vérifie.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Safeguards",
@@ -4432,7 +4446,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "**Every download is checksummed, and verification happens before use.** A checkpoint truncated by a dropped connection, or swapped for a different one at the same URL, still loads. It does not raise; it produces silently different masks, and the run that used it looks exactly like the run that did not. So :func:`fetch` hashes what arrived and compares it to the hash the catalogue published: a mismatch deletes the file and raises :class:`ChecksumMismatch` — the entry is never registered. The hash that was actually computed is stored on the returned entry, so \"verified\" means \"these bytes\", not \"this filename\".",
       "source_sha256": "9c50c4113fa90f3b39a8f3d6bc256261267b8264254d09c757bea16b4371215f",
-      "translation": "**Chaque téléchargement fait l’objet d’une somme de contrôle, et la vérification a lieu avant l’utilisation.** Un point de contrôle tronqué par une connexion interrompue, ou remplacé par un autre à la même URL, se charge tout de même. Il ne lève pas d’exception ; il produit silencieusement des masques différents, et l’exécution qui l’a utilisé ressemble exactement à celle qui ne l’a pas utilisé. C’est pourquoi :func:`fetch` calcule l’empreinte de ce qui est arrivé et la compare à l’empreinte publiée par le catalogue : une non-concordance supprime le fichier et lève :class:`ChecksumMismatch` — l’entrée n’est jamais enregistrée. L’empreinte effectivement calculée est stockée dans l’entrée renvoyée, de sorte que \"verified\" signifie \"these bytes\", et non \"this filename\"."
+      "translation": "**Chaque téléchargement fait l’objet d’une somme de contrôle, et la vérification a lieu avant l’utilisation.** Un point de contrôle tronqué par une connexion interrompue, ou remplacé par un autre à la même URL, se charge tout de même. Il ne lève pas d’exception ; il produit silencieusement des masques différents, et l’exécution qui l’a utilisé ressemble exactement à celle qui ne l’a pas utilisé. C’est pourquoi :func:`fetch` calcule l’empreinte de ce qui est arrivé et la compare à l’empreinte publiée par le catalogue : une non-concordance supprime le fichier et lève :class:`ChecksumMismatch` — l’entrée n’est jamais enregistrée. L’empreinte effectivement calculée est stockée dans l’entrée renvoyée, de sorte que \"verified\" signifie \"these bytes\", et non \"this filename\".",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "One model evaluated on one field set. Compare it only with results from *that identical field set*.",
@@ -4608,7 +4624,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A quality-control verdict on this model's own masks — it says the masks are not obviously broken, not that they are right. There is no ground truth in a benchmark (see the module docstring), so the zoo reports no accuracy score.",
       "source_sha256": "22a4032148c6fc06c10c8a84abf5d9fb5dc37938a41773dee8255b06bd6db969",
-      "translation": "Un verdict de contrôle qualité sur les propres masques de ce modèle — il indique que les masques ne sont pas manifestement défectueux, et non qu’ils sont corrects. Il n’y a pas de vérité terrain dans une évaluation comparative (voir la docstring du module), de sorte que le zoo ne rapporte aucun score d’exactitude."
+      "translation": "Un verdict de contrôle qualité sur les propres masques de ce modèle — il indique que les masques ne sont pas manifestement défectueux, et non qu’ils sont corrects. Il n’y a pas de vérité terrain dans une évaluation comparative (voir la docstring du module), de sorte que le zoo ne rapporte aucun score d’exactitude.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The model, what it found, over how many fields, and its QC score.",
@@ -4720,7 +4738,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Record of one model: its location, checksum and provenance.",
       "source_sha256": "ad44ea86f72154c401797be36589ae526a39d0c59be70efb1c6e569f141fe5a3",
-      "translation": "Enregistrement d’un modèle : son emplacement, sa somme de contrôle et sa provenance."
+      "translation": "Enregistrement d’un modèle : son emplacement, sa somme de contrôle et sa provenance.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Frozen because an entry is a *record of a file at a moment* — the hash, the size and the provenance describe those bytes. Changing one in place would silently invalidate the other two; :func:`dataclasses.replace` makes the new record explicit.",
@@ -4880,7 +4900,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "What the checksum column says, in one word.",
       "source_sha256": "976db08691b9802015d09c833f7149222fe51af9f349c065f776c29d9c23511c",
-      "translation": "Ce qu’indique la colonne de somme de contrôle, en un mot."
+      "translation": "Ce qu’indique la colonne de somme de contrôle, en un mot.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "``'none'`` no hash at all — nothing can be checked, and :func:`fetch` refuses such an entry unless the caller overrides it. ``'published'`` a hash came with the entry but the bytes are not here yet; it is the digest the download will be checked against. ``'recorded'`` the hash of the file on disk is known, but no published digest exists to compare it against. It shows only that the file has not changed since the hash was recorded. ``'verified'`` the bytes on disk were compared with a published digest and match.",
@@ -5216,7 +5238,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "1. ``*.CP_model`` is a Cellpose checkpoint — that is what :func:`spacr.submodules.train_cellpose` names its output. 2. ``*.pth`` / ``*.pt`` is a classifier checkpoint (:func:`spacr.io._save_model` writes ``<model_type>_epoch_<n>_channels_<ch>.pth``) **unless** it sits in a Cellpose folder or has ``cellpose``/``cp_model`` in its name. 3. An **extensionless** file inside a Cellpose folder is a Cellpose checkpoint only if its first bytes are a torch save. ``cellpose.train`` writes ``<save_path>/models/<name>`` with no suffix, and that folder also holds READMEs and logs — the magic-byte check is what keeps a ``README`` out of the zoo. 4. Anything else is not a model. CSVs, PNGs, ``.npy`` masks and settings snapshots all land here and are ignored.",
       "source_sha256": "533fbfc5ce68d7ad663bab5b534c13ad5f49cc98083eb50da4c1dab4f99a95cc",
-      "translation": "1. ``*.CP_model`` est un point de contrôle Cellpose — c’est ainsi que :func:`spacr.submodules.train_cellpose` nomme sa sortie. 2. ``*.pth`` / ``*.pt`` est un point de contrôle de classifieur (:func:`spacr.io._save_model` écrit ``<model_type>_epoch_<n>_channels_<ch>.pth``) **sauf** s’il se trouve dans un dossier Cellpose ou contient ``cellpose``/``cp_model`` dans son nom. 3. Un fichier **sans extension** situé dans un dossier Cellpose n’est un point de contrôle Cellpose que si ses premiers octets correspondent à une sauvegarde torch. ``cellpose.train`` écrit ``<save_path>/models/<name>`` sans suffixe, et ce dossier contient aussi des READMEs et des journaux — c’est la vérification des octets magiques qui empêche un ``README`` d’entrer dans le zoo. 4. Tout le reste n’est pas un modèle. Les CSVs, PNGs, masques ``.npy`` et instantanés de paramètres aboutissent tous ici et sont ignorés."
+      "translation": "1. ``*.CP_model`` est un point de contrôle Cellpose — c’est ainsi que :func:`spacr.submodules.train_cellpose` nomme sa sortie. 2. ``*.pth`` / ``*.pt`` est un point de contrôle de classifieur (:func:`spacr.io._save_model` écrit ``<model_type>_epoch_<n>_channels_<ch>.pth``) **sauf** s’il se trouve dans un dossier Cellpose ou contient ``cellpose``/``cp_model`` dans son nom. 3. Un fichier **sans extension** situé dans un dossier Cellpose n’est un point de contrôle Cellpose que si ses premiers octets correspondent à une sauvegarde torch. ``cellpose.train`` écrit ``<save_path>/models/<name>`` sans suffixe, et ce dossier contient aussi des READMEs et des journaux — c’est la vérification des octets magiques qui empêche un ``README`` d’entrer dans le zoo. 4. Tout le reste n’est pas un modèle. Les CSVs, PNGs, masques ``.npy`` et instantanés de paramètres aboutissent tous ici et sont ignorés.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a file path.",
@@ -5232,7 +5256,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "These are shown only when the user asks for them, because an unreviewed checkpoint sitting beside a measured one invites the reader to treat them alike. Every row carries :data:`COMMUNITY_WARNING`, and the checksum comes from the uploader's own submission record -- it proves the file has not changed since it was uploaded, not that the model performs well.",
       "source_sha256": "9d42f751b35e7efec09be69b23f1c65d14a7f2f85d8769e485c3eb3fc4d30534",
-      "translation": "Elles ne sont affichées que lorsque l’utilisateur les demande, car un point de contrôle non relu placé à côté d’un point de contrôle mesuré incite le lecteur à les traiter de la même manière. Chaque ligne porte :data:`COMMUNITY_WARNING`, et la somme de contrôle provient de l’enregistrement de soumission propre à la personne qui l’a déposé -- elle prouve que le fichier n’a pas changé depuis son dépôt, et non que le modèle est performant."
+      "translation": "Elles ne sont affichées que lorsque l’utilisateur les demande, car un point de contrôle non relu placé à côté d’un point de contrôle mesuré incite le lecteur à les traiter de la même manière. Chaque ligne porte :data:`COMMUNITY_WARNING`, et la somme de contrôle provient de l’enregistrement de soumission propre à la personne qui l’a déposé -- elle prouve que le fichier n’a pas changé depuis son dépôt, et non que le modèle est performant.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Compare two zoo entries on the same fields.",
@@ -5408,7 +5434,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Nothing is downloaded and nothing is hashed unless ``compute_hashes`` is set: this is the function behind a list widget, and it has to be fast enough to run on a folder the user just typed.",
       "source_sha256": "5fa2077c6fbb6a11cadd688801e174362e792d5a9b270d1daca4ad728fe5d7f2",
-      "translation": "Rien n’est téléchargé et rien n’est haché à moins que ``compute_hashes`` ne soit défini : c’est la fonction qui alimente un widget de liste, et elle doit être assez rapide pour s’exécuter sur un dossier que l’utilisateur vient de saisir."
+      "translation": "Rien n’est téléchargé et rien n’est haché à moins que ``compute_hashes`` ne soit défini : c’est la fonction qui alimente un widget de liste, et elle doit être assez rapide pour s’exécuter sur un dossier que l’utilisateur vient de saisir.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a folder, a file, or an iterable of them; None uses :func:`default_local_roots`.",
@@ -5640,7 +5668,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "no URI, or no checksum with ``require_checksum``.",
       "source_sha256": "8dedfb8c16a9716a1a683266daa988e4016c5c47eabcd8123973f78841afa5e5",
-      "translation": "pas d’URI, ou pas de somme de contrôle avec ``require_checksum``."
+      "translation": "pas d’URI, ou pas de somme de contrôle avec ``require_checksum``.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "1. bytes stream into a temporary file **inside** ``dest``, so the rename in step 4 is a same-filesystem ``os.replace`` and therefore atomic; 2. the checksum of what actually arrived is computed; 3. if it does not match the published digest the temporary file is deleted and :class:`ChecksumMismatch` is raised — nothing is installed, and the destination still holds whatever it held before; 4. only now is the temporary file renamed, to a :func:`versioned_path` that does not exist yet.",
@@ -5648,7 +5678,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "1. bytes stream into a temporary file **inside** ``dest``, so the rename in step 4 is a same-filesystem ``os.replace`` and therefore atomic; 2. the checksum of what actually arrived is computed; 3. if it does not match the published digest the temporary file is deleted and :class:`ChecksumMismatch` is raised — nothing is installed, and the destination still holds whatever it held before; 4. only now is the temporary file renamed, to a :func:`versioned_path` that does not exist yet.",
       "source_sha256": "45564185525c72e2d8d71d27a37d09276ffeeb0e09a7329261f311187d59eee6",
-      "translation": "1. les octets sont transmis en flux dans un fichier temporaire **situé dans** ``dest``, de sorte que le renommage de l’étape 4 est un ``os.replace`` au sein du même système de fichiers, donc atomique ; 2. la somme de contrôle de ce qui est effectivement arrivé est calculée ; 3. si elle ne correspond pas à l’empreinte publiée, le fichier temporaire est supprimé et :class:`ChecksumMismatch` est levée — rien n’est installé, et la destination contient toujours ce qu’elle contenait auparavant ; 4. ce n’est qu’à ce moment que le fichier temporaire est renommé, vers un :func:`versioned_path` qui n’existe pas encore."
+      "translation": "1. les octets sont transmis en flux dans un fichier temporaire **situé dans** ``dest``, de sorte que le renommage de l’étape 4 est un ``os.replace`` au sein du même système de fichiers, donc atomique ; 2. la somme de contrôle de ce qui est effectivement arrivé est calculée ; 3. si elle ne correspond pas à l’empreinte publiée, le fichier temporaire est supprimé et :class:`ChecksumMismatch` est levée — rien n’est installé, et la destination contient toujours ce qu’elle contenait auparavant ; 4. ce n’est qu’à ce moment que le fichier temporaire est renommé, vers un :func:`versioned_path` qui n’existe pas encore.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Every failure — a dead server, a cancel, a bad hash, a full disk — leaves the destination directory exactly as it was. There is no window in which a half-written file sits at a name that looks like a model.",
@@ -5808,7 +5840,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Provenance is a column, not a footnote: \"trained on\" is the field that decides whether a model is applicable to your images at all, and it is printed for every row — reading ``unknown`` where it is unknown, because a blank there would read as \"no constraints\".",
       "source_sha256": "bc93f5f3b25bcf99efe13d53015c91793a0194f05dcc3518ccabd9909db90562",
-      "translation": "La provenance est une colonne, et non une note de bas de page : \"trained on\" est le champ qui détermine si un modèle est tout simplement applicable à vos images, et il est imprimé pour chaque ligne — avec la mention ``unknown`` lorsqu’il est inconnu, car un blanc à cet endroit se lirait comme \"no constraints\"."
+      "translation": "La provenance est une colonne, et non une note de bas de page : \"trained on\" est le champ qui détermine si un modèle est tout simplement applicable à vos images, et il est imprimé pour chaque ligne — avec la mention ``unknown`` lorsqu’il est inconnu, car un blanc à cet endroit se lirait comme \"no constraints\".",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "what to list.",
@@ -6056,7 +6090,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "Item 691. Such a row is offered by spaCR, with its download and checksum in :data:`BUNDLED_REMOTE_MODELS`, but its weights belong to someone else and carry their own licence and citation, so it is listed under ``Third-party`` rather than ``spaCR``.",
       "source_sha256": "b1a3e5c7531f8e6b15bd3f979901a6f62d66858a5aaa8bf257483582c814f1e6",
-      "translation": "Élément 691. Une telle ligne est proposée par spaCR, avec son téléchargement et sa somme de contrôle dans :data:`BUNDLED_REMOTE_MODELS`, mais ses poids appartiennent à quelqu’un d’autre et portent leur propre licence et leur propre citation ; elle est donc listée sous ``Third-party`` plutôt que sous ``spaCR``."
+      "translation": "Élément 691. Une telle ligne est proposée par spaCR, avec son téléchargement et sa somme de contrôle dans :data:`BUNDLED_REMOTE_MODELS`, mais ses poids appartiennent à quelqu’un d’autre et portent leur propre licence et leur propre citation ; elle est donc listée sous ``Third-party`` plutôt que sous ``spaCR``.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "any zoo row.",
@@ -6224,7 +6260,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "The file is the TorchScript checkpoint of Zenodo record 6861565 (CC-BY-4.0; cite Conrad and Narayan, Cell Systems 2023). It is cached in the folder the Model Zoo downloads into, ``~/.spacr/models`` unless ``dest`` names another, and a cached copy is used only when its sha256 is the published one. A download goes through :func:`fetch`, so it is checksummed and written atomically.",
       "source_sha256": "ba96b219e2cfe1b2234f4526cbd9f6a9b26601179a84ed67901893dcffc33fc8",
-      "translation": "Le fichier est le point de contrôle TorchScript de l’enregistrement Zenodo 6861565 (CC-BY-4.0 ; citer Conrad et Narayan, Cell Systems 2023). Il est mis en cache dans le dossier de téléchargement du Model Zoo, ``~/.spacr/models`` à moins que ``dest`` n’en désigne un autre, et une copie en cache n’est utilisée que si son sha256 est celui publié. Un téléchargement passe par :func:`fetch` ; il fait donc l’objet d’une somme de contrôle et est écrit de manière atomique."
+      "translation": "Le fichier est le point de contrôle TorchScript de l’enregistrement Zenodo 6861565 (CC-BY-4.0 ; citer Conrad et Narayan, Cell Systems 2023). Il est mis en cache dans le dossier de téléchargement du Model Zoo, ``~/.spacr/models`` à moins que ``dest`` n’en désigne un autre, et une copie en cache n’est utilisée que si son sha256 est celui publié. Un téléchargement passe par :func:`fetch` ; il fait donc l’objet d’une somme de contrôle et est écrit de manière atomique.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the folder to look in and download into.",
@@ -6384,7 +6422,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "The checksum is computed here, from the file that was actually uploaded. :func:`fetch` refuses an entry it cannot verify, so a row written by hand without a hash produces a model nobody can install without disabling the check.",
       "source_sha256": "076a8b50f9d6efe8525cd44c062ffa3ed246cbdcf78ef60270b218b7f95d77a6",
-      "translation": "La somme de contrôle est calculée ici, à partir du fichier effectivement téléversé. :func:`fetch` refuse une entrée qu’elle ne peut pas vérifier ; une ligne écrite à la main sans empreinte produit donc un modèle que personne ne peut installer sans désactiver la vérification."
+      "translation": "La somme de contrôle est calculée ici, à partir du fichier effectivement téléversé. :func:`fetch` refuse une entrée qu’elle ne peut pas vérifier ; une ligne écrite à la main sans empreinte produit donc un modèle que personne ne peut installer sans désactiver la vérification.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Publishing does not distribute the model on its own: add the returned row to the shared catalogue (:data:`REMOTE_CATALOGUE_URI`) and every spaCR user sees it within :data:`CATALOGUE_CACHE_SECONDS`.",
@@ -6400,7 +6440,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "``<user>/<repo>`` -- a repository under your own account.",
       "source_sha256": "933afdd00a0f96834765c378c1933cfb8f2b407bc19f07ce17edc8161df326d2",
-      "translation": "``<user>/<repo>`` -- un dépôt sous votre propre compte."
+      "translation": "``<user>/<repo>`` -- un dépôt sous votre propre compte.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the short name spaCR will offer the model under.",
@@ -6472,7 +6514,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A model's numbers on your three fields say nothing about its numbers on somebody else's: different cell density, different exposure, different magnification. Sorting results from two field sets into one list would produce a ranking that looks valid but compares unrelated numbers, so this function raises instead.",
       "source_sha256": "7a098d5dd9c9c939448239b84adeebe152bdf1668e0ae6525240283f73a3ae66",
-      "translation": "Les chiffres d’un modèle sur vos trois champs ne disent rien de ses chiffres sur ceux de quelqu’un d’autre : densité cellulaire différente, exposition différente, grossissement différent. Trier dans une même liste des résultats issus de deux ensembles de champs produirait un classement apparemment valide mais comparant des chiffres sans rapport ; cette fonction lève donc une exception à la place."
+      "translation": "Les chiffres d’un modèle sur vos trois champs ne disent rien de ses chiffres sur ceux de quelqu’un d’autre : densité cellulaire différente, exposition différente, grossissement différent. Trier dans une même liste des résultats issus de deux ensembles de champs produirait un classement apparemment valide mais comparant des chiffres sans rapport ; cette fonction lève donc une exception à la place.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "benchmarks, all from the same field set.",
@@ -6856,7 +6900,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A corrupt or hostile catalogue is the failure that would go unnoticed, so entries that do not parse are dropped individually, and an entry without a ``sha256`` still cannot be installed by :func:`fetch` without an explicit override. A catalogue row is a claim about where a file lives; the checksum is what makes it a claim about which file.",
       "source_sha256": "7fd1b872742eae343093c60d8cf19caf8b692825c8e837dbd1333bca1ec63df8",
-      "translation": "Un catalogue corrompu ou malveillant est la défaillance qui passerait inaperçue ; les entrées qui ne s’analysent pas sont donc écartées une à une, et une entrée sans ``sha256`` ne peut toujours pas être installée par :func:`fetch` sans dérogation explicite. Une ligne de catalogue est une affirmation sur l’emplacement d’un fichier ; c’est la somme de contrôle qui en fait une affirmation sur l’identité de ce fichier."
+      "translation": "Un catalogue corrompu ou malveillant est la défaillance qui passerait inaperçue ; les entrées qui ne s’analysent pas sont donc écartées une à une, et une entrée sans ``sha256`` ne peut toujours pas être installée par :func:`fetch` sans dérogation explicite. Une ligne de catalogue est une affirmation sur l’emplacement d’un fichier ; c’est la somme de contrôle qui en fait une affirmation sur l’identité de ce fichier.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "Whether :func:`shared_catalogue` would go to the network to answer.",
@@ -6898,7 +6944,9 @@
       "review_basis": "Direct AI technical authoring against exact current English source and normal target-neutral context",
       "source": "A shared or community row is spaCR's when it is the file a bundled record names (key and checksum) or when it is fetched from a repository owned by the einarolafsson account (:func:`is_spacr_owned`). Anything else uploaded by somebody else stays under ``spaCR community``.",
       "source_sha256": "ed12ae35580dd6b53ff8c371a168ff657f33a923df3ed30a8d403ddda541c9ae",
-      "translation": "Une ligne partagée ou communautaire relève de spaCR lorsqu’il s’agit du fichier que nomme un enregistrement fourni (clé et somme de contrôle) ou lorsqu’elle est récupérée depuis un dépôt appartenant au compte einarolafsson (:func:`is_spacr_owned`). Tout autre fichier téléversé par quelqu’un d’autre reste sous ``spaCR community``."
+      "translation": "Une ligne partagée ou communautaire relève de spaCR lorsqu’il s’agit du fichier que nomme un enregistrement fourni (clé et somme de contrôle) ou lorsqu’elle est récupérée depuis un dépôt appartenant au compte einarolafsson (:func:`is_spacr_owned`). Tout autre fichier téléversé par quelqu’un d’autre reste sous ``spaCR community``.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "A row that matches nothing is filed under ``spaCR`` and a warning is logged. It is the fallback rather than a sixth heading because a model under the wrong heading is still visible, while a model under no heading appears to the user as a missing model.",

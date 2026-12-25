@@ -23,7 +23,9 @@
       "label": "spacr.ops_reference.hybrid_profile_rows#1",
       "source": "The Hybrid profile of the OPS profile path is the Brieflow cell recipe's gene table (:func:`spacr.ops_tvn.profile_cell_tables` with the ``brieflow`` recipe) embedded at the gene level: columns with 5 % or more missing values are dropped, other gaps take the column median, constant columns are dropped, the rest are standardised and a PCA keeping ``variance`` of the variance is fitted on the gene rows (:func:`embed_gene_profiles`). The guide rows go through that same fitted transform, so a guide bootstrap (:func:`spacr.ops_clusters.guide_bootstrap_profiles`) moves a gene within the space it is clustered in, without refitting the embedding per draw.",
       "source_sha256": "f56158088b4827e8b72d51066e0ec8a58707e239c79a131ba4f97e9dc0fdb5fa",
-      "translation": "Le profil Hybrid du chemin de profils OPS est la table de gènes de la recette cellulaire de Brieflow (:func:`spacr.ops_tvn.profile_cell_tables` avec la recette ``brieflow``) plongée au niveau des gènes : les colonnes comptant 5 % ou plus de valeurs manquantes sont écartées, les autres lacunes prennent la médiane de la colonne, les colonnes constantes sont écartées, le reste est standardisé et une PCA conservant ``variance`` de la variance est ajustée sur les lignes de gènes (:func:`embed_gene_profiles`). Les lignes de guide passent par cette même transformation ajustée, de sorte qu’un bootstrap de guides (:func:`spacr.ops_clusters.guide_bootstrap_profiles`) déplace un gène à l’intérieur de l’espace dans lequel il est regroupé, sans réajuster l’embedding à chaque tirage."
+      "translation": "Le profil Hybrid du chemin de profils OPS est la table de gènes de la recette cellulaire de Brieflow (:func:`spacr.ops_tvn.profile_cell_tables` avec la recette ``brieflow``) plongée au niveau des gènes : les colonnes comptant 5 % ou plus de valeurs manquantes sont écartées, les autres lacunes prennent la médiane de la colonne, les colonnes constantes sont écartées, le reste est standardisé et une PCA conservant ``variance`` de la variance est ajustée sur les lignes de gènes (:func:`embed_gene_profiles`). Les lignes de guide passent par cette même transformation ajustée, de sorte qu’un bootstrap de guides (:func:`spacr.ops_clusters.guide_bootstrap_profiles`) déplace un gène à l’intérieur de l’espace dans lequel il est regroupé, sans réajuster l’embedding à chaque tirage.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "the gene table: ``gene``, ``n_cells`` and the profile columns; every row is embedded (filter on ``n_cells`` first).",
@@ -100,14 +102,18 @@
       "label": "spacr.ops_tvn.cells_to_profiles#11",
       "source": "``(genes, guides, info)``: ``genes`` has ``gene``, ``n_cells`` and ``PC_*``; ``guides`` has ``guide``, ``gene``, ``n_cells`` and ``PC_*``; ``info`` has ``cells``, ``pcs``, ``tvn_dims``, ``runtime`` and ``kept_cells`` (``(components, meta)`` or None).",
       "source_sha256": "f450e1ce117335302b3d50654336217dfc51fd5af414bfc55236d14655091d5d",
-      "translation": "``(genes, guides, info)`` : ``genes`` contient ``gene``, ``n_cells`` et ``PC_*`` ; ``guides`` contient ``guide``, ``gene``, ``n_cells`` et ``PC_*`` ; ``info`` contient ``cells``, ``pcs``, ``tvn_dims``, ``runtime`` et ``kept_cells`` (``(components, meta)`` ou None)."
+      "translation": "``(genes, guides, info)`` : ``genes`` contient ``gene``, ``n_cells`` et ``PC_*`` ; ``guides`` contient ``guide``, ``gene``, ``n_cells`` et ``PC_*`` ; ``info`` contient ``cells``, ``pcs``, ``tvn_dims``, ``runtime`` et ``kept_cells`` (``(components, meta)`` ou None).",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "a list of one float array per microplate sample position, cells by features, the same columns in every microplate sample position. A ``'c0'`` recipe scales them in place, and the list is emptied once the PCA has used them, to free the memory.",
       "label": "spacr.ops_tvn.cells_to_profiles#2",
       "source": "a list of one float array per well, cells by features, the same columns in every well. A ``'c0'`` recipe scales them in place, and the list is emptied once the PCA has used them, to free the memory.",
       "source_sha256": "0da90c4fe59168f3f256d4753e2a590a4360999380d1791fbcf16d67d6b9a30e",
-      "translation": "une liste d’un tableau de flottants par puits, cellules par caractéristiques, avec les mêmes colonnes dans chaque puits. Une recette ``'c0'`` les met à l’échelle sur place, et la liste est vidée une fois que la PCA les a utilisés, afin de libérer la mémoire."
+      "translation": "une liste d’un tableau de flottants par puits, cellules par caractéristiques, avec les mêmes colonnes dans chaque puits. Une recette ``'c0'`` les met à l’échelle sur place, et la liste est vidée une fois que la PCA les a utilisés, afin de libérer la mémoire.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "one table per microplate sample position, row for row: ``gene_symbol_0`` (control genes suffixed ``_<guide>``), ``cell_barcode_0`` and ``batch_values``.",
@@ -163,18 +169,22 @@
       "label": "spacr.ops_tvn.profile_cell_tables#1",
       "source": "The cells of every well are filtered and imputed (:func:`_profile_well`), embedded by a PCA keeping 99 % of the variance (:func:`_profile_embedding`), normalised by TVN on the control cells with the well as batch (:func:`tvn_on_controls`, whitening epsilon ``ops_tvn_whiten_epsilon``; 0 is Brieflow's TVN and is computed at single precision as Brieflow does, a positive value at double), and reduced to guides (median of cells) and genes (median of guides, or of cells; with the ``gene_trim`` recipe both take the 10 % trimmed mean of their cells), keeping rows with more than ``ops_profile_min_cells`` cells (:func:`cells_to_profiles`). A hits table can then keep only active genes and the control rows.",
       "source_sha256": "35bea21fb4b474e90adeb00fc7840312fa9f2e6b904a98bcb97399d53386647a",
-      "translation": "Les cellules de chaque puits sont filtrées et imputées (:func:`_profile_well`), plongées par une PCA conservant 99 % de la variance (:func:`_profile_embedding`), normalisées par TVN sur les cellules contrôles avec le puits comme lot (:func:`tvn_on_controls`, epsilon de blanchiment ``ops_tvn_whiten_epsilon`` ; 0 correspond à la TVN de Brieflow et est calculé en simple précision comme le fait Brieflow, une valeur positive en double), puis réduites en guides (médiane des cellules) et en gènes (médiane des guides, ou des cellules ; avec la recette ``gene_trim``, les deux prennent la moyenne tronquée à 10 % de leurs cellules), en conservant les lignes de plus de ``ops_profile_min_cells`` cellules (:func:`cells_to_profiles`). Une table de hits peut ensuite ne conserver que les gènes actifs et les lignes contrôles."
+      "translation": "Les cellules de chaque puits sont filtrées et imputées (:func:`_profile_well`), plongées par une PCA conservant 99 % de la variance (:func:`_profile_embedding`), normalisées par TVN sur les cellules contrôles avec le puits comme lot (:func:`tvn_on_controls`, epsilon de blanchiment ``ops_tvn_whiten_epsilon`` ; 0 correspond à la TVN de Brieflow et est calculé en simple précision comme le fait Brieflow, une valeur positive en double), puis réduites en guides (médiane des cellules) et en gènes (médiane des guides, ou des cellules ; avec la recette ``gene_trim``, les deux prennent la moyenne tronquée à 10 % de leurs cellules), en conservant les lignes de plus de ``ops_profile_min_cells`` cellules (:func:`cells_to_profiles`). Une table de hits peut ensuite ne conserver que les gènes actifs et les lignes contrôles.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "any of the :data:`PROFILE_RECIPE` structured-data names. ``lof`` 1 drops the 1 % of cells a local outlier factor finds on the mean intensities; ``impute`` ``'knn'`` fills gaps by five nearest neighbours, as Brieflow does; ``pca`` ``'brieflow'`` fits the PCA on 100,000 cells standardised by well with Brieflow's sampling; ``agg`` ``'gene'`` takes the median of all of a gene's cells, and ``'gene_trim'`` their 10 % trimmed mean (:data:`PROFILE_TRIM_FRACTION` cut from each end, ``scipy.stats.trim_mean``; guide rows then take the same trimmed mean of their cells); ``nt`` ``'barcode'`` keeps each non-targeting guide as its own row; ``tvn`` ``'brieflow'`` finds the TVN control axes as Brieflow does (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), which the Hybrid profile needs to match Brieflow's recipe value for value.",
       "label": "spacr.ops_tvn.profile_recipe#1",
       "source": "any of the :data:`PROFILE_RECIPE` keys. ``lof`` 1 drops the 1 % of cells a local outlier factor finds on the mean intensities; ``impute`` ``'knn'`` fills gaps by five nearest neighbours, as Brieflow does; ``pca`` ``'brieflow'`` fits the PCA on 100,000 cells standardised by well with Brieflow's sampling; ``agg`` ``'gene'`` takes the median of all of a gene's cells, and ``'gene_trim'`` their 10 % trimmed mean (:data:`PROFILE_TRIM_FRACTION` cut from each end, ``scipy.stats.trim_mean``; guide rows then take the same trimmed mean of their cells); ``nt`` ``'barcode'`` keeps each non-targeting guide as its own row; ``tvn`` ``'brieflow'`` finds the TVN control axes as Brieflow does (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), which the Hybrid profile needs to match Brieflow's recipe value for value.",
       "source_sha256": "2078c0fe9bbab327372b6137fa73520268d18b132c3ec0e07084f7a836b71575",
-      "translation": "n’importe laquelle des clés de :data:`PROFILE_RECIPE`. ``lof`` 1 écarte le 1 % de cellules qu’un facteur d’aberration local (local outlier factor) détecte sur les intensités moyennes ; ``impute`` ``'knn'`` comble les lacunes par cinq plus proches voisins, comme le fait Brieflow ; ``pca`` ``'brieflow'`` ajuste la PCA sur 100,000 cellules standardisées par puits avec l’échantillonnage de Brieflow ; ``agg`` ``'gene'`` prend la médiane de toutes les cellules d’un gène, et ``'gene_trim'`` leur moyenne tronquée à 10 % (:data:`PROFILE_TRIM_FRACTION` retranché à chaque extrémité, ``scipy.stats.trim_mean`` ; les lignes de guide prennent alors la même moyenne tronquée de leurs cellules) ; ``nt`` ``'barcode'`` conserve chaque guide non ciblant comme ligne propre ; ``tvn`` ``'brieflow'`` détermine les axes de contrôle de la TVN comme le fait Brieflow (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), ce dont le profil Hybrid a besoin pour reproduire la recette de Brieflow valeur pour valeur."
+      "translation": "n’importe laquelle des clés de :data:`PROFILE_RECIPE`. ``lof`` 1 écarte le 1 % de cellules qu’un facteur d’aberration local (local outlier factor) détecte sur les intensités moyennes ; ``impute`` ``'knn'`` comble les lacunes par cinq plus proches voisins, comme le fait Brieflow ; ``pca`` ``'brieflow'`` ajuste la PCA sur 100,000 cellules standardisées par puits avec l’échantillonnage de Brieflow ; ``agg`` ``'gene'`` prend la médiane de toutes les cellules d’un gène, et ``'gene_trim'`` leur moyenne tronquée à 10 % (:data:`PROFILE_TRIM_FRACTION` retranché à chaque extrémité, ``scipy.stats.trim_mean`` ; les lignes de guide prennent alors la même moyenne tronquée de leurs cellules) ; ``nt`` ``'barcode'`` conserve chaque guide non ciblant comme ligne propre ; ``tvn`` ``'brieflow'`` détermine les axes de contrôle de la TVN comme le fait Brieflow (:func:`tvn_on_controls` ``rotation`` ``'brieflow'``), ce dont le profil Hybrid a besoin pour reproduire la recette de Brieflow valeur pour valeur.",
+      "retired": "2026-12-24",
+      "retired_reason": "The docstring block this record translated was rewritten or removed; the English text no longer contains this sentence."
     },
     {
       "context": "The steps follow Brieflow's ``tvn_on_controls``: centre and scale on all control cells, rotate onto the principal axes of the control cells, centre and scale every axis on each batch's control cells, then CORAL.",
-      "label": "spacr.ops_tvn.tvn_on_controls#10",
+      "label": "spacr.ops_tvn.tvn_on_controls#11",
       "source": "The steps follow Brieflow's ``tvn_on_controls``: centre and scale on all control cells, rotate onto the principal axes of the control cells, centre and scale every axis on each batch's control cells, then CORAL.",
       "source_sha256": "073ac81334395e1424f821c20b06b26312185143e5143a383498deaa7248d38d",
       "translation": "Les étapes suivent ``tvn_on_controls`` de Brieflow : centrer et réduire sur toutes les cellules contrôles, tourner sur les axes principaux des cellules contrôles, centrer et réduire chaque axe sur les cellules contrôles de chaque lot, puis CORAL."
@@ -188,14 +198,14 @@
     },
     {
       "context": "``(embedding, info)``. ``info`` lists the axes kept and the batches CORAL skipped because they had fewer control cells than axes or a singular covariance.",
-      "label": "spacr.ops_tvn.tvn_on_controls#8",
+      "label": "spacr.ops_tvn.tvn_on_controls#9",
       "source": "``(embedding, info)``. ``info`` lists the axes kept and the batches CORAL skipped because they had fewer control cells than axes or a singular covariance.",
       "source_sha256": "e6d0ab8079d9ae1df4cac42c5cf75a5c4410a3e9fa1e8b476e630fab9456616c",
       "translation": "``(embedding, info)``. ``info`` liste les axes conservés et les lots que CORAL a ignorés parce qu’ils avaient moins de cellules contrôles que d’axes ou une covariance singulière."
     },
     {
       "context": "when there are no control cells or ``rotation`` is unknown.",
-      "label": "spacr.ops_tvn.tvn_on_controls#9",
+      "label": "spacr.ops_tvn.tvn_on_controls#10",
       "source": "when there are no control cells or ``rotation`` is unknown.",
       "source_sha256": "1fd21eff63ecaf6f78911b71f74d51243c3b6423a12b51ec420a9ec0502f4ecc",
       "translation": "lorsqu’il n’y a aucune cellule contrôle ou que ``rotation`` est inconnu."

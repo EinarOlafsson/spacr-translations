@@ -3703,21 +3703,21 @@
     },
     {
       "context": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the extracted image region rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-microplate sample position working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
-      "label": "spacr.project_layout.reorganize#1",
+      "label": "spacr.project_layout.reorganize#2",
       "source": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the crop rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-well working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
       "source_sha256": "373bd1ab38459635c1493d0843fe11a0c6ed57febdda30dafa64bc8956ab95fc",
       "translation": "条目通过同一磁盘上的重命名移动，从不复制：图像存储移入 ``images/``，平场图移入照明存储（移动，从不重建），工作文件移入 ``cache/``，报告文件夹移入 ``reports/``。每个被移动文件的 MD5 在移动前取得，在移动后核对；然后项目 JSON 记录内的路径被改写，使其指向它们此前所指的内容（``relinked``，:func:`_rewrite_records`）。测量存储中指名被移动存储的文本值（裁剪行的 ``crop_store``，以及任何其他路径列）在一个存储事务中被改写。``images/zarr.json`` 最后把项目标记为 ``v2``。不删除任何内容：保持原位的条目（表、每孔工作文件、记录、导出文件）以动作 ``stay`` 列出。移动了文件的调用会写出其记录 ``logs/reorganize/<UTC time>.json``（:func:`_write_record`）。再次调用会完成被中断的那一次；对已完成的项目，它不移动、不改写也不记录任何内容。"
     },
     {
       "context": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
-      "label": "spacr.project_layout.reorganize#3",
+      "label": "spacr.project_layout.reorganize#4",
       "source": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
       "source_sha256": "092e9a6f309c3a755f73502959df9eca507fb45011e6864fe998b642e11e80b8",
       "translation": "返回计划，附带 ``conflicts``（已存在的目标），并且不改变任何内容；默认为 True。"
     },
     {
       "context": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
-      "label": "spacr.project_layout.reorganize#4",
+      "label": "spacr.project_layout.reorganize#5",
       "source": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
       "source_sha256": "94b63b77d88fa1ba63daf8a0930019f97a160e664cc295b28ecdd6d445693040",
       "translation": "计算计划中每个文件的 MD5；为 None 时只为移动而计算。移动无论如何都会检查它们。"
@@ -3733,14 +3733,14 @@
     },
     {
       "context": "when a destination file exists already; nothing is moved then.",
-      "label": "spacr.project_layout.reorganize#6",
+      "label": "spacr.project_layout.reorganize#8",
       "source": "when a destination file exists already; nothing is moved then.",
       "source_sha256": "60fe86f65f42805639a28378642e261187a6078e485f4ded2762717be50a2e38",
       "translation": "当目标文件已存在时抛出；此时不移动任何内容。"
     },
     {
       "context": "when a moved file's MD5 changed.",
-      "label": "spacr.project_layout.reorganize#8",
+      "label": "spacr.project_layout.reorganize#10",
       "source": "when a moved file's MD5 changed.",
       "source_sha256": "9e1615db3294c7ee27463692d64ee823095f6067e6acb7ee3334c9c3bb4c74ff",
       "translation": "当被移动文件的 MD5 改变时抛出。"

@@ -1,0 +1,76 @@
+{
+  "language": "de",
+  "records": [
+    {
+      "context": "Moving is switched off in this version, because it can lose sight of labels: ``dry_run=False`` is refused and changes nothing. The project keeps working in its old layout. The rest describes the move.",
+      "label": "spacr.project_layout.reorganize#1",
+      "source": "Moving is switched off in this version, because it can lose sight of labels: ``dry_run=False`` is refused and changes nothing. The project keeps working in its old layout. The rest describes the move.",
+      "source_sha256": "e07cc0816c138bc893c761627525e03f43841fa30c11e53e20975962cadcd6bf",
+      "translation": "Das Verschieben ist in dieser Version abgeschaltet, weil dabei Labels aus dem Blick geraten können: ``dry_run=False`` wird abgelehnt und ändert nichts. Das Projekt arbeitet in seiner alten Struktur weiter. Der Rest beschreibt das Verschieben."
+    },
+    {
+      "context": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the extracted image region rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-microplate sample position working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
+      "label": "spacr.project_layout.reorganize#2",
+      "source": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the crop rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-well working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
+      "source_sha256": "373bd1ab38459635c1493d0843fe11a0c6ed57febdda30dafa64bc8956ab95fc",
+      "translation": "Einträge werden per Umbenennung auf demselben Datenträger verschoben, nie kopiert: Bild-Stores nach ``images/``, flache Karten in den Beleuchtungs-Store (verschoben, nie neu gebaut), Arbeitsdateien nach ``cache/`` und Berichtsordner nach ``reports/``. Der MD5 jeder verschobenen Datei wird vorher genommen und nachher geprüft; dann werden die Pfade in den JSON-Protokollen des Projekts so umgeschrieben, dass sie nennen, was sie vorher nannten (``relinked``, :func:`_rewrite_records`). Textwerte des Messstores, die einen verschobenen Store nennen (``crop_store`` der Crop-Zeilen und jede andere Pfadspalte), werden in einer Store-Transaktion umgeschrieben. ``images/zarr.json`` markiert das Projekt zuletzt als ``v2``. Es wird nichts gelöscht: Einträge, die bleiben (Tabellen, Arbeitsdateien pro Well, Protokolle, Exporte), werden mit der Aktion ``stay`` aufgeführt. Ein Aufruf, der Dateien verschoben hat, schreibt sein Protokoll, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). Ein zweiter Aufruf beendet einen unterbrochenen; bei einem fertigen Projekt verschiebt, schreibt um und protokolliert er nichts."
+    },
+    {
+      "context": "the project folder.",
+      "label": "spacr.project_layout.reorganize#3",
+      "source": "the project folder.",
+      "source_sha256": "c4edcca7ec8015bf06eba2b31e3564bb8428ee8c4d2dfa0b5ed5c0a9457209c0",
+      "translation": "der Projektordner."
+    },
+    {
+      "context": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
+      "label": "spacr.project_layout.reorganize#4",
+      "source": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
+      "source_sha256": "092e9a6f309c3a755f73502959df9eca507fb45011e6864fe998b642e11e80b8",
+      "translation": "gibt den Plan zurück, mit ``conflicts`` (Ziele, die bereits existieren), und ändert nichts; standardmäßig True."
+    },
+    {
+      "context": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
+      "label": "spacr.project_layout.reorganize#5",
+      "source": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
+      "source_sha256": "94b63b77d88fa1ba63daf8a0930019f97a160e664cc295b28ecdd6d445693040",
+      "translation": "den MD5 jeder Datei im Plan berechnen; None berechnet sie nur bei einem Verschieben. Ein Verschieben prüft sie in jedem Fall."
+    },
+    {
+      "context": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. Paths are matched under the project path as given, its real path and any prefix the records name that resolves to the same folder; a path into the project that none of these maps is listed under ``unmapped`` by the dry run and refuses the move.",
+      "label": "spacr.project_layout.reorganize#6",
+      "source": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. Paths are matched under the project path as given, its real path and any prefix the records name that resolves to the same folder; a path into the project that none of these maps is listed under ``unmapped`` by the dry run and refuses the move.",
+      "source_sha256": "e91d21f63fa23d134b5997a0e8b1c018b484c4ed7cb41721d25f180b208410f7",
+      "translation": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. Pfade werden unter dem Projektpfad wie angegeben, seinem echten Pfad und jedem Präfix, den die Einträge nennen und der auf denselben Ordner führt, zugeordnet; ein Pfad ins Projekt, den keiner davon zuordnet, wird vom Probelauf unter ``unmapped`` aufgeführt und verweigert das Verschieben."
+    },
+    {
+      "context": "with ``dry_run`` False, in this version.",
+      "label": "spacr.project_layout.reorganize#7",
+      "source": "with ``dry_run`` False, in this version.",
+      "source_sha256": "26a3198d477c66b7d710be827ac47d0996a1a211e50dcbe92ee9e08b10e69a29",
+      "translation": "mit ``dry_run`` False, in dieser Version."
+    },
+    {
+      "context": "when a destination file exists already; nothing is moved then.",
+      "label": "spacr.project_layout.reorganize#8",
+      "source": "when a destination file exists already; nothing is moved then.",
+      "source_sha256": "60fe86f65f42805639a28378642e261187a6078e485f4ded2762717be50a2e38",
+      "translation": "wenn eine Zieldatei bereits existiert; dann wird nichts verschoben."
+    },
+    {
+      "context": "when a record names a path into the project that cannot be mapped; nothing is moved then.",
+      "label": "spacr.project_layout.reorganize#9",
+      "source": "when a record names a path into the project that cannot be mapped; nothing is moved then.",
+      "source_sha256": "50890d0756f67f9edff30b79a4adfba69d467637019427736883e5e317bc8f3a",
+      "translation": "wenn ein Eintrag einen Pfad ins Projekt nennt, der nicht zugeordnet werden kann; dann wird nichts verschoben."
+    },
+    {
+      "context": "when a moved file's MD5 changed.",
+      "label": "spacr.project_layout.reorganize#10",
+      "source": "when a moved file's MD5 changed.",
+      "source_sha256": "9e1615db3294c7ee27463692d64ee823095f6067e6acb7ee3334c9c3bb4c74ff",
+      "translation": "wenn sich der MD5 einer verschobenen Datei geändert hat."
+    }
+  ],
+  "schema": 1
+}

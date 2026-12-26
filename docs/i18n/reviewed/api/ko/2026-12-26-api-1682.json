@@ -1,0 +1,76 @@
+{
+  "language": "ko",
+  "records": [
+    {
+      "context": "Moving is switched off in this version, because it can lose sight of labels: ``dry_run=False`` is refused and changes nothing. The project keeps working in its old layout. The rest describes the move.",
+      "label": "spacr.project_layout.reorganize#1",
+      "source": "Moving is switched off in this version, because it can lose sight of labels: ``dry_run=False`` is refused and changes nothing. The project keeps working in its old layout. The rest describes the move.",
+      "source_sha256": "e07cc0816c138bc893c761627525e03f43841fa30c11e53e20975962cadcd6bf",
+      "translation": "이 버전에서는 이동이 꺼져 있습니다. 이동하면 레이블을 놓칠 수 있기 때문입니다. ``dry_run=False`` 값은 거부되며 아무것도 바꾸지 않습니다. 프로젝트는 이전 구조로 계속 작동합니다. 나머지 내용은 이동을 설명합니다."
+    },
+    {
+      "context": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the extracted image region rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-microplate sample position working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
+      "label": "spacr.project_layout.reorganize#2",
+      "source": "Entries move with a rename on the same disk, never a copy: image stores into ``images/``, flat maps into the illumination store (moved, never rebuilt), working files into ``cache/`` and report folders into ``reports/``. The MD5 of every moved file is taken before and checked after; then the paths inside the project's JSON records are rewritten to name what they named before (``relinked``, :func:`_rewrite_records`). Text values of the measurement store that name a moved store (``crop_store`` of the crop rows, and any other path column) are rewritten in one store transaction. ``images/zarr.json`` marks the project ``v2`` last. Nothing is deleted: entries that stay (tables, per-well working files, records, exports) are listed with action ``stay``. A call that moved files writes its record, ``logs/reorganize/<UTC time>.json`` (:func:`_write_record`). A second call finishes an interrupted one; on a finished project it moves, rewrites and records nothing.",
+      "source_sha256": "373bd1ab38459635c1493d0843fe11a0c6ed57febdda30dafa64bc8956ab95fc",
+      "translation": "항목은 복사가 아니라 같은 디스크에서 이름 변경으로 이동합니다. 이미지 저장소는 ``images/`` 로, 평평한 맵은 조명 저장소로(옮기며 다시 만들지 않음), 작업 파일은 ``cache/`` 로, 보고서 폴더는 ``reports/`` 로 갑니다. 옮긴 모든 파일의 MD5는 이동 전에 구하고 이동 후에 확인하며, 그다음 프로젝트의 JSON 기록 안의 경로를 이전에 가리키던 것을 가리키도록 다시 씁니다(``relinked``, :func:`_rewrite_records`). 옮겨진 저장소를 가리키는 측정 저장소의 텍스트 값(크롭 행의 ``crop_store`` 와 그 밖의 경로 열)은 하나의 저장소 트랜잭션으로 다시 씁니다. ``images/zarr.json`` 이 마지막에 프로젝트를 ``v2`` 로 표시합니다. 아무것도 삭제되지 않으며, 그대로 남는 항목(테이블, 웰별 작업 파일, 기록, 내보내기)은 동작 ``stay`` 로 나열됩니다. 파일을 옮긴 호출은 자신의 기록 ``logs/reorganize/<UTC time>.json`` 을 기록합니다(:func:`_write_record`). 두 번째 호출은 중단된 호출을 마무리하며, 끝난 프로젝트에서는 아무것도 옮기거나 다시 쓰거나 기록하지 않습니다."
+    },
+    {
+      "context": "the project folder.",
+      "label": "spacr.project_layout.reorganize#3",
+      "source": "the project folder.",
+      "source_sha256": "c4edcca7ec8015bf06eba2b31e3564bb8428ee8c4d2dfa0b5ed5c0a9457209c0",
+      "translation": "프로젝트 폴더."
+    },
+    {
+      "context": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
+      "label": "spacr.project_layout.reorganize#4",
+      "source": "return the plan, with ``conflicts`` (destinations that exist already), and change nothing; True by default.",
+      "source_sha256": "092e9a6f309c3a755f73502959df9eca507fb45011e6864fe998b642e11e80b8",
+      "translation": "``conflicts`` (이미 존재하는 목적지)와 함께 계획을 반환하고 아무것도 바꾸지 않으며, 기본값은 True입니다."
+    },
+    {
+      "context": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
+      "label": "spacr.project_layout.reorganize#5",
+      "source": "compute the MD5 of each file in the plan; None computes them for a move only. A move checks them either way.",
+      "source_sha256": "94b63b77d88fa1ba63daf8a0930019f97a160e664cc295b28ecdd6d445693040",
+      "translation": "계획에 있는 각 파일의 MD5를 계산하며, None이면 이동할 때만 계산합니다. 이동은 어느 쪽이든 이를 확인합니다."
+    },
+    {
+      "context": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. Paths are matched under the project path as given, its real path and any prefix the records name that resolves to the same folder; a path into the project that none of these maps is listed under ``unmapped`` by the dry run and refuses the move.",
+      "label": "spacr.project_layout.reorganize#6",
+      "source": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. Paths are matched under the project path as given, its real path and any prefix the records name that resolves to the same folder; a path into the project that none of these maps is listed under ``unmapped`` by the dry run and refuses the move.",
+      "source_sha256": "e91d21f63fa23d134b5997a0e8b1c018b484c4ed7cb41721d25f180b208410f7",
+      "translation": "``{\"plan\": rows, \"moved\": files, \"patched\": parts, \"relinked\": records, \"unmapped\": [[record, path], ...], \"conflicts\": destinations, \"record\": path or None}``. 경로는 주어진 그대로의 프로젝트 경로, 그 실제 경로, 그리고 같은 폴더로 해석되는 기록상의 접두사 아래에서 대조됩니다. 이 중 어느 것으로도 대응되지 않는 프로젝트 내부 경로는 모의 실행에서 ``unmapped`` 아래에 나열되고 이동을 거부합니다."
+    },
+    {
+      "context": "with ``dry_run`` False, in this version.",
+      "label": "spacr.project_layout.reorganize#7",
+      "source": "with ``dry_run`` False, in this version.",
+      "source_sha256": "26a3198d477c66b7d710be827ac47d0996a1a211e50dcbe92ee9e08b10e69a29",
+      "translation": "``dry_run`` 값이 False일 때, 이 버전에서."
+    },
+    {
+      "context": "when a destination file exists already; nothing is moved then.",
+      "label": "spacr.project_layout.reorganize#8",
+      "source": "when a destination file exists already; nothing is moved then.",
+      "source_sha256": "60fe86f65f42805639a28378642e261187a6078e485f4ded2762717be50a2e38",
+      "translation": "목적지 파일이 이미 존재할 때이며, 그때는 아무것도 옮기지 않습니다."
+    },
+    {
+      "context": "when a record names a path into the project that cannot be mapped; nothing is moved then.",
+      "label": "spacr.project_layout.reorganize#9",
+      "source": "when a record names a path into the project that cannot be mapped; nothing is moved then.",
+      "source_sha256": "50890d0756f67f9edff30b79a4adfba69d467637019427736883e5e317bc8f3a",
+      "translation": "기록이 대응시킬 수 없는 프로젝트 내부 경로를 가리킬 때입니다. 이 경우 아무것도 이동하지 않습니다."
+    },
+    {
+      "context": "when a moved file's MD5 changed.",
+      "label": "spacr.project_layout.reorganize#10",
+      "source": "when a moved file's MD5 changed.",
+      "source_sha256": "9e1615db3294c7ee27463692d64ee823095f6067e6acb7ee3334c9c3bb4c74ff",
+      "translation": "옮긴 파일의 MD5가 바뀌었을 때."
+    }
+  ],
+  "schema": 1
+}

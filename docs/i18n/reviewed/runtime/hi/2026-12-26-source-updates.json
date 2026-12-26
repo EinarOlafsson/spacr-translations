@@ -37,48 +37,6 @@
       "translation": "वह प्लेट, या प्लेटों की सूची, जिसे प्रशिक्षण से बाहर रखा जाता है और स्कोरिंग के लिए इस्तेमाल किया जाता है। 'ml' परिवार में मॉडल इन प्लेटों के बिना एक बार प्रशिक्षित होता है और क्रॉस-वैलिडेशन छोड़ दिया जाता है। 'cv' परिवार में प्रशिक्षण डेटासेट बनते समय ये प्लेटें test/ बनाती हैं, और test_split इस्तेमाल नहीं होता; जब मौजूदा train/ में इन प्लेटों के क्रॉप हों तो प्रशिक्षण रुक जाता है। यदि किसी भी ओर कोई वर्ग न हो तो रन अस्वीकार किया जाता है। डिफ़ॉल्ट None: सभी प्लेटें प्रशिक्षण के लिए इस्तेमाल हो सकती हैं।"
     },
     {
-      "key": "nucleus_fragment_max_area_rel",
-      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
-      "source_sha256": "d15dad6c9abb03ecba52f02ab4b1b56cd476e7bcf324df0afb82334b238be6ee",
-      "table": "setting_tooltips",
-      "translation": "सेट होने पर, यह उन दो टुकड़ों को मिलाने से मना करता है जिनका संघ एक केंद्रक के लिए बहुत बड़ा है: संयुक्त क्षेत्रफल अधिकतम कितना हो सकता है, फ़ील्ड के माध्य केंद्रक क्षेत्रफल के गुणज के रूप में, कि nucleus_fragment_merge उन्हें जोड़े। 2.5 ट्यून किया गया मान है, पर उसने हाथ से लेबल किए गए नमूने पर कुछ नहीं जोड़ा। केवल तब पढ़ा जाता है जब nucleus_fragment_merge 'rule' हो। डिफ़ॉल्ट None (बंद)। Alpha।"
-    },
-    {
-      "key": "nucleus_fragment_min_contact_px",
-      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
-      "source_sha256": "303230fbb2db1d58866016b2694a938b8eea1b3d7be9d6aaa93afbf4d2c88bf9",
-      "table": "setting_tooltips",
-      "translation": "अधिक मान उन दो टुकड़ों को अस्वीकार करता है जो केवल एक कोने पर छूते हैं, जैसे दो पड़ोसी केंद्रक छूते हैं, जबकि कटा हुआ केंद्रक कट के अनुदिश छूता है: छोटे टुकड़े के कम से कम कितने पिक्सेल दूसरे को छूएँ (4-जुड़ाव) कि nucleus_fragment_merge उन्हें जोड़े (हाथ से लगे लेबलों पर AUC 0.80)। 0 जाँच बंद करता है। केवल तभी पढ़ा जाता है जब nucleus_fragment_merge 'rule' हो। डिफ़ॉल्ट 0 (बंद)। Alpha।"
-    },
-    {
-      "key": "nucleus_fragment_min_solidity",
-      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
-      "source_sha256": "1ee08a7f2233a4d0613055affb1f1e078c0833e59729e1231dce8280243428c9",
-      "table": "setting_tooltips",
-      "translation": "कम मान अधिक जोड़ों को जोड़ता है, जिनमें अगल-बगल के दो वास्तविक केंद्रक भी शामिल हैं, और इसी से पहले संस्करण की परिशुद्धता घटी: दो केंद्रक-टुकड़ों के संघ को nucleus_fragment_merge द्वारा जोड़े जाने के लिए जितनी न्यूनतम सघनता (क्षेत्रफल को उत्तल आवरण के क्षेत्रफल से भाग) चाहिए। हाथ से लगे लेबलों पर सबसे प्रबल एकल जाँच (AUC 0.83)। केवल तभी पढ़ा जाता है जब nucleus_fragment_merge 'rule' हो। Provisional (पेपर सत्र, लेबल समीक्षा के लिए लंबित)। डिफ़ॉल्ट 0.94। Alpha।"
-    },
-    {
-      "key": "ops_ph_nucleus_fragment_max_area_rel",
-      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for ops_ph_nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
-      "source_sha256": "98892d20231ea85ebb37003d61ed500a23b5e11b00c8c2ce7806fa2dc6d0ac4b",
-      "table": "setting_tooltips",
-      "translation": "सेट होने पर, यह उन दो टुकड़ों को मिलाने से मना करता है जिनका संघ एक केंद्रक के लिए बहुत बड़ा है: संयुक्त क्षेत्रफल अधिकतम कितना हो सकता है, फ़ील्ड के माध्य केंद्रक क्षेत्रफल के गुणज के रूप में, कि ops_ph_nucleus_fragment_merge उन्हें जोड़े। 2.5 ट्यून किया गया मान है, पर उसने हाथ से लेबल किए गए नमूने पर कुछ नहीं जोड़ा। केवल तब पढ़ा जाता है जब ops_ph_nucleus_fragment_merge 'rule' हो। डिफ़ॉल्ट None (बंद)। Alpha।"
-    },
-    {
-      "key": "ops_ph_nucleus_fragment_min_contact_px",
-      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for ops_ph_nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
-      "source_sha256": "b65cb8b95140fcab1f7ceb9507abfee19f683bf583c95fba1f1cc5b4b4331261",
-      "table": "setting_tooltips",
-      "translation": "अधिक मान उन दो टुकड़ों को अस्वीकार करता है जो केवल एक कोने पर छूते हैं, जैसे दो पड़ोसी केंद्रक छूते हैं, जबकि कटा हुआ केंद्रक कट के अनुदिश छूता है: छोटे टुकड़े के कम से कम कितने पिक्सेल दूसरे को छूएँ (4-जुड़ाव) कि ops_ph_nucleus_fragment_merge उन्हें जोड़े (हाथ से लगे लेबलों पर AUC 0.80)। 0 जाँच बंद करता है। केवल तभी पढ़ा जाता है जब ops_ph_nucleus_fragment_merge 'rule' हो। डिफ़ॉल्ट 0 (बंद)। Alpha।"
-    },
-    {
-      "key": "ops_ph_nucleus_fragment_min_solidity",
-      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for ops_ph_nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when ops_ph_nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
-      "source_sha256": "363697252f104921eea63ac0f64dab50b0760b51eec49f2e92b68a5c95541631",
-      "table": "setting_tooltips",
-      "translation": "कम मान अधिक जोड़ों को जोड़ता है, जिनमें अगल-बगल के दो वास्तविक केंद्रक भी शामिल हैं, और इसी से पहले संस्करण की परिशुद्धता घटी: दो केंद्रक-टुकड़ों के संघ को ops_ph_nucleus_fragment_merge द्वारा जोड़े जाने के लिए जितनी न्यूनतम सघनता (क्षेत्रफल को उत्तल आवरण के क्षेत्रफल से भाग) चाहिए। हाथ से लगे लेबलों पर सबसे प्रबल एकल जाँच (AUC 0.83)। केवल तभी पढ़ा जाता है जब ops_ph_nucleus_fragment_merge 'rule' हो। Provisional (पेपर सत्र, लेबल समीक्षा के लिए लंबित)। डिफ़ॉल्ट 0.94। Alpha।"
-    },
-    {
       "key": "ops_seal_store",
       "source": "Store the measurement tables of a finished run inside measurements/spacr.duckdb, one file, instead of as Parquet parts. A project that is sealed already is sealed again at the end of every run, also with this off; spacr store unseal ends that. Default False. Alpha.",
       "source_sha256": "2e3ce3dbac78979e2c63ebd5f9efa7589427259d2c766b5d010588547a11371a",

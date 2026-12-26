@@ -1,0 +1,104 @@
+{
+  "language": "ko",
+  "records": [
+    {
+      "key": "ops.ops_seal_store",
+      "source": "Seal store",
+      "source_sha256": "2822825689b415d8cfdbca7d8f3335c635d471a11b5c2717f2baa3b8744f937c",
+      "table": "setting_labels",
+      "translation": "저장소 봉인"
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Ops seal store",
+      "source_sha256": "43b39781368a00e9964dab382d5b52cded724ca1da580e54361e142f0a3f35ba",
+      "table": "setting_labels",
+      "translation": "Ops 저장소 봉인"
+    },
+    {
+      "key": "cross_validation_enabled",
+      "source": "Enable k-fold validation for Classify. If cross_validation_folds is 0 or 1, enabling this uses 5 folds; the feature-based classifier always uses up to 5. Use cv_group_by='plate' to hold out whole plates, or 'well'/'field' for within-plate validation without leaking related crops between training and validation. Default False, or True in the separate feature-based module.",
+      "source_sha256": "da3d0f73d5f906d723dbc4362ecce1d150f1da4791111017562a2d4ccc606c29",
+      "table": "setting_tooltips",
+      "translation": "Classify에 k-폴드 검증을 활성화합니다. cross_validation_folds가 0 또는 1이면 활성화 시 5개 폴드를 사용하며, 특징 기반 분류기는 항상 최대 5개를 사용합니다. 플레이트 전체를 보류하려면 cv_group_by='plate'를, 관련 크롭이 학습과 검증 사이에 누출되지 않는 플레이트 내 검증에는 'well'/'field'를 사용하십시오. Default False, 별도의 특징 기반 모듈에서는 True."
+    },
+    {
+      "key": "cross_validation_folds",
+      "source": "Number of k-fold splits used to train the vision classifier instead of one val_split holdout. 0 (the default) or 1 uses one random split; 2 or more trains a separate model per fold, evaluates each model on its held-out fold, and reports the mean, fold-to-fold standard deviation, and range. These statistics quantify sensitivity to the data partition. Runtime is approximately proportional to k.",
+      "source_sha256": "273dbbc6c75feab1e2778ccb68bbb49033def3cffa7a4f3bc94223c26e6202cd",
+      "table": "setting_tooltips",
+      "translation": "단일 val_split 보류 대신 비전 분류기 학습에 사용하는 k-폴드 분할 수입니다. 0(기본값) 또는 1은 하나의 무작위 분할을 사용합니다. 2 이상이면 폴드마다 별도의 모델을 학습하고, 각 모델을 해당 보류 폴드에서 평가하며, 평균, 폴드 간 표준편차 및 범위를 보고합니다. 이 통계는 데이터 분할에 대한 민감도를 정량화합니다. 실행 시간은 대략 k에 비례합니다."
+    },
+    {
+      "key": "holdout_plate",
+      "source": "Plate, or list of plates, kept out of training and used for scoring. In the 'ml' family the model is trained once without these plates and cross-validation is skipped. In the 'cv' family the plates form test/ when the training dataset is generated, and test_split is not used; training stops when an existing train/ holds crops of these plates. The run is rejected if either side lacks a class. Default None: every plate can be used for training.",
+      "source_sha256": "b1316d631b738a8f31c66e384d6791f3dd0c8ba6e5a6a41ef037565e80631a84",
+      "table": "setting_tooltips",
+      "translation": "학습에서 제외하고 점수 계산에 쓰는 플레이트 또는 플레이트 목록입니다. 'ml' 계열에서는 이 플레이트들을 뺀 채 모델을 한 번만 학습하고 교차 검증은 건너뜁니다. 'cv' 계열에서는 학습 데이터셋을 만들 때 이 플레이트들이 test/ 를 이루며, test_split 은 쓰이지 않습니다. 이미 있는 train/ 에 이 플레이트들의 크롭이 들어 있으면 학습이 중단됩니다. 어느 한쪽에 클래스가 없으면 실행이 거부됩니다. 기본값 None: 모든 플레이트를 학습에 쓸 수 있습니다."
+    },
+    {
+      "key": "nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "d15dad6c9abb03ecba52f02ab4b1b56cd476e7bcf324df0afb82334b238be6ee",
+      "table": "setting_tooltips",
+      "translation": "설정하면 합집합이 하나의 핵에 비해 너무 큰 두 조각의 병합을 거부합니다. nucleus_fragment_merge 가 병합하려면 합친 면적이 시야의 핵 면적 중앙값의 몇 배까지 허용되는지를 정합니다. 2.5가 조정된 값이지만 AI가 만든 레이블 표본에서는 아무것도 더하지 못했습니다. nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. 기본값 None(꺼짐). Alpha."
+    },
+    {
+      "key": "nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "303230fbb2db1d58866016b2694a938b8eea1b3d7be9d6aaa93afbf4d2c88bf9",
+      "table": "setting_tooltips",
+      "translation": "높을수록 모서리에서만 닿는 두 조각(이웃한 두 핵이 그렇듯)은 거부하고, 잘린 핵은 절단면을 따라 닿습니다. nucleus_fragment_merge 가 두 조각을 합치려면 작은 조각이 다른 조각과 닿는 픽셀 수(4-연결)가 최소 이만큼 되어야 합니다(AI가 만든 레이블에서 AUC 0.80). 0이면 검사를 끕니다. nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. 기본값 0(꺼짐). Alpha."
+    },
+    {
+      "key": "nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "1ee08a7f2233a4d0613055affb1f1e078c0833e59729e1231dce8280243428c9",
+      "table": "setting_tooltips",
+      "translation": "낮출수록 나란히 놓인 실제 핵 둘을 포함해 더 많은 쌍을 합치며, 이것이 첫 빌드의 정밀도를 낮춘 원인입니다. nucleus_fragment_merge 가 두 핵 조각을 합치려면 그 합집합이 가져야 하는 최소 견고도(볼록 껍질 면적 대비 면적)입니다. AI가 만든 레이블에서 가장 강한 단일 검정입니다(AUC 0.83). nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. Provisional(논문 세션, 레이블 검토 대기). 기본값 0.94. Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for ops_ph_nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "98892d20231ea85ebb37003d61ed500a23b5e11b00c8c2ce7806fa2dc6d0ac4b",
+      "table": "setting_tooltips",
+      "translation": "설정하면 합집합이 하나의 핵에 비해 너무 큰 두 조각의 병합을 거부합니다. ops_ph_nucleus_fragment_merge 가 병합하려면 합친 면적이 시야의 핵 면적 중앙값의 몇 배까지 허용되는지를 정합니다. 2.5가 조정된 값이지만 AI가 만든 레이블 표본에서는 아무것도 더하지 못했습니다. ops_ph_nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. 기본값 None(꺼짐). Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for ops_ph_nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "b65cb8b95140fcab1f7ceb9507abfee19f683bf583c95fba1f1cc5b4b4331261",
+      "table": "setting_tooltips",
+      "translation": "높을수록 모서리에서만 닿는 두 조각(이웃한 두 핵이 그렇듯)은 거부하고, 잘린 핵은 절단면을 따라 닿습니다. ops_ph_nucleus_fragment_merge 가 두 조각을 합치려면 작은 조각이 다른 조각과 닿는 픽셀 수(4-연결)가 최소 이만큼 되어야 합니다(AI가 만든 레이블에서 AUC 0.80). 0이면 검사를 끕니다. ops_ph_nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. 기본값 0(꺼짐). Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for ops_ph_nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when ops_ph_nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "363697252f104921eea63ac0f64dab50b0760b51eec49f2e92b68a5c95541631",
+      "table": "setting_tooltips",
+      "translation": "낮출수록 나란히 놓인 실제 핵 둘을 포함해 더 많은 쌍을 합치며, 이것이 첫 빌드의 정밀도를 낮춘 원인입니다. ops_ph_nucleus_fragment_merge 가 두 핵 조각을 합치려면 그 합집합이 가져야 하는 최소 견고도(볼록 껍질 면적 대비 면적)입니다. AI가 만든 레이블에서 가장 강한 단일 검정입니다(AUC 0.83). ops_ph_nucleus_fragment_merge 가 'rule' 일 때만 읽습니다. Provisional(논문 세션, 레이블 검토 대기). 기본값 0.94. Alpha."
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Store the measurement tables of a finished run inside measurements/spacr.duckdb, one file, instead of as Parquet parts. A project that is sealed already is sealed again at the end of every run, also with this off; spacr store unseal ends that. Default False. Alpha.",
+      "source_sha256": "2e3ce3dbac78979e2c63ebd5f9efa7589427259d2c766b5d010588547a11371a",
+      "table": "setting_tooltips",
+      "translation": "완료된 실행의 측정 표를 Parquet 조각 대신 measurements/spacr.duckdb 파일 하나에 저장합니다. 이미 봉인된 프로젝트는 이 옵션을 꺼 두어도 매 실행이 끝날 때 다시 봉인되며, spacr store unseal 로 이를 끝낼 수 있습니다. 기본값 False. Alpha."
+    },
+    {
+      "key": "{n} label(s) not saved: the crop is no longer in the table",
+      "source": "{n} label(s) not saved: the crop is no longer in the table",
+      "source_sha256": "47bba6d50eaec5518545dc4498248fbad1a8ee595642f5d81b90b001efc9a9dd",
+      "table": "ui",
+      "translation": "레이블 {n}개를 저장하지 못했습니다: 크롭이 더 이상 표에 없습니다"
+    },
+    {
+      "key": "{n} label(s) replaced one saved by another window",
+      "source": "{n} label(s) replaced one saved by another window",
+      "source_sha256": "5e358d63b149eda83e5940c82b9b6e9132010273089c161cdae949a474ababdc",
+      "table": "ui",
+      "translation": "레이블 {n}개가 다른 창에서 저장한 레이블을 대체했습니다"
+    }
+  ],
+  "schema": 1
+}

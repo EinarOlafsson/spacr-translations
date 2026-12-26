@@ -1,0 +1,104 @@
+{
+  "language": "zh_CN",
+  "records": [
+    {
+      "key": "ops.ops_seal_store",
+      "source": "Seal store",
+      "source_sha256": "2822825689b415d8cfdbca7d8f3335c635d471a11b5c2717f2baa3b8744f937c",
+      "table": "setting_labels",
+      "translation": "封存存储"
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Ops seal store",
+      "source_sha256": "43b39781368a00e9964dab382d5b52cded724ca1da580e54361e142f0a3f35ba",
+      "table": "setting_labels",
+      "translation": "Ops 封存存储"
+    },
+    {
+      "key": "cross_validation_enabled",
+      "source": "Enable k-fold validation for Classify. If cross_validation_folds is 0 or 1, enabling this uses 5 folds; the feature-based classifier always uses up to 5. Use cv_group_by='plate' to hold out whole plates, or 'well'/'field' for within-plate validation without leaking related crops between training and validation. Default False, or True in the separate feature-based module.",
+      "source_sha256": "da3d0f73d5f906d723dbc4362ecce1d150f1da4791111017562a2d4ccc606c29",
+      "table": "setting_tooltips",
+      "translation": "为 Classify 启用 k 折验证。如果 cross_validation_folds 为 0 或 1，启用此项将使用 5 折；基于特征的分类器始终最多使用 5 折。使用 cv_group_by='plate' 可留出整块板，使用 'well'/'field' 可进行板内验证，同时避免相关裁剪图在训练和验证之间泄漏。Default False，在单独的基于特征的模块中为 True。"
+    },
+    {
+      "key": "cross_validation_folds",
+      "source": "Number of k-fold splits used to train the vision classifier instead of one val_split holdout. 0 (the default) or 1 uses one random split; 2 or more trains a separate model per fold, evaluates each model on its held-out fold, and reports the mean, fold-to-fold standard deviation, and range. These statistics quantify sensitivity to the data partition. Runtime is approximately proportional to k.",
+      "source_sha256": "273dbbc6c75feab1e2778ccb68bbb49033def3cffa7a4f3bc94223c26e6202cd",
+      "table": "setting_tooltips",
+      "translation": "用于训练视觉分类器的 k 折划分数，代替单一的 val_split 留出。0（默认）或 1 使用一次随机划分；2 或更多时每折训练一个单独的模型，在其留出折上评估每个模型，并报告均值、折间标准差和范围。这些统计量量化了对数据划分的敏感性。运行时间大约与 k 成正比。"
+    },
+    {
+      "key": "holdout_plate",
+      "source": "Plate, or list of plates, kept out of training and used for scoring. In the 'ml' family the model is trained once without these plates and cross-validation is skipped. In the 'cv' family the plates form test/ when the training dataset is generated, and test_split is not used; training stops when an existing train/ holds crops of these plates. The run is rejected if either side lacks a class. Default None: every plate can be used for training.",
+      "source_sha256": "b1316d631b738a8f31c66e384d6791f3dd0c8ba6e5a6a41ef037565e80631a84",
+      "table": "setting_tooltips",
+      "translation": "保留不参与训练、仅用于评分的板，或板的列表。在 'ml' 系列中，模型在不含这些板的数据上只训练一次，并跳过交叉验证。在 'cv' 系列中，生成训练数据集时这些板构成 test/，且不使用 test_split；若已有的 train/ 含有这些板的裁剪图，训练将停止。任一侧缺少某个类别时，运行将被拒绝。默认值 None：所有板都可用于训练。"
+    },
+    {
+      "key": "nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "d15dad6c9abb03ecba52f02ab4b1b56cd476e7bcf324df0afb82334b238be6ee",
+      "table": "setting_tooltips",
+      "translation": "设置后，它拒绝合并并集对一个细胞核而言过大的两块碎片：合并后的面积最多可为视野细胞核面积中位数的多少倍，nucleus_fragment_merge 才会连接它们。2.5 是调谐值，但在手工标注的样本上没有带来任何改善。仅当 nucleus_fragment_merge 为 'rule' 时才读取。默认值 None（关闭）。Alpha。"
+    },
+    {
+      "key": "nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "303230fbb2db1d58866016b2694a938b8eea1b3d7be9d6aaa93afbf4d2c88bf9",
+      "table": "setting_tooltips",
+      "translation": "越高，越拒绝仅在一个角上接触的两块碎片（相邻的两个细胞核就是如此），而被切开的细胞核沿切割处接触：nucleus_fragment_merge 合并它们所需的、较小碎片与另一碎片接触（4 连通）的最少像素数（在手工标签上 AUC 0.80）。0 关闭该检验。仅当 nucleus_fragment_merge 为 'rule' 时才读取。默认值 0（关闭）。Alpha。"
+    },
+    {
+      "key": "nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "1ee08a7f2233a4d0613055affb1f1e078c0833e59729e1231dce8280243428c9",
+      "table": "setting_tooltips",
+      "translation": "越低，连接的配对越多，包括并排的两个真实细胞核，这正是首个版本精度下降的原因：nucleus_fragment_merge 连接两块细胞核碎片所需其并集的最小实心度（面积除以凸包面积）。这是手工标签上最强的单项检验（AUC 0.83）。仅当 nucleus_fragment_merge 为 'rule' 时才读取。暂定值（论文会话，标签待审阅）。默认值 0.94。Alpha。"
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for ops_ph_nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "98892d20231ea85ebb37003d61ed500a23b5e11b00c8c2ce7806fa2dc6d0ac4b",
+      "table": "setting_tooltips",
+      "translation": "设置后，它拒绝合并并集对一个细胞核而言过大的两块碎片：合并后的面积最多可为视野细胞核面积中位数的多少倍，ops_ph_nucleus_fragment_merge 才会连接它们。2.5 是调谐值，但在手工标注的样本上没有带来任何改善。仅当 ops_ph_nucleus_fragment_merge 为 'rule' 时才读取。默认值 None（关闭）。Alpha。"
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for ops_ph_nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "b65cb8b95140fcab1f7ceb9507abfee19f683bf583c95fba1f1cc5b4b4331261",
+      "table": "setting_tooltips",
+      "translation": "越高，越拒绝仅在一个角上接触的两块碎片（相邻的两个细胞核就是如此），而被切开的细胞核沿切割处接触：ops_ph_nucleus_fragment_merge 合并它们所需的、较小碎片与另一碎片接触（4 连通）的最少像素数（在手工标签上 AUC 0.80）。0 关闭该检验。仅当 ops_ph_nucleus_fragment_merge 为 'rule' 时才读取。默认值 0（关闭）。Alpha。"
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for ops_ph_nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when ops_ph_nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "363697252f104921eea63ac0f64dab50b0760b51eec49f2e92b68a5c95541631",
+      "table": "setting_tooltips",
+      "translation": "越低，连接的配对越多，包括并排的两个真实细胞核，这正是首个版本精度下降的原因：ops_ph_nucleus_fragment_merge 连接两块细胞核碎片所需其并集的最小实心度（面积除以凸包面积）。这是手工标签上最强的单项检验（AUC 0.83）。仅当 ops_ph_nucleus_fragment_merge 为 'rule' 时才读取。暂定值（论文会话，标签待审阅）。默认值 0.94。Alpha。"
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Store the measurement tables of a finished run inside measurements/spacr.duckdb, one file, instead of as Parquet parts. A project that is sealed already is sealed again at the end of every run, also with this off; spacr store unseal ends that. Default False. Alpha.",
+      "source_sha256": "2e3ce3dbac78979e2c63ebd5f9efa7589427259d2c766b5d010588547a11371a",
+      "table": "setting_tooltips",
+      "translation": "将已完成运行的测量表存入 measurements/spacr.duckdb 这一个文件内，而不是存为 Parquet 分片。已封存的项目在每次运行结束时都会再次封存，即使关闭此项也是如此；spacr store unseal 可结束这种做法。默认值 False。Alpha。"
+    },
+    {
+      "key": "{n} label(s) not saved: the crop is no longer in the table",
+      "source": "{n} label(s) not saved: the crop is no longer in the table",
+      "source_sha256": "47bba6d50eaec5518545dc4498248fbad1a8ee595642f5d81b90b001efc9a9dd",
+      "table": "ui",
+      "translation": "{n} 个标签未保存：该裁剪图已不在表中"
+    },
+    {
+      "key": "{n} label(s) replaced one saved by another window",
+      "source": "{n} label(s) replaced one saved by another window",
+      "source_sha256": "5e358d63b149eda83e5940c82b9b6e9132010273089c161cdae949a474ababdc",
+      "table": "ui",
+      "translation": "{n} 个标签替换了由另一个窗口保存的标签"
+    }
+  ],
+  "schema": 1
+}

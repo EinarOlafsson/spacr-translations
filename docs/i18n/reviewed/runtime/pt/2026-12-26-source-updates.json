@@ -1,0 +1,104 @@
+{
+  "language": "pt",
+  "records": [
+    {
+      "key": "ops.ops_seal_store",
+      "source": "Seal store",
+      "source_sha256": "2822825689b415d8cfdbca7d8f3335c635d471a11b5c2717f2baa3b8744f937c",
+      "table": "setting_labels",
+      "translation": "Selar armazenamento"
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Ops seal store",
+      "source_sha256": "43b39781368a00e9964dab382d5b52cded724ca1da580e54361e142f0a3f35ba",
+      "table": "setting_labels",
+      "translation": "Selar armazenamento Ops"
+    },
+    {
+      "key": "cross_validation_enabled",
+      "source": "Enable k-fold validation for Classify. If cross_validation_folds is 0 or 1, enabling this uses 5 folds; the feature-based classifier always uses up to 5. Use cv_group_by='plate' to hold out whole plates, or 'well'/'field' for within-plate validation without leaking related crops between training and validation. Default False, or True in the separate feature-based module.",
+      "source_sha256": "da3d0f73d5f906d723dbc4362ecce1d150f1da4791111017562a2d4ccc606c29",
+      "table": "setting_tooltips",
+      "translation": "Ativa a validação k-fold para Classify. Se cross_validation_folds for 0 ou 1, ativar isto usa 5 partições; o classificador baseado em características usa sempre até 5. Use cv_group_by='plate' para reservar placas inteiras, ou 'well'/'field' para validação dentro da placa sem vazar recortes relacionados entre treinamento e validação. Padrão False, ou True no módulo separado baseado em características."
+    },
+    {
+      "key": "cross_validation_folds",
+      "source": "Number of k-fold splits used to train the vision classifier instead of one val_split holdout. 0 (the default) or 1 uses one random split; 2 or more trains a separate model per fold, evaluates each model on its held-out fold, and reports the mean, fold-to-fold standard deviation, and range. These statistics quantify sensitivity to the data partition. Runtime is approximately proportional to k.",
+      "source_sha256": "273dbbc6c75feab1e2778ccb68bbb49033def3cffa7a4f3bc94223c26e6202cd",
+      "table": "setting_tooltips",
+      "translation": "Número de partições k-fold usadas para treinar o classificador de visão em vez de uma única reserva val_split. 0 (o padrão) ou 1 usa uma divisão aleatória; 2 ou mais treina um modelo separado por partição, avalia cada modelo na partição reservada e informa a média, o desvio padrão entre partições e o intervalo. Essas estatísticas quantificam a sensibilidade à partição dos dados. O tempo de execução é aproximadamente proporcional a k."
+    },
+    {
+      "key": "holdout_plate",
+      "source": "Plate, or list of plates, kept out of training and used for scoring. In the 'ml' family the model is trained once without these plates and cross-validation is skipped. In the 'cv' family the plates form test/ when the training dataset is generated, and test_split is not used; training stops when an existing train/ holds crops of these plates. The run is rejected if either side lacks a class. Default None: every plate can be used for training.",
+      "source_sha256": "b1316d631b738a8f31c66e384d6791f3dd0c8ba6e5a6a41ef037565e80631a84",
+      "table": "setting_tooltips",
+      "translation": "Placa, ou lista de placas, mantida fora do treino e usada para pontuação. Na família 'ml', o modelo é treinado uma só vez sem estas placas e a validação cruzada é ignorada. Na família 'cv', as placas formam test/ quando o conjunto de dados de treino é gerado, e test_split não é usado; o treino pára quando um train/ existente contém recortes destas placas. A execução é rejeitada se algum dos lados ficar sem uma classe. Padrão: None: todas as placas podem ser usadas para treino."
+    },
+    {
+      "key": "nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "d15dad6c9abb03ecba52f02ab4b1b56cd476e7bcf324df0afb82334b238be6ee",
+      "table": "setting_tooltips",
+      "translation": "Quando definido, recusa unir dois fragmentos cuja união é grande demais para um único núcleo: o máximo que a área combinada pode ter, como múltiplo da área mediana dos núcleos do campo, para que nucleus_fragment_merge os una. 2,5 é o valor ajustado, mas não acrescentou nada na amostra rotulada manualmente. Lido somente quando nucleus_fragment_merge é 'rule'. Padrão: None (desativado). Alpha."
+    },
+    {
+      "key": "nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "303230fbb2db1d58866016b2694a938b8eea1b3d7be9d6aaa93afbf4d2c88bf9",
+      "table": "setting_tooltips",
+      "translation": "Mais alto recusa dois fragmentos que se tocam apenas num canto, como fazem dois núcleos vizinhos, enquanto um núcleo cortado se toca ao longo do corte: o menor número de pixels do fragmento menor em contacto com o outro (conectividade 4) para que nucleus_fragment_merge os una (AUC 0,80 em rótulos manuais). 0 desativa o teste. Lido somente quando nucleus_fragment_merge é 'rule'. Padrão: 0 (desativado). Alpha."
+    },
+    {
+      "key": "nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "1ee08a7f2233a4d0613055affb1f1e078c0833e59729e1231dce8280243428c9",
+      "table": "setting_tooltips",
+      "translation": "Mais baixo une mais pares, incluindo dois núcleos reais lado a lado, o que baixou a precisão da primeira versão: a menor solidez (área sobre a área do invólucro convexo) de que a união de dois fragmentos de núcleo precisa para que nucleus_fragment_merge os una. O teste individual mais forte em rótulos manuais (AUC 0,83). Lido somente quando nucleus_fragment_merge é 'rule'. Provisional (sessão do artigo, rótulos por rever). Padrão: 0.94. Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_max_area_rel",
+      "source": "Set, it refuses to merge two pieces whose union is too large for one nucleus: the most the combined area may be, as a multiple of the median nucleus area of the field, for ops_ph_nucleus_fragment_merge to join them. 2.5 is the tuned value, but it added nothing on the sample with AI-made labels. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default None (off). Alpha.",
+      "source_sha256": "98892d20231ea85ebb37003d61ed500a23b5e11b00c8c2ce7806fa2dc6d0ac4b",
+      "table": "setting_tooltips",
+      "translation": "Quando definido, recusa unir dois fragmentos cuja união é grande demais para um único núcleo: o máximo que a área combinada pode ter, como múltiplo da área mediana dos núcleos do campo, para que ops_ph_nucleus_fragment_merge os una. 2,5 é o valor ajustado, mas não acrescentou nada na amostra rotulada manualmente. Lido somente quando ops_ph_nucleus_fragment_merge é 'rule'. Padrão: None (desativado). Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_contact_px",
+      "source": "Higher refuses two pieces that touch only at a corner, as two neighbouring nuclei do, while a cut nucleus touches along the cut: the least number of pixels of the smaller piece touching the other (4-connected) for ops_ph_nucleus_fragment_merge to join them (AUC 0.80 on AI-made labels). 0 turns the test off. Only read when ops_ph_nucleus_fragment_merge is 'rule'. Default 0 (off). Alpha.",
+      "source_sha256": "b65cb8b95140fcab1f7ceb9507abfee19f683bf583c95fba1f1cc5b4b4331261",
+      "table": "setting_tooltips",
+      "translation": "Mais alto recusa dois fragmentos que se tocam apenas num canto, como fazem dois núcleos vizinhos, enquanto um núcleo cortado se toca ao longo do corte: o menor número de pixels do fragmento menor em contacto com o outro (conectividade 4) para que ops_ph_nucleus_fragment_merge os una (AUC 0,80 em rótulos manuais). 0 desativa o teste. Lido somente quando ops_ph_nucleus_fragment_merge é 'rule'. Padrão: 0 (desativado). Alpha."
+    },
+    {
+      "key": "ops_ph_nucleus_fragment_min_solidity",
+      "source": "Lower joins more pairs, including two real nuclei side by side, which is what lowered the precision of the first build: the least solidity (area over the area of the convex hull) the union of two nucleus pieces needs for ops_ph_nucleus_fragment_merge to join them. The strongest single test on AI-made labels (AUC 0.83). Only read when ops_ph_nucleus_fragment_merge is 'rule'. Provisional (paper session, labels pending review). Default 0.94. Alpha.",
+      "source_sha256": "363697252f104921eea63ac0f64dab50b0760b51eec49f2e92b68a5c95541631",
+      "table": "setting_tooltips",
+      "translation": "Mais baixo une mais pares, incluindo dois núcleos reais lado a lado, o que baixou a precisão da primeira versão: a menor solidez (área sobre a área do invólucro convexo) de que a união de dois fragmentos de núcleo precisa para que ops_ph_nucleus_fragment_merge os una. O teste individual mais forte em rótulos manuais (AUC 0,83). Lido somente quando ops_ph_nucleus_fragment_merge é 'rule'. Provisional (sessão do artigo, rótulos por rever). Padrão: 0.94. Alpha."
+    },
+    {
+      "key": "ops_seal_store",
+      "source": "Store the measurement tables of a finished run inside measurements/spacr.duckdb, one file, instead of as Parquet parts. A project that is sealed already is sealed again at the end of every run, also with this off; spacr store unseal ends that. Default False. Alpha.",
+      "source_sha256": "2e3ce3dbac78979e2c63ebd5f9efa7589427259d2c766b5d010588547a11371a",
+      "table": "setting_tooltips",
+      "translation": "Guarda as tabelas de medições de uma execução concluída dentro de measurements/spacr.duckdb, um único ficheiro, em vez de partes em Parquet. Um projeto que já está selado é selado de novo no fim de cada execução, mesmo com esta opção desligada; spacr store unseal termina isso. Padrão: False. Alpha."
+    },
+    {
+      "key": "{n} label(s) not saved: the crop is no longer in the table",
+      "source": "{n} label(s) not saved: the crop is no longer in the table",
+      "source_sha256": "47bba6d50eaec5518545dc4498248fbad1a8ee595642f5d81b90b001efc9a9dd",
+      "table": "ui",
+      "translation": "{n} etiqueta(s) não guardada(s): o recorte já não está na tabela"
+    },
+    {
+      "key": "{n} label(s) replaced one saved by another window",
+      "source": "{n} label(s) replaced one saved by another window",
+      "source_sha256": "5e358d63b149eda83e5940c82b9b6e9132010273089c161cdae949a474ababdc",
+      "table": "ui",
+      "translation": "{n} etiqueta(s) substituiu(ram) uma guardada por outra janela"
+    }
+  ],
+  "schema": 1
+}

@@ -4036,13 +4036,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_decode_read_threads",
-      "source_sha256": "f001af4f4b4d17a2f576ffc2e2e6062cd0da1f9c6f0bed1bced12d738d0148fe",
-      "source": "Threads that read the tile planes of one field while it is decoded. More keep the decode fed from slow storage; the calls are the same for any number. Default 4.",
-      "translation": "वे थ्रेड जो एक फ़ील्ड के डिकोड होते समय उसके टाइल तल पढ़ते हैं। अधिक थ्रेड धीमे स्टोरेज से डिकोड को आपूर्ति देते रहते हैं; कॉल किसी भी संख्या के लिए समान हैं। डिफ़ॉल्ट 4।"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_decode_revote",
       "source_sha256": "b939a10f02331c14eb4859abd8e79ed859816fe4211c1cef04aac93199672215",
       "source": "Call a decoded well again from its stored field caches (<well>/decode_cache, written with ops_store_field_cache) instead of its images: the decode phase reads each cache, applies the decode rules of these settings and writes the same genotype tables and reports. Use it to apply a new decode rule, such as ops_ring_owner, to finished wells. The SBS cells are read from the run store, not made. ops_report.json records the revote, its source cache, the settings digest and the code. Default False. Alpha.",
@@ -4292,13 +4285,6 @@
       "source_sha256": "1f4c524d0c9044f4b9ed1d0edfcebc2457ae491c9cc8c6b79867d2552cc4ce86",
       "source": "'rule' merges the nucleus pieces inside one cell that look like one nucleus cut in two, so the nucleus features describe the whole nucleus. Pieces merge pair by pair, the most solid passing pair first, each re-tested against the merged nucleus; nothing joins by a chain. Pieces that fail are both kept and the cell is flagged binucleate. A merged nucleus keeps its lowest piece label. A second nucleus gets its own key, empty cell columns and its cell in cell_label; pieces are listed in ops_nucleus_fragments_<well>.parquet. 'off' pairs as before. Default 'off'. Alpha.",
       "translation": "'rule' एक कोशिका के भीतर के उन केंद्रक टुकड़ों को मिलाता है जो दो में कटे एक केंद्रक जैसे दिखते हैं, ताकि केंद्रक की विशेषताएँ पूरे केंद्रक का वर्णन करें। टुकड़े जोड़ी-दर-जोड़ी मिलते हैं, सबसे ठोस उत्तीर्ण जोड़ी पहले, और हर बार मिले हुए केंद्रक के विरुद्ध दोबारा जाँचे जाते हैं; कुछ भी शृंखला से नहीं जुड़ता। जो टुकड़े विफल होते हैं वे दोनों रखे जाते हैं और कोशिका को binucleate चिह्नित किया जाता है। मिला हुआ केंद्रक अपना सबसे छोटा टुकड़ा-लेबल रखता है। दूसरे केंद्रक को अपनी कुंजी, खाली कोशिका कॉलम और cell_label में उसकी कोशिका मिलती है; टुकड़े ops_nucleus_fragments_<well>.parquet में सूचीबद्ध हैं। 'off' पहले की तरह जोड़ी बनाता है। डिफ़ॉल्ट 'off'। Alpha।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_profile_outside_rule",
-      "source_sha256": "244ff9b574bec7bec5dede8136f2014b85051c470244d1b45cf1ecb3d75bf4ae",
-      "source": "Which pixels the ring of the outside profiling family keeps. 'object': the cell and cytoplasm rings keep only background, the nucleus ring keeps the neighbouring nuclei too, as the outside ring of Measure, so a nucleus_..._outside_ column means the same in Measure and OPS. 'background': every ring keeps only pixels outside every object of its own mask, as before settings schema 965. Default 'object'. Alpha.",
-      "translation": "बाहरी प्रोफ़ाइलिंग परिवार का वलय कौन-से पिक्सेल रखता है। 'object': कोशिका और कोशिकाद्रव्य वलय केवल पृष्ठभूमि रखते हैं, केंद्रक वलय पड़ोसी केंद्रक भी रखता है, जैसा Measure का बाहरी वलय, इसलिए nucleus_..._outside_ कॉलम का Measure और OPS में वही अर्थ है। 'background': हर वलय केवल अपने मास्क की हर वस्तु के बाहर के पिक्सेल रखता है, जैसा सेटिंग स्कीमा 965 से पहले। डिफ़ॉल्ट 'object'। Alpha।"
     },
     {
       "table": "setting_tooltips",
@@ -4817,13 +4803,6 @@
       "source_sha256": "7ada81d55aa815472fd1e1d7a583744e786f4b0ee29cced3ec07d3dd2f681f78",
       "source": "Threads that decode the images up front when pin_memory is on, at most one per image. Raise it on fast storage, lower it on a busy machine. The images are the same for any number. Default 32.",
       "translation": "pin_memory चालू होने पर चित्रों को पहले से डिकोड करने वाले थ्रेड, प्रति चित्र अधिकतम एक। तेज़ स्टोरेज पर बढ़ाएँ, व्यस्त मशीन पर घटाएँ। चित्र किसी भी संख्या के लिए समान हैं। डिफ़ॉल्ट 32।"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "profile_outside_rule",
-      "source_sha256": "158a681b1c5be92c43e9998abf07b2be947f65ff215538eb8ee0cdf0777145af",
-      "source": "Which pixels the ring of the outside profiling family keeps. 'object': the cell and cytoplasm rings keep only background, the nucleus, pathogen and organelle rings keep their neighbours too, as the outside ring block of Measure, so a nucleus_..._outside_ column means the same in Measure and OPS. 'background': every ring keeps only pixels outside every object of its own mask, as before settings schema 965. Default 'object'.",
-      "translation": "बाहरी प्रोफ़ाइलिंग परिवार का वलय कौन-से पिक्सेल रखता है। 'object': कोशिका और कोशिकाद्रव्य वलय केवल पृष्ठभूमि रखते हैं, केंद्रक, रोगजनक और अंगक वलय अपने पड़ोसी भी रखते हैं, जैसा Measure का बाहरी वलय खंड, इसलिए nucleus_..._outside_ कॉलम का Measure और OPS में वही अर्थ है। 'background': हर वलय केवल अपने मास्क की हर वस्तु के बाहर के पिक्सेल रखता है, जैसा सेटिंग स्कीमा 965 से पहले। डिफ़ॉल्ट 'object'।"
     },
     {
       "table": "setting_tooltips",

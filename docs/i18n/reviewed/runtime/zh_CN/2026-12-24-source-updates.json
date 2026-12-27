@@ -4043,13 +4043,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_decode_read_threads",
-      "source_sha256": "f001af4f4b4d17a2f576ffc2e2e6062cd0da1f9c6f0bed1bced12d738d0148fe",
-      "source": "Threads that read the tile planes of one field while it is decoded. More keep the decode fed from slow storage; the calls are the same for any number. Default 4.",
-      "translation": "解码一个视野时读取其图块平面的线程数。线程越多，越能在存储较慢时保持解码有数据可用；无论数量多少，调用都相同。默认值 4。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_decode_revote",
       "source_sha256": "b939a10f02331c14eb4859abd8e79ed859816fe4211c1cef04aac93199672215",
       "source": "Call a decoded well again from its stored field caches (<well>/decode_cache, written with ops_store_field_cache) instead of its images: the decode phase reads each cache, applies the decode rules of these settings and writes the same genotype tables and reports. Use it to apply a new decode rule, such as ops_ring_owner, to finished wells. The SBS cells are read from the run store, not made. ops_report.json records the revote, its source cache, the settings digest and the code. Default False. Alpha.",
@@ -4299,13 +4292,6 @@
       "source_sha256": "1f4c524d0c9044f4b9ed1d0edfcebc2457ae491c9cc8c6b79867d2552cc4ce86",
       "source": "'rule' merges the nucleus pieces inside one cell that look like one nucleus cut in two, so the nucleus features describe the whole nucleus. Pieces merge pair by pair, the most solid passing pair first, each re-tested against the merged nucleus; nothing joins by a chain. Pieces that fail are both kept and the cell is flagged binucleate. A merged nucleus keeps its lowest piece label. A second nucleus gets its own key, empty cell columns and its cell in cell_label; pieces are listed in ops_nucleus_fragments_<well>.parquet. 'off' pairs as before. Default 'off'. Alpha.",
       "translation": "'rule' 合并同一细胞内看起来像一个细胞核被切成两半的细胞核碎片，使细胞核特征描述完整的细胞核。碎片逐对合并，先合并最实心的通过配对，每次都对合并后的细胞核重新检验；不通过链式方式连接。未通过的碎片均保留，该细胞标记为 binucleate。合并后的细胞核保留其最小的碎片标签。第二个细胞核有自己的键、空的细胞列，其细胞记在 cell_label 中；碎片列于 ops_nucleus_fragments_<well>.parquet。'off' 按原来方式配对。默认值 'off'。Alpha。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_profile_outside_rule",
-      "source_sha256": "244ff9b574bec7bec5dede8136f2014b85051c470244d1b45cf1ecb3d75bf4ae",
-      "source": "Which pixels the ring of the outside profiling family keeps. 'object': the cell and cytoplasm rings keep only background, the nucleus ring keeps the neighbouring nuclei too, as the outside ring of Measure, so a nucleus_..._outside_ column means the same in Measure and OPS. 'background': every ring keeps only pixels outside every object of its own mask, as before settings schema 965. Default 'object'. Alpha.",
-      "translation": "外部 profile 族的环保留哪些像素。'object'：细胞和细胞质环只保留背景，细胞核环还保留相邻的细胞核，与 Measure 的外环相同，因此 nucleus_..._outside_ 列在 Measure 和 OPS 中含义相同。'background'：每个环只保留其自身掩膜的每个对象之外的像素，与设置 schema 965 之前相同。默认值 'object'。Alpha。"
     },
     {
       "table": "setting_tooltips",
@@ -4824,13 +4810,6 @@
       "source_sha256": "7ada81d55aa815472fd1e1d7a583744e786f4b0ee29cced3ec07d3dd2f681f78",
       "source": "Threads that decode the images up front when pin_memory is on, at most one per image. Raise it on fast storage, lower it on a busy machine. The images are the same for any number. Default 32.",
       "translation": "开启 pin_memory 时预先解码图像的线程数，每个图像至多一个。存储快时调高，机器繁忙时调低。无论数量多少，图像都相同。默认值 32。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "profile_outside_rule",
-      "source_sha256": "158a681b1c5be92c43e9998abf07b2be947f65ff215538eb8ee0cdf0777145af",
-      "source": "Which pixels the ring of the outside profiling family keeps. 'object': the cell and cytoplasm rings keep only background, the nucleus, pathogen and organelle rings keep their neighbours too, as the outside ring block of Measure, so a nucleus_..._outside_ column means the same in Measure and OPS. 'background': every ring keeps only pixels outside every object of its own mask, as before settings schema 965. Default 'object'.",
-      "translation": "外部 profile 族的环保留哪些像素。'object'：细胞和细胞质环只保留背景，细胞核、病原体和细胞器环还保留其邻居，与 Measure 的外环块相同，因此 nucleus_..._outside_ 列在 Measure 和 OPS 中含义相同。'background'：每个环只保留其自身掩膜的每个对象之外的像素，与设置 schema 965 之前相同。默认值 'object'。"
     },
     {
       "table": "setting_tooltips",

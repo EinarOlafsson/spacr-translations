@@ -1,0 +1,237 @@
+{
+  "language": "ko",
+  "records": [
+    {
+      "context": "New genotypes for a finished OPS project, decoded again from its sequencing tiles (item 1276).",
+      "label": "spacr.ops_genotypes#0",
+      "source": "New genotypes for a finished OPS project, decoded again from its sequencing tiles (item 1276).",
+      "source_sha256": "4b3556aa190544cec34898b20c206aa5fd41c6375793e9d3ba30850143e89804",
+      "translation": "완료된 OPS 프로젝트의 새 유전자형으로, 시퀀싱 타일에서 다시 디코딩한 것입니다 (항목 1276)."
+    },
+    {
+      "context": "``spacr ops revote-genotypes <run> --from-tiles`` decodes finished microplate sample positions again with other call settings and replaces what depends on the guide calls, and nothing else. Masks, stitching, registration, links, ownership, object identifiers, measurements and extracted image regions are read, never written.",
+      "label": "spacr.ops_genotypes#1",
+      "source": "``spacr ops revote-genotypes <run> --from-tiles`` decodes finished wells again with other call settings and replaces what depends on the guide calls, and nothing else. Masks, stitching, registration, links, ownership, object keys, measurements and crops are read, never written.",
+      "source_sha256": "0f63f2c20de8bf36e39102711a64b4e9d81e9d234a6d6d16da40ff21fcec3b8e",
+      "translation": "``spacr ops revote-genotypes <run> --from-tiles`` 는 완료된 웰을 다른 호출 설정으로 다시 디코딩하고, 가이드 호출에 의존하는 것만 교체하며 그 외에는 바꾸지 않습니다. 마스크, 스티칭, 정합, 링크, 소유 관계, 객체 키, 측정값, 크롭은 읽기만 하고 쓰지 않습니다."
+    },
+    {
+      "context": "A microplate sample position. The decode of a processing session (:func:`spacr.ops_engine._decode`) writes into ``<run>/genotype_new/<well>/`` instead of the processing session. When it is complete and checked (:func:`_check_new`) the new store parts are written beside the old ones and registered in one catalog transaction: ``ops_barcodes`` and the genotype and ``mitotic`` columns of the phenotype tables. The files that cannot be part of a transaction (call files, reports, microscope field of view caches, the microscope field of view-rate table) follow. ``state.json`` says how far a microplate sample position is:",
+      "label": "spacr.ops_genotypes#2",
+      "source": "A WELL. The decode of a run (:func:`spacr.ops_engine._decode`) writes into ``<run>/genotype_new/<well>/`` instead of the run. When it is complete and checked (:func:`_check_new`) the new store parts are written beside the old ones and registered in one catalog transaction: ``ops_barcodes`` and the genotype and ``mitotic`` columns of the phenotype tables. The files that cannot be part of a transaction (call files, reports, field caches, the field-rate table) follow. ``state.json`` says how far a well is:",
+      "source_sha256": "c652aece10735e9513afcdad375d0c2d0659a4f8c948a4e5941438698acf6553",
+      "translation": "웰 단위. 실행의 디코딩 (:func:`spacr.ops_engine._decode`) 은 실행 폴더 대신 ``<run>/genotype_new/<well>/`` 에 기록합니다. 디코딩이 완료되고 검사되면 (:func:`_check_new`) 새 저장소 파트가 기존 파트 옆에 기록되고 하나의 카탈로그 트랜잭션으로 등록됩니다. 대상은 ``ops_barcodes`` 와 표현형 테이블의 유전자형 열 및 ``mitotic`` 열입니다. 트랜잭션에 포함될 수 없는 파일 (호출 파일, 보고서, 시야 캐시, 시야 비율 테이블) 은 그 뒤에 처리됩니다. ``state.json`` 은 웰이 어디까지 진행되었는지 나타냅니다:"
+    },
+    {
+      "context": "no ``state.json``: the decode did not end; it starts again;",
+      "label": "spacr.ops_genotypes#3",
+      "source": "no ``state.json``: the decode did not end; it starts again;",
+      "source_sha256": "a4b77255d3bad66a8be74a58077aca01627ee84ff82b168d1af9869c6b1622a1",
+      "translation": "``state.json`` 없음: 디코딩이 끝나지 않았으며 처음부터 다시 시작합니다."
+    },
+    {
+      "context": "``decoded``: the new decode is held and checked, the run is as it was;",
+      "label": "spacr.ops_genotypes#4",
+      "source": "``decoded``: the new decode is held and checked, the run is as it was;",
+      "source_sha256": "c8bfc1f4d15f7d86040b6fa4663367cfa0891bb2c8e9c640bf3082ab4fad571a",
+      "translation": "``decoded``: 새 디코딩이 보관되고 검사되었으며 실행 결과는 이전 그대로입니다."
+    },
+    {
+      "context": "``replacing``: a stop here is finished by the same command. When the catalog holds the new parts the files that are left are moved; otherwise the replacement starts again from the held decode. Until then :func:`spacr.ops_engine.run_ops` refuses the microplate sample position.",
+      "label": "spacr.ops_genotypes#5",
+      "source": "``replacing``: a stop here is finished by the same command. When the catalog holds the new parts the files that are left are moved; otherwise the replacement starts again from the held decode. Until then :func:`spacr.ops_engine.run_ops` refuses the well.",
+      "source_sha256": "2e8cf50e34ce34b4d58c64dc05a98baa6c8cd41c4fdf1ce949cfd53da1924d1f",
+      "translation": "``replacing``: 이 단계에서 중단되면 같은 명령이 마무리합니다. 카탈로그에 새 파트가 있으면 남은 파일을 이동하고, 없으면 보관된 디코딩에서 교체를 다시 시작합니다. 그때까지 :func:`spacr.ops_engine.run_ops` 는 해당 웰을 거부합니다."
+    },
+    {
+      "context": "A laboratory microplate. ``genotype_new/plate.json`` lists the microplate sample positions whose laboratory microplate tables are still the old ones. The command that replaces the last microplate sample position of the laboratory microplate makes them again: decode QC, aggregate, the mitotic calls against the scale the aggregate gives, comparison and report.",
+      "label": "spacr.ops_genotypes#6",
+      "source": "A PLATE. ``genotype_new/plate.json`` lists the wells whose plate tables are still the old ones. The command that replaces the last well of the plate makes them again: decode QC, aggregate, the mitotic calls against the scale the aggregate gives, comparison and report.",
+      "source_sha256": "289a58e3700365d9bc70da5e72b3ac21d286d2225cc8cc6c2c78fe2c4fffeb2c",
+      "translation": "플레이트 단위. ``genotype_new/plate.json`` 은 플레이트 테이블이 아직 이전 상태인 웰을 나열합니다. 플레이트의 마지막 웰을 교체하는 명령이 이를 다시 만듭니다: 디코딩 QC, 집계, 집계가 제공하는 스케일에 대한 mitotic 호출, 비교, 보고서."
+    },
+    {
+      "context": "Decode finished microplate sample positions again from their microscope image fields and replace what depends on the calls (item 1276).",
+      "label": "spacr.ops_genotypes.replace_from_tiles#0",
+      "source": "Decode finished wells again from their tiles and replace what depends on the calls (item 1276).",
+      "source_sha256": "6e60d560679ef52a4650100642fcc2247c796af545ddd8f0c02108a3b49ad350",
+      "translation": "완료된 웰을 타일에서 다시 디코딩하고 호출에 의존하는 것을 교체합니다 (항목 1276)."
+    },
+    {
+      "context": "See the module text. Microplate sample positions of one laboratory microplate can be given to several processes; the one that finishes last makes the laboratory microplate tables.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#1",
+      "source": "See the module text. Wells of one plate can be given to several processes; the one that finishes last makes the plate tables.",
+      "source_sha256": "445fe08860313055f8e0b8463b0a8060e1b55f0f5adb25eb26cd8bbb7099b878",
+      "translation": "모듈 설명을 참조하십시오. 한 플레이트의 웰을 여러 프로세스에 나누어 줄 수 있으며, 가장 늦게 끝나는 프로세스가 플레이트 테이블을 만듭니다."
+    },
+    {
+      "context": "the processing-session folder, absolute.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#2",
+      "source": "the run folder, absolute.",
+      "source_sha256": "93f9316eadfe801cf6cc31c47527b2e27001c86904ad47433a15f3eec7e98321",
+      "translation": "실행 폴더이며, 절대 경로입니다."
+    },
+    {
+      "context": "the plate the run recorded.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#3",
+      "source": "the plate the run recorded.",
+      "source_sha256": "7c41b0be96d8ee780b9324b050acab92731525915847cc69509f8685f1576ab7",
+      "translation": "실행에 기록된 플레이트."
+    },
+    {
+      "context": "the microplate sample positions.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#4",
+      "source": "the wells.",
+      "source_sha256": "128a92834c3e4fd46e43d5fddd8770864876b3721ee239d01971e8fc3440887b",
+      "translation": "웰."
+    },
+    {
+      "context": "``ops_call_rule``.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#5",
+      "source": "``ops_call_rule``.",
+      "source_sha256": "168c812ff1b429c1a8e3108902a96018e918ee061e71622dc23716a70f44103a",
+      "translation": "``ops_call_rule``."
+    },
+    {
+      "context": "``ops_read_edge_margin``.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#6",
+      "source": "``ops_read_edge_margin``.",
+      "source_sha256": "c66a6960d43102bbea738a5779ff752a40273ef14ebc330cd7485a0b930299e4",
+      "translation": "``ops_read_edge_margin``."
+    },
+    {
+      "context": "replace; without it nothing in the run is written.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#7",
+      "source": "replace; without it nothing in the run is written.",
+      "source_sha256": "0d8fcd095b4918b029b25bb358173fa1fa020ca8ce51d2c460939276eeaafa73",
+      "translation": "교체합니다. 지정하지 않으면 실행에 아무것도 기록되지 않습니다."
+    },
+    {
+      "context": "the settings of the processing session as a JSON file, instead of the recorded ones.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#8",
+      "source": "the settings of the run as a JSON file, instead of the recorded ones.",
+      "source_sha256": "5dcdd0b797c31491a4b24ee7682fc93ec81c4fb51b944e6b3fb16aa2d22e6c54",
+      "translation": "기록된 설정 대신 사용할 실행 설정 (JSON 파일)."
+    },
+    {
+      "context": "in a dry run, decode this many microscope fields of view per microplate sample position and count what changes; 0 decodes none.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#9",
+      "source": "in a dry run, decode this many fields per well and count what changes; 0 decodes none.",
+      "source_sha256": "a3010d95d82221a7a501fde134ce72da9422e60e4c56b06c9a58f5c185bb0edb",
+      "translation": "드라이 런에서 웰당 이 수만큼의 시야를 디코딩하고 바뀌는 것을 셉니다. 0이면 디코딩하지 않습니다."
+    },
+    {
+      "context": "``n_workers`` of this decode; None takes the recorded one.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#10",
+      "source": "``n_workers`` of this decode; None takes the recorded one.",
+      "source_sha256": "30d9f3579a4804b5bff0e7d2b5091ea42a316965118e0c46c92cf276d15c92e5",
+      "translation": "이 디코딩의 ``n_workers``. None이면 기록된 값을 사용합니다."
+    },
+    {
+      "context": "whether the decode may use the card; None takes the recorded ``ops_gpu``.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#11",
+      "source": "whether the decode may use the card; None takes the recorded ``ops_gpu``.",
+      "source_sha256": "c2c6c22b98216b16fb4dcf4f438ba3a86cc7e7a3998481c0d5d77df5d5da9b6d",
+      "translation": "디코딩에 그래픽 카드를 사용할 수 있는지 여부. None이면 기록된 ``ops_gpu`` 를 사용합니다."
+    },
+    {
+      "context": "``run_folder``, ``plate``, ``rule``, ``edge_margin``, ``applied``, ``wells`` (per microplate sample position what changed or would change) and, after a write, ``plate_tables``.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#12",
+      "source": "``run_folder``, ``plate``, ``rule``, ``edge_margin``, ``applied``, ``wells`` (per well what changed or would change) and, after a write, ``plate_tables``.",
+      "source_sha256": "e51ce796d048bc73501672eafa15f9395d97b80a00205e7c57ff7f8ce27914eb",
+      "translation": "``run_folder``, ``plate``, ``rule``, ``edge_margin``, ``applied``, ``wells`` (웰별로 바뀐 것 또는 바뀔 것) 그리고 기록한 경우 ``plate_tables``."
+    },
+    {
+      "context": "when a microplate sample position cannot be replaced; every microplate sample position is checked before the first is decoded.",
+      "label": "spacr.ops_genotypes.replace_from_tiles#13",
+      "source": "when a well cannot be replaced; every well is checked before the first is decoded.",
+      "source_sha256": "bdc6942b1e7fdcb0e5f2991f5bfa563fe071f3e3b5d3147265ddd40d9d2663e0",
+      "translation": "웰을 교체할 수 없을 때. 첫 웰을 디코딩하기 전에 모든 웰을 검사합니다."
+    },
+    {
+      "context": "Say that this process works in ``project`` until the block ends (item 1276).",
+      "label": "spacr.project_layout.in_use#0",
+      "source": "Say that this process works in ``project`` until the block ends (item 1276).",
+      "source_sha256": "f1da0e76bb63127d849283e3838b2294c9e799ce4903abffc4153b09c25d89f5",
+      "translation": "블록이 끝날 때까지 이 프로세스가 ``project`` 에서 작업함을 알립니다 (항목 1276)."
+    },
+    {
+      "context": "Several processes may work in one project, each on its own microplate sample positions. Each holds a shared lock on ``measurements/.spacr-run.lock``, which ends with the process however it ends; :func:`finish` leaves ``cache/`` and the seal of the store to the last of them.",
+      "label": "spacr.project_layout.in_use#1",
+      "source": "Several processes may work in one project, each on its own wells. Each holds a shared lock on ``measurements/.spacr-run.lock``, which ends with the process however it ends; :func:`finish` leaves ``cache/`` and the seal of the store to the last of them.",
+      "source_sha256": "2d32f931c85cd539f4973d1157ded2ad0e875d900eb45af1bdae51486c21e295",
+      "translation": "한 프로젝트에서 여러 프로세스가 각자의 웰을 맡아 작업할 수 있습니다. 각 프로세스는 ``measurements/.spacr-run.lock`` 에 대한 공유 잠금을 가지며, 잠금은 프로세스가 어떻게 끝나든 함께 끝납니다. :func:`finish` 는 ``cache/`` 와 저장소의 봉인을 마지막 프로세스에 맡깁니다."
+    },
+    {
+      "context": "the project folder.",
+      "label": "spacr.project_layout.in_use#2",
+      "source": "the project folder.",
+      "source_sha256": "c4edcca7ec8015bf06eba2b31e3564bb8428ee8c4d2dfa0b5ed5c0a9457209c0",
+      "translation": "프로젝트 폴더."
+    },
+    {
+      "context": "decode the microplate sample positions again from their sequencing microscope image fields instead, and make everything that depends on the calls again, laboratory microplate tables and mitotic calls included (:func:`spacr.ops_genotypes.replace_from_tiles`, item 1276). The parameters after this one are read only then.",
+      "label": "spacr.ops_run_infra.revote_genotypes#8",
+      "source": "decode the wells again from their sequencing tiles instead, and make everything that depends on the calls again, plate tables and mitotic calls included (:func:`spacr.ops_genotypes.replace_from_tiles`, item 1276). The parameters after this one are read only then.",
+      "source_sha256": "2f2d251852c95e444245c72b614406465217efdc282e3bd5e9ba3e0b12cdcbd9",
+      "translation": "대신 웰을 시퀀싱 타일에서 다시 디코딩하고, 플레이트 테이블과 mitotic 호출을 포함해 호출에 의존하는 모든 것을 다시 만듭니다 (:func:`spacr.ops_genotypes.replace_from_tiles`, 항목 1276). 이 뒤의 파라미터는 그때만 읽힙니다."
+    },
+    {
+      "context": "``ops_read_edge_margin`` of the new decode; a vote from field caches keeps the border the caches were made with.",
+      "label": "spacr.ops_run_infra.revote_genotypes#9",
+      "source": "``ops_read_edge_margin`` of the new decode; a vote from field caches keeps the border the caches were made with.",
+      "source_sha256": "b3dd739db1ad53fc239e43162d2fda0b3215867d37592aec8e62f45f777a0449",
+      "translation": "새 디코딩의 ``ops_read_edge_margin``. 시야 캐시에서 가져온 투표는 캐시가 만들어질 때의 경계를 유지합니다."
+    },
+    {
+      "context": "in a dry run, decode this many microscope fields of view per microplate sample position with the recorded and the new settings and count what changes.",
+      "label": "spacr.ops_run_infra.revote_genotypes#10",
+      "source": "in a dry run, decode this many fields per well with the recorded and the new settings and count what changes.",
+      "source_sha256": "65bf6970aa9d6ff5e17626d0b4eaca5a9d2d10e3634ffe848ab4ad9a8ad39010",
+      "translation": "드라이 런에서 웰당 이 수만큼의 시야를 기록된 설정과 새 설정으로 디코딩하고 바뀌는 것을 셉니다."
+    },
+    {
+      "context": "``n_workers`` of the new decode; None takes the recorded.",
+      "label": "spacr.ops_run_infra.revote_genotypes#11",
+      "source": "``n_workers`` of the new decode; None takes the recorded.",
+      "source_sha256": "14883ad694671618aa52bdb35821db35da0204058c2cdf117dd15d1057aa9662",
+      "translation": "새 디코딩의 ``n_workers``. None이면 기록된 값을 사용합니다."
+    },
+    {
+      "context": "whether the new decode may use the card; None takes the recorded ``ops_gpu``.",
+      "label": "spacr.ops_run_infra.revote_genotypes#12",
+      "source": "whether the new decode may use the card; None takes the recorded ``ops_gpu``.",
+      "source_sha256": "9fff923b267d2ae1809ae89fde87b5e05c5b5f5a01d204853b1073c5bc2b1eb0",
+      "translation": "새 디코딩에 그래픽 카드를 사용할 수 있는지 여부. None이면 기록된 ``ops_gpu`` 를 사용합니다."
+    },
+    {
+      "context": "While another run works in the project (:func:`in_use`) both are left to it, since its working files are in the same ``cache/`` (item 1276).",
+      "label": "spacr.project_layout.finish#2",
+      "source": "While another run works in the project (:func:`in_use`) both are left to it, since its working files are in the same ``cache/`` (item 1276).",
+      "source_sha256": "7634dbd3f04ecab24ecfbb5ff6ce94d87bf4edb011313cbbdddc81960dbfe596",
+      "translation": "다른 실행이 프로젝트에서 작업하는 동안 (:func:`in_use`) 둘 다 그 실행에 맡깁니다. 그 작업 파일이 같은 ``cache/`` 에 있기 때문입니다 (항목 1276)."
+    },
+    {
+      "context": "a ``spacr_runs`` row (``run_id``, ``settings``) the new parts name; None keeps the run of each old part (item 1276).",
+      "label": "spacr.store.replace_key_columns#8",
+      "source": "a ``spacr_runs`` row (``run_id``, ``settings``) the new parts name; None keeps the run of each old part (item 1276).",
+      "source_sha256": "121231c4c7b496f7c0e8869d05a05131828cc86fd18ac49c2181bc21dc9dbf47",
+      "translation": "새 파트가 지정하는 ``spacr_runs`` 행 (``run_id``, ``settings``). None이면 각 기존 파트의 실행을 유지합니다 (항목 1276)."
+    },
+    {
+      "context": "waiting manifests this process wrote that are registered in the same transaction, and rolled back with it (item 1276).",
+      "label": "spacr.store.replace_key_columns#9",
+      "source": "waiting manifests this process wrote that are registered in the same transaction, and rolled back with it (item 1276).",
+      "source_sha256": "722993cbb9d73a303645d35b7cdd3b2637023193193dd5a007c345b3711adb34",
+      "translation": "이 프로세스가 작성한 대기 중 매니페스트로, 같은 트랜잭션에서 등록되고 함께 롤백됩니다 (항목 1276)."
+    },
+    {
+      "context": "called without arguments when every new part is written and checked, just before the register (item 1276).",
+      "label": "spacr.store.replace_key_columns#10",
+      "source": "called without arguments when every new part is written and checked, just before the register (item 1276).",
+      "source_sha256": "a22255ecd068f91c586eeca4cfdcf60640c477e5cac94e29a0bacaf51bb91fce",
+      "translation": "모든 새 파트가 기록되고 검사된 뒤, 등록 직전에 인수 없이 호출됩니다 (항목 1276)."
+    }
+  ],
+  "schema": 1
+}

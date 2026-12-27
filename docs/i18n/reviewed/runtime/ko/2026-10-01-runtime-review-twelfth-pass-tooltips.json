@@ -911,13 +911,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "CP_probability",
-      "source": "Cellpose cellprob_threshold used by the standalone apply/test-model submodules, where it carries this name instead of the per-object <object>_cellprob_threshold used by the Mask module. Only pixels whose predicted cell probability exceeds it join a mask, so raising it shrinks outlines and drops faint objects while lowering it grows them and recovers dim ones. Default 0.",
-      "source_sha256": "b3848ff5f13a70d05d4b0bb0edf661c198641cb2e1656f4903852ae879d9e4f7",
-      "translation": "독립 실행형 apply/test-model 하위 모듈에서 사용하는 Cellpose cellprob_threshold로, Mask 모듈이 사용하는 객체별 <object>_cellprob_threshold 대신 이 이름을 씁니다. 예측된 세포 확률이 이 값을 넘는 픽셀만 마스크에 포함되므로, 값을 높이면 윤곽이 줄고 희미한 객체가 빠지며, 낮추면 윤곽이 커지고 희미한 객체가 복구됩니다. 기본값 0."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_cellprob_threshold",
       "source": "Cellpose cellprob_threshold. Pixels whose predicted probability of belonging to an object fall below it are excluded, so raising it shrinks masks and drops faint organelles, while lowering it grows masks and recovers dim ones along with more false positives. Useful range roughly -6 to 6. Default 0.0.",
       "source_sha256": "91f4843e579b1af7bff38e9590d704394b4b6658e536cf3b38bf84f692014676",
@@ -1478,13 +1471,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "calibrate_fraction_threshold",
-      "source": "Estimate fraction_threshold from control wells instead of using the configured value. The sweep recomputes per-well fractions across candidate cutoffs and selects the cutoff with greatest imaging-sequencing agreement. The plate design must identify pure control wells independently; selecting controls by the measured fraction would be circular. Default False.",
-      "source_sha256": "7718f0b910542ddfc1b73f714c5322df8e6870efeb4cb631b3fd0122312aff97",
-      "translation": "설정된 값을 사용하는 대신 대조군 웰에서 fraction_threshold를 추정합니다. 이 스윕은 후보 기준값들에 걸쳐 웰별 분율을 다시 계산하고 이미징-시퀀싱 일치도가 가장 큰 기준값을 선택합니다. 플레이트 설계가 순수 대조군 웰을 독립적으로 식별해야 합니다. 측정된 분율로 대조군을 선택하면 순환 논리가 됩니다. 기본값 False."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "illumination_per_plate",
       "source": "Estimate one illumination field per plate rather than one for every plate together. Lamp age, a re-seated filter cube or a different objective change the field between acquisition sessions, so pooling two sessions estimates neither of them well. Default True.",
       "source_sha256": "88b2e6b4b896603a14de2f8faa7b658be51c6e96b532549076538b71de0e81b0",
@@ -1751,13 +1737,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "grayscale",
-      "source": "Force the Cellpose channel pair to [0, 0] so the network treats the input as a single combined channel, overriding the [cytoplasm, nucleus] pair otherwise inferred from model_name (cyto -> [1,0], cyto2 -> [2,1], nucleus -> [0,0]). Leave it on for single-channel inputs; switch it off only when feeding a genuine two-channel stack. Default True.",
-      "source_sha256": "d9eb27665f4bbd88f5624c23871e54d4adfa0db5eae4d200a687a60ff5fb86dc",
-      "translation": "Cellpose 채널 쌍을 [0, 0]으로 강제하여 네트워크가 입력을 단일 결합 채널로 취급하게 하며, 그렇지 않으면 model_name에서 추론되는 [cytoplasm, nucleus] 쌍(cyto -> [1,0], cyto2 -> [2,1], nucleus -> [0,0])을 덮어씁니다. 단일 채널 입력에서는 켜 두고, 실제 두 채널 스택을 입력할 때에만 끄십시오. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "seg_qc_foreground_fraction",
       "source": "Foreground coverage at or above which a field is classified as confluent. The distance-transform fusion check runs only above this threshold. Increasing it reduces computation but decreases sensitivity to fusion in moderately dense fields; decreasing it evaluates more sparse fields and increases runtime. It matches the fused_fraction used by the diameter estimator. Default 0.35.",
       "source_sha256": "97fb9d46fba4aeefbdd022e56c3c9ec369e8c3740d3c73f0ba1cf00926b4da97",
@@ -1790,13 +1769,6 @@
       "source": "Fraction of a well's vacuoles allowed in the non-power-of-two bucket before the well is flagged as unreliable. Three-, five-, or seven-parasite rosettes usually indicate segmentation or vacuole-linking errors, so lowering the threshold makes QC stricter without deleting any observations. Default 0.2.",
       "source_sha256": "17707d0f2cfd459716cfd829377b45c027cb9fd64fa774b1b93ad1abf8c86b31",
       "translation": "웰을 신뢰할 수 없다고 표시하기 전에 2의 거듭제곱이 아닌 구간에 허용되는 웰 내 액포의 비율입니다. 기생충 3, 5, 7개짜리 로제트는 보통 분할 또는 액포 연결 오류를 나타내므로, 임계값을 낮추면 관측값을 삭제하지 않고 QC가 더 엄격해집니다. 기본값 0.2."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "max_failure_rate",
-      "source": "Fraction of failed items above which the run aborts. For example, 0.2 aborts after more than 20% of items fail. The failure ledger is written to the artifact before the abort. None disables rate-based abortion; failures remain counted and reported, and incomplete artifacts are marked partial. Default None.",
-      "source_sha256": "41a3e7f1ab1500cb641885ce5a7cd44458fe3365e0e91fa322333077840c32d5",
-      "translation": "실행을 중단하는 실패 항목 비율의 기준입니다. 예를 들어 0.2이면 항목의 20%를 넘게 실패한 후 중단합니다. 실패 기록은 중단 전에 산출물에 기록됩니다. None이면 비율 기반 중단이 비활성화되며, 실패는 계속 집계 및 보고되고 불완전한 산출물은 부분 결과로 표시됩니다. 기본값 None."
     },
     {
       "table": "setting_tooltips",
@@ -2115,13 +2087,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "test_images",
-      "source": "How many plate/well/field image sets are copied into a test/ folder when test_mode is on; every channel file belonging to a chosen set is copied together. Raise it for a broader smoke test, lower it for a faster one. Forced to 1 for timelapse runs so a full sequence stays intact. Default 10.",
-      "source_sha256": "0383db608d1aa58f75143b176dbee3871da79828c820c7a51c5a28eca94c3bb8",
-      "translation": "test_mode가 켜져 있을 때 test/ 폴더로 복사하는 플레이트/웰/시야 이미지 세트 수입니다. 선택된 세트에 속한 모든 채널 파일이 함께 복사됩니다. 더 폭넓은 간단 테스트를 원하면 높이고, 더 빠른 테스트에는 낮추십시오. 타임랩스 실행에서는 전체 시퀀스가 온전하도록 1로 강제됩니다. 기본값 10."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "examples_to_plot",
       "source": "How many randomly chosen merged image stacks are rendered as segmentation-overlay previews after mask generation (in timelapse mode, per-channel panels instead). Raise it to check outlines and normalization across more fields of view, at the cost of render time and larger PDFs; 0 skips previews entirely. Default 1.",
       "source_sha256": "efaf3aefb704566a02e14ed92114a69c589a628e1c54823c568d9b110018d028",
@@ -2430,13 +2395,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "max_parasite_area",
-      "source": "Largest object area in pixels kept as a parasite. Anything bigger is several parasites merged by the mask, whose rim statistic mixes them and whose single classification then stands for all of them. None keeps everything. Default None.",
-      "source_sha256": "a0fa68b2d80d484ac717566112e7984f8cbc55a4ad57d3becf3c8a2d8b43cbc5",
-      "translation": "기생충으로 유지할 가장 큰 객체 면적(픽셀)입니다. 그보다 큰 것은 마스크가 병합한 여러 기생충이며, 그 테두리 통계량은 이들을 섞고 하나의 분류가 모두를 대표하게 됩니다. None은 모두 유지합니다. 기본값 None."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "max_displacement",
       "source": "Largest plausible centroid movement between consecutive frames, in pixels. A single-frame excursion followed by an immediate return is interpolated from neighbouring positions; other displacements above this value cause the complete track to be excluded. Increase the value for rapidly moving objects or sparsely sampled timelapses and decrease it to remove identity-switch artifacts. Default 50.0.",
       "source_sha256": "b42ffef535860561448972e7bcf5f6f2b68802412e7e5fef5b73e095cd97defb",
@@ -2462,27 +2420,6 @@
       "source": "Legacy [min, max] bounds used during recruitment analysis when cell_chann_dim is set. Despite the setting name, the current _object_filter call uses index 0 from [nucleus, pathogen, cell] and therefore filters the nucleus-channel mean intensity. Review the filtered object counts when using this setting. Default None.",
       "source_sha256": "170745060c811ea007e24df2ade4c69d7c213f8a4625eba08e8b28bca900da92",
       "translation": "cell_chann_dim이 설정될 때 동원 분석에서 사용하는 레거시 [min, max] 범위입니다. 설정 이름과 달리 현재 _object_filter 호출은 [nucleus, pathogen, cell]에서 인덱스 0을 사용하므로 핵 채널 평균 강도를 필터링합니다. 이 설정을 사용할 때는 필터링된 객체 수를 검토하십시오. 기본값 None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "delete_intermediate",
-      "source": "Legacy force-cleanup switch. True overrides keep_intermediate and keep_original_images, removing stack/, masks/, the numeric per-channel folders, and the orig/ raw backup after merged/ is built. Cleanup is already the default; enable this setting only when cleanup must override those retention settings. Deletion is skipped unless every field of view reached merged/. Default False.",
-      "source_sha256": "0200f93cc9d4b8945b87b96a7b741c2cedbadcfe5362e532f66c7395a632ff5e",
-      "translation": "레거시 강제 정리 스위치입니다. True는 keep_intermediate와 keep_original_images를 덮어써서, merged/가 만들어진 후 stack/, masks/, 숫자로 된 채널별 폴더 및 orig/ 원시 백업을 제거합니다. 정리는 이미 기본 동작이므로, 정리가 그 보존 설정들을 덮어써야 할 때만 이 설정을 활성화하십시오. 모든 시야가 merged/에 도달하지 않으면 삭제를 건너뜁니다. 기본값 False."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "merge_pathogens",
-      "source": "Legacy option that merged two touching pathogen labels into one when their shared boundary exceeded 66% of the smaller object's perimeter, so a single PV split by Cellpose counted once. The current Cellpose-SAM path ignores it - use pathogen_perimeter_fraction instead. Default True.",
-      "source_sha256": "6772beaebe03c0a737743d9e895d380eeecb213e6a225b8fe2b771616555da53",
-      "translation": "맞닿은 두 병원체 레이블의 공유 경계가 더 작은 객체 둘레의 66%를 넘으면 하나로 병합하여, Cellpose가 나눈 하나의 PV가 한 번만 세어지도록 하던 레거시 옵션입니다. 현재 Cellpose-SAM 경로는 이를 무시합니다. 대신 pathogen_perimeter_fraction을 사용하십시오. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "filter",
-      "source": "Legacy switch for the old post-Cellpose cleanup pass, which re-ran size/intensity/border filtering and logged '_after_filtration' object counts to the database. The current Cellpose-SAM segmentation path never reads it, so toggling it changes nothing; use the per-object <object>_min_area, <object>_max_area and <object>_perimeter_fraction settings instead. Default False.",
-      "source_sha256": "f6eb7aa901cce6ee78f4e10abade7929d6e4db7f7267113750e9acf25fc3a6b8",
-      "translation": "이전 Cellpose 후처리 정리 단계용 레거시 스위치로, 크기/강도/경계 필터링을 다시 실행하고 '_after_filtration' 객체 수를 데이터베이스에 기록했습니다. 현재 Cellpose-SAM 분할 경로는 이를 읽지 않으므로 바꿔도 아무 변화가 없습니다. 대신 객체별 <object>_min_area, <object>_max_area 및 <object>_perimeter_fraction 설정을 사용하십시오. 기본값 False."
     },
     {
       "table": "setting_tooltips",
@@ -2581,13 +2518,6 @@
       "source": "Maximum depth of each boosted tree. Deeper trees capture interactions between morphology and pathogen-intensity features but overfit the quartile-derived training labels; shallower trees generalise better across wells. Typical range 2-8; raise it only when the classifier cannot separate infected from uninfected. Default 3.",
       "source_sha256": "451f0906e242d7467bef1d1b5791b42047f90e54d886ddaa764fb04daeec4617",
       "translation": "각 부스팅 트리의 최대 깊이입니다. 깊은 트리는 형태와 병원체 강도 특징 간 상호작용을 포착하지만 사분위수에서 도출한 학습 레이블에 과적합하고, 얕은 트리는 웰 간 일반화가 더 좋습니다. 일반적 범위 2-8. 분류기가 감염과 비감염을 구분하지 못할 때만 높이십시오. 기본값 3."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_displacement",
-      "source": "Maximum distance in pixels an object may travel between consecutive frames when linking: trackpy's search_range, or btrack's max search radius. Too small fragments tracks, too large causes identity swaps and SubnetOversize failures. None auto-searches downward from 500 for trackpy and falls back to 100 for btrack. Default None.",
-      "source_sha256": "0b368219766ac66cb7d562f8348ff39bc6cfa06a6cbc5eb204cd3259123e4c3d",
-      "translation": "연결 시 연속 프레임 사이에 객체가 이동할 수 있는 최대 거리(픽셀)로, trackpy의 search_range 또는 btrack의 최대 탐색 반경입니다. 너무 작으면 트랙이 조각나고, 너무 크면 식별 정보가 뒤바뀌고 SubnetOversize 실패가 발생합니다. None이면 trackpy는 500부터 아래로 자동 탐색하고 btrack은 100으로 대체됩니다. 기본값 None."
     },
     {
       "table": "setting_tooltips",
@@ -2917,13 +2847,6 @@
       "source": "Non-targeting control gRNA identifiers. Their coefficients set the volcano effect-size cutoff: abs(median(control coefficients)) + threshold_multiplier × spread, with threshold_method selecting the spread estimator. A wider control distribution raises the cutoff; None disables it. Default ['000000'] names the non-cutting control gene, which spaCR resolves to all associated guides in the loaded library. Individual guide identifiers also work, with or without the organism prefix.",
       "source_sha256": "7ae3717a942308af9d7dfcf2ae0cfc09565b894cced8fa55bf2831a95dea967b",
       "translation": "비표적 대조군 gRNA 식별자입니다. 이들의 계수가 화산 플롯의 효과 크기 기준값을 정합니다: abs(median(control coefficients)) + threshold_multiplier × spread이며, threshold_method가 산포 추정기를 선택합니다. 대조군 분포가 넓을수록 기준값이 올라가며, None이면 비활성화됩니다. 기본값 ['000000']은 비절단 대조군 유전자를 가리키며, spaCR은 이를 불러온 라이브러리의 모든 연관 가이드로 해석합니다. 개별 가이드 식별자도 생물종 접두사 유무와 관계없이 사용할 수 있습니다."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_dtype",
-      "source": "NumPy data type used to write preprocessed image arrays. 'uint16' preserves the full range of a typical microscope camera; conversion to 'uint8' reduces storage by approximately 75% but permanently discards intensity resolution used by downstream measurements. Conversion of integer input to a floating-point type increases storage without preserving additional source information. Default 'uint16'.",
-      "source_sha256": "f95e5f9b412b0f02d4a3843c84ab7573c00e5c84796229147fa8c4880028afce",
-      "translation": "전처리된 이미지 배열을 기록하는 데 사용하는 NumPy 데이터 유형입니다. 'uint16'은 일반적인 현미경 카메라의 전체 범위를 보존합니다. 'uint8'로 변환하면 저장 공간이 약 75% 줄지만 후속 측정에 쓰이는 강도 해상도가 영구적으로 버려집니다. 정수 입력을 부동소수점 유형으로 변환하면 원본 정보는 더 보존되지 않으면서 저장 공간만 늘어납니다. 기본값 'uint16'."
     },
     {
       "table": "setting_tooltips",
@@ -4236,13 +4159,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "timelapse_frame_limits",
-      "source": "Slice of frame indices [start, end] kept from each batch before tracking, e.g. [0,10] to work on the first ten frames while tuning settings. The list is ignored unless it has at least two elements, which is why the shipped default [5,] has no effect. Default [5,].",
-      "source_sha256": "4e711cc329f7be0784d255b050d14fb3ce411dbb1ad794694d33f6a8f3fb3025",
-      "translation": "추적 전에 각 배치에서 유지할 프레임 인덱스 구간 [start, end]로, 예를 들어 설정을 조정하는 동안 처음 10개 프레임만 다루려면 [0,10]입니다. 요소가 두 개 이상이 아니면 목록은 무시되므로, 기본 제공 값 [5,]는 효과가 없습니다. 기본값 [5,]."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_dog_sigma_low",
       "source": "Smallest Gaussian scale searched by Difference-of-Gaussians blob detection, in pixels; it sets the lower bound on detectable spot size (radius about sigma times sqrt(2)). Raise it to suppress fine noise, lower it to catch the smallest puncta. Default 1.0. The detection cutoff itself comes from organelle_log_threshold, not from a dog-specific key.",
       "source_sha256": "e58852c47c96759af569a30c672ca70a2e54c2d3770e4a8e22f265e9a1fa85b7",
@@ -4446,13 +4362,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "parasite_table",
-      "source": "Table in measurements/measurements.db holding one row per segmented parasite. It is read directly rather than through the usual merge, because that merge collapses pathogen rows onto their host cell and would sum several parasites' stain intensities into a single row. Change it only if measure_crop wrote the parasite objects under a non-standard name. Default 'pathogen'.",
-      "source_sha256": "1636d2830be442bc6c8713c7f97e2c4d64b7542937752dfad624fef9deca1d02",
-      "translation": "분할된 기생충마다 한 행을 담은 measurements/measurements.db 파일의 테이블입니다. 일반적인 병합은 병원체 행을 숙주 세포로 축약하여 여러 기생충의 염색 강도를 한 행으로 합산하므로, 병합을 거치지 않고 직접 읽습니다. measure_crop이 기생충 객체를 비표준 이름으로 기록한 경우에만 변경하십시오. 기본값 'pathogen'."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "db_table_name",
       "source": "Table inside <src>/measurements/measurements.db that holds the pre-QC per-frame measurements. It is rewritten with if_exists='replace' on every run, a companion table with the suffix '_well_motility' holds the well summary, and the same name is read back when reuse_existing_measurements is True. Default 'timelapse_object_measurements'.",
       "source_sha256": "2cb6d0866efc24c7a64bead13ffac5060f8b0763acf6fcf2856ebff99d156bf4",
@@ -4464,13 +4373,6 @@
       "source": "Text prepended to every conversation as persistent instructions, such as the organism, plate conventions and requested answer format. Empty uses spaCR's own prompt unchanged. Default ''.",
       "source_sha256": "1cd46a7b647a1d55810f03e691a938341dfeabd383f48892ed97dd8ff2f45a6a",
       "translation": "생물종, 플레이트 규칙, 원하는 답변 형식처럼 모든 대화 앞에 영구 지침으로 붙는 텍스트입니다. 비어 있으면 spaCR 자체 프롬프트를 그대로 사용합니다. 기본값 ''."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ultrack_max_distance",
-      "source": "The largest jump in pixels Ultrack will consider when linking an object in one frame to a candidate in the next; anything further apart is never joined, so the track breaks instead. Raise it for fast-moving or sparsely sampled cells, lower it on crowded fields where a generous radius invites identity swaps. Only consulted when timelapse_mode='ultrack'. Default 25.0.",
-      "source_sha256": "2ebececd788113093dba125e4c4753f45db94979fd541525d5cc3afcad0ff29a",
-      "translation": "Ultrack이 한 프레임의 객체를 다음 프레임의 후보에 연결할 때 고려하는 최대 이동 거리(픽셀)입니다. 그보다 멀리 떨어진 것은 절대 연결되지 않으므로 트랙이 끊어집니다. 빠르게 움직이거나 드물게 샘플링된 세포에는 높이고, 넉넉한 반경이 식별 정보 뒤바뀜을 부르는 혼잡한 시야에서는 낮추십시오. timelapse_mode='ultrack'일 때만 참조됩니다. 기본값 25.0."
     },
     {
       "table": "setting_tooltips",
@@ -4695,13 +4597,6 @@
       "source": "Wells containing only the positive control, e.g. ['c2']. Accepts rows (r1), columns (c1), or individual wells (A01); the Plate button selects them from a map. Pure controls are calibration references rather than screen observations, so they are excluded from the regression. They define the positive endpoint for mixed-ratio calibration and should be identified from the plate design. Default None.",
       "source_sha256": "104891f6e1267af0782dff0d844f30948d42272b0c345c43bc33808908440b2b",
       "translation": "양성 대조군만 들어 있는 웰입니다(예: ['c2']). 행(r1), 열(c1) 또는 개별 웰(A01)을 받으며, Plate 버튼으로 맵에서 선택할 수 있습니다. 순수 대조군은 스크린 관측값이 아니라 보정 기준이므로 회귀에서 제외됩니다. 혼합 비율 보정의 양성 끝점을 정의하며 플레이트 설계로부터 식별해야 합니다. 기본값 None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "analysis_excluded_wells",
-      "source": "Wells dropped before anything is fitted: the sequencing sweep removes them from the count table before it looks for the fraction threshold, and the regression never sees them. It must name the same wells as filter_value or the threshold is fitted on wells the fit has already dropped. Regression initializes it from filter_value plus any declared control blocks (the shipped default is ['c1', 'c2', 'c3']). Set a column ('c12'), row ('r1'), well ('r1_c12'), or complete plate key.",
-      "source_sha256": "b1984d8306e301382fea271c1aafa30c59da207cb728d9b7b76f74f16e158e27",
-      "translation": "적합 전에 제외되는 웰입니다. 시퀀싱 스윕은 분율 임계값을 찾기 전에 카운트 테이블에서 이 웰을 제거하며, 회귀는 이 웰을 전혀 보지 않습니다. filter_value와 같은 웰을 지정해야 하며, 그렇지 않으면 적합이 이미 제외한 웰에서 임계값이 적합됩니다. 회귀는 이를 filter_value와 선언된 대조군 블록으로 초기화합니다(기본 제공 값은 ['c1', 'c2', 'c3']). 열('c12'), 행('r1'), 웰('r1_c12') 또는 전체 플레이트 키를 설정하십시오."
     },
     {
       "table": "setting_tooltips",

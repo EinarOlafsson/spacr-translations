@@ -813,13 +813,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "CP_probability",
-      "source": "Cellpose cellprob_threshold used by the standalone apply/test-model submodules, where it carries this name instead of the per-object <object>_cellprob_threshold used by the Mask module. Only pixels whose predicted cell probability exceeds it join a mask, so raising it shrinks outlines and drops faint objects while lowering it grows them and recovers dim ones. Default 0.",
-      "source_sha256": "b3848ff5f13a70d05d4b0bb0edf661c198641cb2e1656f4903852ae879d9e4f7",
-      "translation": "独立的应用/测试模型子模块使用的 Cellpose cellprob_threshold，在这些子模块中使用此名称，而不是 Mask 模块所用的逐对象 <object>_cellprob_threshold。只有预测细胞概率超过该值的像素才会并入掩膜，因此提高该值会缩小轮廓并丢弃微弱对象，降低该值则会扩大轮廓并找回暗淡对象。默认值 0。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_cellprob_threshold",
       "source": "Cellpose cellprob_threshold. Pixels whose predicted probability of belonging to an object fall below it are excluded, so raising it shrinks masks and drops faint organelles, while lowering it grows masks and recovers dim ones along with more false positives. Useful range roughly -6 to 6. Default 0.0.",
       "source_sha256": "91f4843e579b1af7bff38e9590d704394b4b6658e536cf3b38bf84f692014676",
@@ -1422,13 +1415,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "calibrate_fraction_threshold",
-      "source": "Estimate fraction_threshold from control wells instead of using the configured value. The sweep recomputes per-well fractions across candidate cutoffs and selects the cutoff with greatest imaging-sequencing agreement. The plate design must identify pure control wells independently; selecting controls by the measured fraction would be circular. Default False.",
-      "source_sha256": "7718f0b910542ddfc1b73f714c5322df8e6870efeb4cb631b3fd0122312aff97",
-      "translation": "根据对照孔估计 fraction_threshold，而不是使用配置的值。扫描会在候选截断值上重新计算每孔比例，并选择成像与测序一致性最高的截断值。板设计必须独立地识别纯对照孔；按测得的比例选择对照会造成循环论证。默认值 False。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "illumination_per_plate",
       "source": "Estimate one illumination field per plate rather than one for every plate together. Lamp age, a re-seated filter cube or a different objective change the field between acquisition sessions, so pooling two sessions estimates neither of them well. Default True.",
       "source_sha256": "88b2e6b4b896603a14de2f8faa7b658be51c6e96b532549076538b71de0e81b0",
@@ -1674,13 +1660,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "grayscale",
-      "source": "Force the Cellpose channel pair to [0, 0] so the network treats the input as a single combined channel, overriding the [cytoplasm, nucleus] pair otherwise inferred from model_name (cyto -> [1,0], cyto2 -> [2,1], nucleus -> [0,0]). Leave it on for single-channel inputs; switch it off only when feeding a genuine two-channel stack. Default True.",
-      "source_sha256": "d9eb27665f4bbd88f5624c23871e54d4adfa0db5eae4d200a687a60ff5fb86dc",
-      "translation": "将 Cellpose 通道对强制设为 [0, 0]，使网络将输入视为单个组合通道，从而覆盖原本根据 model_name 推断的 [细胞质, 细胞核] 通道对（cyto -> [1,0]、cyto2 -> [2,1]、nucleus -> [0,0]）。对于单通道输入请保持开启；只有在输入真正的双通道堆栈时才关闭。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "seg_qc_foreground_fraction",
       "source": "Foreground coverage at or above which a field is classified as confluent. The distance-transform fusion check runs only above this threshold. Increasing it reduces computation but decreases sensitivity to fusion in moderately dense fields; decreasing it evaluates more sparse fields and increases runtime. It matches the fused_fraction used by the diameter estimator. Default 0.35.",
       "source_sha256": "97fb9d46fba4aeefbdd022e56c3c9ec369e8c3740d3c73f0ba1cf00926b4da97",
@@ -1706,13 +1685,6 @@
       "source": "Fraction of a well's vacuoles allowed in the non-power-of-two bucket before the well is flagged as unreliable. Three-, five-, or seven-parasite rosettes usually indicate segmentation or vacuole-linking errors, so lowering the threshold makes QC stricter without deleting any observations. Default 0.2.",
       "source_sha256": "17707d0f2cfd459716cfd829377b45c027cb9fd64fa774b1b93ad1abf8c86b31",
       "translation": "在孔被标记为不可靠之前，允许落入非二的幂分组的液泡比例。由三、五或七个寄生虫组成的玫瑰花结通常表示分割或液泡连接错误，因此降低阈值会使 QC 更严格，而不会删除任何观测值。默认值 0.2。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "max_failure_rate",
-      "source": "Fraction of failed items above which the run aborts. For example, 0.2 aborts after more than 20% of items fail. The failure ledger is written to the artifact before the abort. None disables rate-based abortion; failures remain counted and reported, and incomplete artifacts are marked partial. Default None.",
-      "source_sha256": "41a3e7f1ab1500cb641885ce5a7cd44458fe3365e0e91fa322333077840c32d5",
-      "translation": "失败项目的比例超过此值时运行中止。例如，0.2 会在超过 20% 的项目失败后中止。中止之前会将失败台账写入输出文件。None 禁用基于比例的中止；失败仍会被计数和报告，不完整的输出文件会被标记为部分完成。默认值 None。"
     },
     {
       "table": "setting_tooltips",
@@ -2021,13 +1993,6 @@
       "source": "How many pixels across each cell is drawn. One number: the crop is square. Larger fills the tab with fewer cells per page; the pagination follows it. Default 200.",
       "source_sha256": "266e4546f0115eddbc026c26a0274045e1d2748d63f4b75391375c4ff363496a",
       "translation": "每个细胞绘制的边长像素数。一个数字：裁剪图为正方形。较大的值会使标签页中每页的细胞更少；分页随之调整。默认值 200。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_images",
-      "source": "How many plate/well/field image sets are copied into a test/ folder when test_mode is on; every channel file belonging to a chosen set is copied together. Raise it for a broader smoke test, lower it for a faster one. Forced to 1 for timelapse runs so a full sequence stays intact. Default 10.",
-      "source_sha256": "0383db608d1aa58f75143b176dbee3871da79828c820c7a51c5a28eca94c3bb8",
-      "translation": "开启 test_mode 时复制到 test/ 文件夹中的板/孔/视野图像集数量；所选图像集的每个通道文件会一起复制。提高该值可进行更广泛的冒烟测试，降低该值可更快完成。延时运行时强制为 1，以保持完整序列。默认值 10。"
     },
     {
       "table": "setting_tooltips",
@@ -2367,13 +2332,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "max_parasite_area",
-      "source": "Largest object area in pixels kept as a parasite. Anything bigger is several parasites merged by the mask, whose rim statistic mixes them and whose single classification then stands for all of them. None keeps everything. Default None.",
-      "source_sha256": "a0fa68b2d80d484ac717566112e7984f8cbc55a4ad57d3becf3c8a2d8b43cbc5",
-      "translation": "作为寄生虫保留的最大对象面积（像素）。更大的对象是被掩膜合并在一起的多个寄生虫，其边缘统计量混合了它们，而单一的分类结果会代表它们全部。None 保留所有对象。默认值 None。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "max_displacement",
       "source": "Largest plausible centroid movement between consecutive frames, in pixels. A single-frame excursion followed by an immediate return is interpolated from neighbouring positions; other displacements above this value cause the complete track to be excluded. Increase the value for rapidly moving objects or sparsely sampled timelapses and decrease it to remove identity-switch artifacts. Default 50.0.",
       "source_sha256": "b42ffef535860561448972e7bcf5f6f2b68802412e7e5fef5b73e095cd97defb",
@@ -2402,13 +2360,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "merge_pathogens",
-      "source": "Legacy option that merged two touching pathogen labels into one when their shared boundary exceeded 66% of the smaller object's perimeter, so a single PV split by Cellpose counted once. The current Cellpose-SAM path ignores it - use pathogen_perimeter_fraction instead. Default True.",
-      "source_sha256": "6772beaebe03c0a737743d9e895d380eeecb213e6a225b8fe2b771616555da53",
-      "translation": "旧版选项：当两个相互接触的病原体标签的共享边界超过较小对象周长的 66% 时，将其合并为一个，使被 Cellpose 拆开的单个 PV 只计数一次。当前的 Cellpose-SAM 路径会忽略它，请改用 pathogen_perimeter_fraction。默认值 True。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "plate",
       "source": "Legacy setting that is not read by the regression path. Use plateID instead; perform_regression passes plateID to process_scores and process_reads, which apply it to count and score rows lacking a plate identifier. Default None.",
       "source_sha256": "cac4b5ebfc899c9574dc5478aacdde69d5499af4e384fccd0c86ac0cb104db38",
@@ -2420,13 +2371,6 @@
       "source": "Legacy setting that is not read from a module configuration. It remains available only as a direct parameter of io.training_dataset_from_annotation and io.training_dataset_from_annotation_metadata. Define classes with the Classes editor instead: select metadata values in metadata mode, or annotation columns and values in annotation mode. Default [1, 2], with no effect in module settings.",
       "source_sha256": "eb19b7c6a9b9a9722dc9d7d85bc4aae99ed004280496fed923929a933d3f2cbe",
       "translation": "旧版设置，不会从模块配置中读取。它仅作为 io.training_dataset_from_annotation 和 io.training_dataset_from_annotation_metadata 的直接参数保留。请改用 Classes 编辑器定义类别：在元数据模式下选择元数据值，或在标注模式下选择注释列和值。默认值 [1, 2]，在模块设置中无效。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "filter",
-      "source": "Legacy switch for the old post-Cellpose cleanup pass, which re-ran size/intensity/border filtering and logged '_after_filtration' object counts to the database. The current Cellpose-SAM segmentation path never reads it, so toggling it changes nothing; use the per-object <object>_min_area, <object>_max_area and <object>_perimeter_fraction settings instead. Default False.",
-      "source_sha256": "f6eb7aa901cce6ee78f4e10abade7929d6e4db7f7267113750e9acf25fc3a6b8",
-      "translation": "旧版开关，用于旧的 Cellpose 后清理步骤，该步骤会重新执行大小/强度/边界过滤，并将 '_after_filtration' 对象计数记录到数据库中。当前的 Cellpose-SAM 分割路径从不读取它，因此切换它不会改变任何内容；请改用逐对象的 <object>_min_area、<object>_max_area 和 <object>_perimeter_fraction 设置。默认值 False。"
     },
     {
       "table": "setting_tooltips",
@@ -2532,13 +2476,6 @@
       "source": "Maximum depth of each boosted tree. Deeper trees capture interactions between morphology and pathogen-intensity features but overfit the quartile-derived training labels; shallower trees generalise better across wells. Typical range 2-8; raise it only when the classifier cannot separate infected from uninfected. Default 3.",
       "source_sha256": "451f0906e242d7467bef1d1b5791b42047f90e54d886ddaa764fb04daeec4617",
       "translation": "每棵提升树的最大深度。较深的树能捕捉形态与病原体强度特征之间的交互作用，但会过拟合由四分位数推导的训练标签；较浅的树在不同孔之间泛化得更好。典型范围 2-8；仅当分类器无法区分感染与未感染时才提高。默认值 3。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "timelapse_displacement",
-      "source": "Maximum distance in pixels an object may travel between consecutive frames when linking: trackpy's search_range, or btrack's max search radius. Too small fragments tracks, too large causes identity swaps and SubnetOversize failures. None auto-searches downward from 500 for trackpy and falls back to 100 for btrack. Default None.",
-      "source_sha256": "0b368219766ac66cb7d562f8348ff39bc6cfa06a6cbc5eb204cd3259123e4c3d",
-      "translation": "连接时对象在连续帧之间可移动的最大距离（像素）：即 trackpy 的 search_range，或 btrack 的最大搜索半径。过小会使轨迹断裂，过大会导致身份互换和 SubnetOversize 失败。None 对 trackpy 从 500 开始向下自动搜索，对 btrack 回退到 100。默认值 None。"
     },
     {
       "table": "setting_tooltips",
@@ -2882,13 +2819,6 @@
       "source": "Neighbor count for Spectral Embedding when affinity is nearest_neighbors. Ignored for rbf affinity. Default 15.",
       "source_sha256": "982e7e3a8c57d65e5b5ed98a19db683fb3f6320859cb062830c1977ead8be635",
       "translation": "当 affinity 为 nearest_neighbors 时 Spectral Embedding 使用的近邻数。rbf 亲和度时忽略。默认值 15。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_dtype",
-      "source": "NumPy data type used to write preprocessed image arrays. 'uint16' preserves the full range of a typical microscope camera; conversion to 'uint8' reduces storage by approximately 75% but permanently discards intensity resolution used by downstream measurements. Conversion of integer input to a floating-point type increases storage without preserving additional source information. Default 'uint16'.",
-      "source_sha256": "f95e5f9b412b0f02d4a3843c84ab7573c00e5c84796229147fa8c4880028afce",
-      "translation": "写入预处理图像数组所用的 NumPy 数据类型。'uint16' 保留典型显微镜相机的完整范围；转换为 'uint8' 可减少约 75% 的存储，但会永久丢弃下游测量所用的强度分辨率。将整数输入转换为浮点类型会增加存储，却不会保留任何额外的源信息。默认值 'uint16'。"
     },
     {
       "table": "setting_tooltips",
@@ -4159,13 +4089,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "timelapse_frame_limits",
-      "source": "Slice of frame indices [start, end] kept from each batch before tracking, e.g. [0,10] to work on the first ten frames while tuning settings. The list is ignored unless it has at least two elements, which is why the shipped default [5,] has no effect. Default [5,].",
-      "source_sha256": "4e711cc329f7be0784d255b050d14fb3ce411dbb1ad794694d33f6a8f3fb3025",
-      "translation": "追踪之前从每个批次中保留的帧索引切片 [start, end]，例如 [0,10] 表示在调整设置时只处理前十帧。除非列表至少有两个元素，否则会被忽略，这就是为什么随附的默认值 [5,] 不起作用。默认值 [5,]。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "organelle_dog_sigma_low",
       "source": "Smallest Gaussian scale searched by Difference-of-Gaussians blob detection, in pixels; it sets the lower bound on detectable spot size (radius about sigma times sqrt(2)). Raise it to suppress fine noise, lower it to catch the smallest puncta. Default 1.0. The detection cutoff itself comes from organelle_log_threshold, not from a dog-specific key.",
       "source_sha256": "e58852c47c96759af569a30c672ca70a2e54c2d3770e4a8e22f265e9a1fa85b7",
@@ -4390,13 +4313,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "parasite_table",
-      "source": "Table in measurements/measurements.db holding one row per segmented parasite. It is read directly rather than through the usual merge, because that merge collapses pathogen rows onto their host cell and would sum several parasites' stain intensities into a single row. Change it only if measure_crop wrote the parasite objects under a non-standard name. Default 'pathogen'.",
-      "source_sha256": "1636d2830be442bc6c8713c7f97e2c4d64b7542937752dfad624fef9deca1d02",
-      "translation": "measurements/measurements.db 中每个分割寄生虫一行的表。它被直接读取，而不是通过常规的合并读取，因为该合并会将病原体行折叠到其宿主细胞上，把多个寄生虫的染色强度加总到一行中。仅当 measure_crop 以非标准名称写入寄生虫对象时才更改。默认值 'pathogen'。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "db_table_name",
       "source": "Table inside <src>/measurements/measurements.db that holds the pre-QC per-frame measurements. It is rewritten with if_exists='replace' on every run, a companion table with the suffix '_well_motility' holds the well summary, and the same name is read back when reuse_existing_measurements is True. Default 'timelapse_object_measurements'.",
       "source_sha256": "2cb6d0866efc24c7a64bead13ffac5060f8b0763acf6fcf2856ebff99d156bf4",
@@ -4415,13 +4331,6 @@
       "source": "The metadata values selecting rows for metadata_item_2_name, in the same nested form as metadata_item_1_value. It is matched independently of item 1, so a row can belong to both groupings at once and will then be written under each. None disables the second grouping. Default None.",
       "source_sha256": "be2a1effa97e95fafe1b633b341b7980d087e7ef958c00c01d8fdd9080a216d7",
       "translation": "选择 metadata_item_2_name 所对应行的元数据值，嵌套形式与 metadata_item_1_value 相同。它与项目 1 独立匹配，因此一行可以同时属于两个分组，并会分别写入每个分组下。None 禁用第二个分组。默认值 None。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "intercept_value",
-      "source": "The number the intercept is pinned to when intercept is 'value'. The response is shifted by it and the term suppressed, so the fit is exactly y = intercept_value + terms. Read for no other intercept setting, and the panel greys it out for them. Default 0.0.",
-      "source_sha256": "9e3a527d5f64fd5bd1abc3ef96528b16e741aa8e8880ff8d155f79e69bc56c20",
-      "translation": "当 intercept 为 'value' 时截距固定为的数值。响应会按该值平移，并抑制截距项，因此拟合恰好为 y = intercept_value + terms。其他截距设置不会读取它，面板也会将其显示为灰色。默认值 0.0。"
     },
     {
       "table": "setting_tooltips",
@@ -4625,13 +4534,6 @@
       "source": "Wells containing only the positive control, e.g. ['c2']. Accepts rows (r1), columns (c1), or individual wells (A01); the Plate button selects them from a map. Pure controls are calibration references rather than screen observations, so they are excluded from the regression. They define the positive endpoint for mixed-ratio calibration and should be identified from the plate design. Default None.",
       "source_sha256": "104891f6e1267af0782dff0d844f30948d42272b0c345c43bc33808908440b2b",
       "translation": "仅含阳性对照的孔，例如 ['c2']。接受行（r1）、列（c1）或单个孔（A01）；Plate 按钮可从板图中选择它们。纯对照是校准参照而不是筛选观测，因此被排除在回归之外。它们定义混合比例校准的阳性端点，应根据板设计来确定。默认值 None。"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "analysis_excluded_wells",
-      "source": "Wells dropped before anything is fitted: the sequencing sweep removes them from the count table before it looks for the fraction threshold, and the regression never sees them. It must name the same wells as filter_value or the threshold is fitted on wells the fit has already dropped. Regression initializes it from filter_value plus any declared control blocks (the shipped default is ['c1', 'c2', 'c3']). Set a column ('c12'), row ('r1'), well ('r1_c12'), or complete plate key.",
-      "source_sha256": "b1984d8306e301382fea271c1aafa30c59da207cb728d9b7b76f74f16e158e27",
-      "translation": "在任何拟合之前删除的孔：测序扫描在寻找比例阈值之前将它们从计数表中删除，回归也永远看不到它们。它必须与 filter_value 指定相同的孔，否则阈值会在拟合已经删除的孔上进行拟合。Regression 会根据 filter_value 以及任何已声明的对照区块初始化它（随附的默认值为 ['c1', 'c2', 'c3']）。请设置列（'c12'）、行（'r1'）、孔（'r1_c12'）或完整的板键。"
     },
     {
       "table": "setting_tooltips",

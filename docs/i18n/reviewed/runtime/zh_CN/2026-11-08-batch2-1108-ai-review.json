@@ -208,13 +208,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "mask_workers_per_gpu",
-      "source": "How many mask workers share each GPU. Above 1, Make Masks segments in that many processes per GPU, so one worker loads, normalises, filters and saves while another runs Cellpose and a single GPU stays busy. Without mask_parallel the first GPU is used, with it every GPU it selects. Workers share the card under the GPU memory governor; fewer start when memory within gpu_memory_fraction, less gpu_memory_margin_gb, cannot hold about 5 GB per worker. Each plate's GPU use is printed and written to gpu_utilisation.json. Not for timelapse or t_stack runs. Default 1.",
-      "source_sha256": "4a768e8328b31f61c733a39fd0b04f381760a5cbf16719529078821054ec989f",
-      "translation": "每个 GPU 由多少个掩膜工作进程共享。大于 1 时，Make Masks 在每个 GPU 上用这么多个进程进行分割，因此一个工作进程加载、归一化、过滤和保存时，另一个运行 Cellpose，单个 GPU 得以保持忙碌。未启用 mask_parallel 时使用第一个 GPU，启用时使用它选择的每个 GPU。这些工作进程在 GPU 内存调控器的管理下共享显卡；当 gpu_memory_fraction 范围内的内存减去 gpu_memory_margin_gb 后无法为每个工作进程容纳约 5 GB 时，启动的工作进程会减少。每块板的 GPU 使用情况会被打印出来，并写入 gpu_utilisation.json。不适用于延时成像或 t_stack 运行。默认值为 1。"
-    },
-    {
-      "table": "setting_tooltips",
       "key": "nucleus_min_size",
       "source": "(Deprecated) Minimum nucleus size in pixels^2 applied during measure_crop: smaller labels are erased from the nucleus mask before any feature is measured, so they never reach the database. 0 or None disables it. Default 2000, for 40-60x; with pixel_size_um or magnification set, the default is the area of a disc one fifth of Mask's expected nucleus diameter (113 px at 20x, 30 px at 0.325 um/px). A field that loses over half its nuclei prints a warning. Prefer an 'area' row for nucleus in object_filters, which filters at segmentation time.",
       "source_sha256": "458ed43b6e1efdc705a921467ec9acaa41024a0911145ecffea08628cf031d17",

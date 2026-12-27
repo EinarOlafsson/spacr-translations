@@ -193,13 +193,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "n_workers",
-      "source_sha256": "e4d27856a4e47111e75e01e647d9646b3fd635b1c6ccf4ed83f5a9b69191c03f",
-      "source": "How many parallel workers to use. More is faster until the disk becomes the limit; each worker holds its own tiles, so this multiplies memory. Default is 26.",
-      "translation": "사용할 병렬 워커 수입니다. 디스크가 한계가 될 때까지는 많을수록 빠르며, 각 워커가 자체 타일을 보유하므로 메모리가 그만큼 곱해집니다. 기본값은 26입니다."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "remove_highly_correlated_features",
       "source_sha256": "f88aa659db1736bbf2f443731e7af20f1e919ef8e2ae24bd82901d5155ea7daf",
       "source": "In the machine-learning feature table, drop any feature whose absolute Pearson correlation with an already-kept feature exceeds 0.95, applied after the channel_of_interest filter. On, redundant measurements do not split importance scores or slow fitting; turn it off only when every original column is required. Default True. Note the UMAP path uses remove_highly_correlated instead.",
@@ -225,13 +218,6 @@
       "source_sha256": "a52b8a1b4b806bc97c7a9b757ce36251d4816e8d04d981c3d1c7475a2c2be169",
       "source": "Master switch for infection re-calling. While False the mask-based label (cell contains at least one pathogen) is used unchanged and every other infection_* setting is inert; True runs the method chosen by infection_intensity_strategy. A pathogen_channel must also be set. No default is applied anywhere, so it behaves as False until set.",
       "translation": "감염 재판정의 마스터 스위치입니다. False인 동안에는 마스크 기반 레이블(세포에 병원체가 하나 이상 있음)이 그대로 사용되며 다른 모든 infection_* 설정은 작동하지 않습니다. True이면 infection_intensity_strategy가 고른 방법을 실행합니다. pathogen_channel도 설정해야 합니다. 어디에도 기본값이 적용되지 않으므로 설정하기 전에는 False처럼 동작합니다."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "save_measurements",
-      "source_sha256": "07e890ea6cdf64b953a3da3eb5bf586ff498c8669f45aee976143eb14e4d589d",
-      "source": "Master switch for the measurement half of measure_crop: compute morphology and intensity features for every cell, nucleus, pathogen, organelle and cytoplasm object and write them to the plate's SQLite database. False produces only cropped PNGs or filtered masks -- segmentation and cropping still run, but no measurement tables are written. Default True.",
-      "translation": "measure_crop의 측정 절반의 마스터 스위치입니다. 모든 세포, 핵, 병원체, 세포소기관, 세포질 객체의 형태 및 강도 특징을 계산하여 플레이트의 SQLite 데이터베이스에 기록합니다. False이면 잘라낸 PNG 또는 필터링된 마스크만 만듭니다. 분할과 크롭은 여전히 실행되지만 측정 표는 기록되지 않습니다. 기본값 True."
     },
     {
       "table": "setting_tooltips",
@@ -316,13 +302,6 @@
       "source_sha256": "d2d4a9bc604172876380177aed7bbcaefc42be45fc63c2d8268080d67dd36845",
       "source": "Streamed crops only: which plane of the merged array is drawn in the picture's green channel. Name the plane holding the stain to be shown as green; it is a choice of source plane, not a position in the array. A crop already written to disk was coloured when it was written, so this is greyed out when crops are loaded. Default 1.",
       "translation": "스트리밍 크롭에만 해당: 병합된 배열의 어느 평면을 그림의 녹색 채널에 그릴지 정합니다. 녹색으로 보일 염색이 있는 평면을 지정하십시오. 배열 안의 위치가 아니라 소스 평면의 선택입니다. 이미 디스크에 기록된 크롭은 기록할 때 색이 입혀졌으므로 크롭을 불러올 때는 이 항목이 회색으로 표시됩니다. 기본값 1."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "batch_fields",
-      "source_sha256": "d5ff25d8f98e7dd2d0a22348d0fc38089406b312a164f3597c387bf696327b3a",
-      "source": "Streaming engine only (pipeline_style='streaming_experimental'): how many whole field stacks are loaded into RAM before one Cellpose batch is segmented. Larger values keep the GPU busier and cut the number of read passes over the plate, at a memory cost of roughly one full field stack each. Ignored by the standard 'v1' engine. Default 8.",
-      "translation": "스트리밍 엔진 전용(pipeline_style='streaming_experimental'): Cellpose 배치 하나를 분할하기 전에 RAM에 불러오는 전체 시야 스택의 수입니다. 값이 클수록 GPU가 더 바쁘고 플레이트에 대한 읽기 횟수가 줄지만, 스택마다 대략 전체 시야 하나만큼의 메모리가 듭니다. 표준 'v1' 엔진은 무시합니다. 기본값 8."
     },
     {
       "table": "setting_tooltips",
@@ -487,13 +466,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_mitotic_model",
-      "source_sha256": "a6d221aa8dfbfb1b024fdb9d530be07d86ed001ce6d33f10584e8e34b4642f13",
-      "source": "A mitotic-cell classifier trained on labelled cells with spacr.ops_mitotic.train_mitotic_classifier. When set it calls mitotic cells instead of the DNA rule of ops_mitotic_dna_z. The file can run code when it is opened, so only models that were trained locally or are trusted should be used. Default None. Alpha.",
-      "translation": "spacr.ops_mitotic.train_mitotic_classifier 로 레이블이 지정된 세포에서 훈련한 유사분열 세포 분류기입니다. 설정하면 ops_mitotic_dna_z의 DNA 규칙 대신 이 분류기가 유사분열 세포를 판정합니다. 파일은 열 때 코드를 실행할 수 있으므로 로컬에서 훈련했거나 신뢰할 수 있는 모델만 사용해야 합니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_tvn_components",
       "source_sha256": "f8f70e1e1e5b59c5b0f6897fdcf492f9ad9738c9bdc8cf9da4d7231be9d0c9cc",
       "source": "Keep only the leading control directions of TVN: a whole number keeps that many, a fraction below 1 keeps the directions holding that share of the control variance. The dropped directions are the weak ones that the whitening would blow up. Empty keeps all of them, as Brieflow does. ops_tvn_engine 'legacy' only (the 'profiles' engine keeps every direction and refuses a value). Default None. Alpha.",
@@ -543,13 +515,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_crop_size",
-      "source_sha256": "ed291346d68c189938addb5cfe5fb59391354b5c2eb314b2c06daa85969717f1",
-      "source": "Empty (the default) saves each cell's bounding box at its own size, plus crop_margin_px. A number cuts a fixed square window of that side instead, centred on the cell mask's centroid, with the pixels outside the cell set to 0; it is used only when crop_margin_px is empty, and each crop row records it. Settings saved before schema 1163 keep their 96-pixel windows. Default None. Alpha.",
-      "translation": "비어 있으면(기본값) 각 세포의 경계 상자를 자체 크기에 crop_margin_px를 더해 저장합니다. 숫자를 주면 그 변의 길이를 가진 고정 정사각형 창을 세포 마스크의 중심점에 맞추어 자르고 세포 밖 픽셀은 0으로 합니다. crop_margin_px가 비어 있을 때만 사용되며 각 크롭 행에 기록됩니다. 스키마 1163 이전에 저장된 설정은 96 픽셀 창을 유지합니다. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_cross_field_metric",
       "source_sha256": "427e398fb19c4e834d040ce577415c266b26ae8208c38dfbb64e63ab658bdaa6",
       "source": "How the copies of one cell are found: 'centroid' pairs whole copies whose nucleus centroids, in stitched coordinates, are mutual nearest neighbours within ops_cross_field_radius_px, and needs no label images; 'overlap_fraction' compares the cell masks and divides the shared pixels by the smaller mask; 'iou' divides them by the union. Default 'centroid' ('overlap_fraction' before settings schema 963). Alpha.",
@@ -589,13 +554,6 @@
       "source_sha256": "1f1850c3751ebffefcd4cceea27f2ba3d70c5e26a491d42b428a9e35ca7c035e",
       "source": "For a plate whose phenotype channels were imaged in two acquisitions, the channels the second one contributes, comma-separated (for example AF750). They are read from the second acquisition's files and moved by the registration shift; the other channels come only from the first. Do not name a channel that the first also holds in a stack: the whole stack then counts as the second acquisition. Empty: the channels only a later folder of ops_ph_acquisitions holds, if any. Default None. Alpha.",
       "translation": "표현형 채널을 두 번의 획득으로 촬영한 플레이트에서, 두 번째 획득이 제공하는 채널을 쉼표로 구분하여 나타냅니다(예: AF750). 이 채널은 두 번째 획득의 파일에서 읽어 정합 이동량만큼 옮기며, 다른 채널은 첫 번째에서만 가져옵니다. 첫 번째 획득이 스택에 함께 가진 채널은 지정하지 마십시오. 그러면 스택 전체가 두 번째 획득으로 계산됩니다. 비어 있음: ops_ph_acquisitions의 이후 폴더에만 있는 채널이 있으면 그것. 기본값 None. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_fallback",
-      "source_sha256": "ef0d3fbae3b1a707963ec23dec4fde9f859fa03c554c7b0315179ac5762ab0fb",
-      "source": "What replaces a field's shift that lies more than 12 px from the median of the well's earlier fields (once five are registered): 'well_median' uses that median; 'none' keeps the field's own shift. Default 'well_median'. Used only with ops_ph_secondary_accept 'running_median'. Alpha.",
-      "translation": "웰의 이전 시야 중앙값에서 12 px보다 멀리 있는 시야의 이동(다섯 개가 정합된 뒤)을 무엇으로 대체할지 정합니다. 'well_median'은 그 중앙값을 사용하고, 'none'은 시야 자체의 이동을 유지합니다. 기본값 'well_median'. ops_ph_secondary_accept 'running_median'에서만 사용합니다. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -816,13 +774,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_consensus_enabled",
-      "source_sha256": "fc27fe80d0dab6114179785570c4704b372309cde42389765411528d640267e5",
-      "source": "Also run guide-bootstrap consensus clustering after the cluster_sweep phase: each draw redraws every gene's guides and tunes PHATE + Leiden to the target count k; genes that keep sharing a cluster form the consensus. Default True, the stronger default: in a benchmark the single-run sweep scored 5 to 10 points lower co-clustering excess on both profile sets. Cost: on 2,640 synthetic genes a sweep with the consensus took about 2 times as long as the sweep alone (99 s vs 46 s, one thread). Files saved before schema 1160 keep False.",
-      "translation": "cluster_sweep 단계 뒤에 가이드 부트스트랩 컨센서스 클러스터링도 실행합니다. 추출마다 모든 유전자의 가이드를 다시 뽑고 PHATE + Leiden을 목표 개수 k에 맞게 조정하며, 계속 같은 클러스터에 속하는 유전자가 컨센서스를 이룹니다. 기본값 True로 더 강한 기본값입니다. 벤치마크에서 단일 실행 스윕은 두 프로파일 집합 모두에서 공동 클러스터링 초과분이 5~10 포인트 낮게 나왔습니다. 비용: 합성 유전자 2,640개에서 컨센서스를 포함한 스윕은 스윕만 할 때보다 약 2배 걸렸습니다(스레드 1개, 99초 대 46초). 스키마 1160 이전에 저장된 파일은 False를 유지합니다."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_consensus_force_genes",
       "source_sha256": "5665296e6c98615ee4e158e92f81669476ac6572ed04238dfe11224a1759be2a",
       "source": "Give every gene a cluster. False makes each gene whose mean co-clustering with its own cluster is below ops_consensus_min_stability its own singleton (unassigned). Benchmarks count unassigned genes as misses. Default True.",
@@ -1019,13 +970,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_consensus_workers",
-      "source_sha256": "c3a66269d18398b7baa834785aa9ec232bef69cf7d1ddd6dabf7a5710f27dcce",
-      "source": "Processes for the consensus bootstraps of the 'pairs' mode. The result does not depend on it; each process needs about 2 GB. Default 1.",
-      "translation": "'pairs' 모드의 컨센서스 부트스트랩에 쓰는 프로세스 수입니다. 결과는 이 값에 의존하지 않으며, 프로세스마다 약 2 GB가 필요합니다. 기본값 1."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_prefix_nearmiss_decoy_k",
       "source_sha256": "499f033c9c1cfb4ac2fcfad7fa99ecce601cc6643a4bc2a7defb646cf5e25ee2",
       "source": "How many near-miss decoy prefixes per library prefix the spacer-prefix decode adds: prefixes one base from a library prefix and from no other key. Far decoys miss read errors that land one base from a guide; near-miss decoys catch them, and their calls are reported apart (cells_decoy_nearmiss and fdr_nearmiss_pct in site_summary.csv). Needs ops_prefix_decoy_k above 0. 0 adds none. Default 0.",
@@ -1173,13 +1117,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_storage",
-      "source_sha256": "2d2eb52e8ebbc4e7a2bf3b05395f24563b0a0512e6fae6bc3585ce85bc58e553",
-      "source": "Where the OPS run keeps its tables: 'spacr_store', the run's spaCR store in measurements/, the only choice. Every OPS table goes there (geometry, phenotype, objects, reads, barcodes, merge, cell_cycle) beside the cell, nucleus and cytoplasm tables, and each cell's raw crop in a Zarr store per well, with the crop pointer on the cell table. spacr.store.open reads the store through its catalog spacr.duckdb; it also reads an older run's measurements.db. An older settings file's 'current' runs as 'spacr_store'. Default 'spacr_store'. Alpha.",
-      "translation": "OPS 실행이 표를 보관하는 위치로, 'spacr_store'(measurements/의 실행 spaCR 저장소)가 유일한 선택입니다. 모든 OPS 표(geometry, phenotype, objects, reads, barcodes, merge, cell_cycle)가 세포, 핵, 세포질 표와 함께 그곳으로 가고, 각 세포의 원시 크롭은 웰마다 Zarr 저장소에 들어가며 세포 표에 크롭 포인터가 있습니다. spacr.store.open 은 카탈로그 spacr.duckdb 파일로 저장소를 읽으며, 이전 실행의 measurements.db 파일도 읽습니다. 이전 설정 파일의 'current'는 'spacr_store'로 실행됩니다. 기본값 'spacr_store'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_voyager3_provider",
       "source_sha256": "a27c11d2bb6b1c3493e90e981f0289f29450b6aaf79f61f0affca5c2b4d6fe9c",
       "source": "The AI that answers: spacr_hosted (spaCR AI, free), or claude, codex or gemini, each run through its command-line tool and the account signed in to it. Empty uses the choice under Preferences > AI. The report names the provider and model, and says when the free provider answered with its smaller model. Default ''. Alpha.",
@@ -1198,13 +1135,6 @@
       "source_sha256": "07a6acc879a158086896fbe402e02409de3bbec2800e71a9ffba5d5b32dd7624",
       "source": "Spacer-prefix decode under ops_prefix_quality_method 'spacr' only: the number of exact reads a single-barcode cell needs to be labelled perfect rather than good. It never changes which cells are genotyped, and 'recipe_simple' (PERISCOPE's rule, no read minimum) does not use it. Default 2. Alpha.",
       "translation": "ops_prefix_quality_method 'spacr'에서만 사용하는 스페이서 접두사 디코드 설정으로, 바코드 하나의 세포가 good이 아닌 perfect로 레이블되려면 필요한 정확한 리드의 수입니다. 어떤 세포가 유전자형 판정되는지는 바꾸지 않으며, 'recipe_simple'(PERISCOPE의 규칙, 리드 최소 없음)은 이를 사용하지 않습니다. 기본값 2. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_phases",
-      "source_sha256": "6aa5c882f690650fb29cdf9ed1ffca0661c62b22ef6426c3c0cd4a6bc5d757ae",
-      "source": "Which phases a run without its own phase list runs, in the order spaCR runs them, as 'stitch,phenotype,objects,sbs_cells,decode,ph_segment,ph_measure,ph_masks,merge,aggregate'. With it, spacr-run ops runs the phenotype, merge and aggregate phases from the settings file alone, so the file reproduces the run. A phase spaCR does not know is refused before anything runs. Empty runs stitch, phenotype, objects and decode, as before. Default None. Alpha.",
-      "translation": "자체 단계 목록이 없는 실행이 spaCR이 실행하는 순서대로 실행하는 단계로, 'stitch,phenotype,objects,sbs_cells,decode,ph_segment,ph_measure,ph_masks,merge,aggregate' 형식입니다. 이것이 있으면 spacr-run ops는 설정 파일만으로 phenotype, merge, aggregate 단계를 실행하므로 파일이 실행을 재현합니다. spaCR이 모르는 단계는 아무것도 실행되기 전에 거부됩니다. 비어 있으면 이전처럼 stitch, phenotype, objects, decode를 실행합니다. 기본값 None. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -1296,20 +1226,6 @@
       "source_sha256": "0b1d450acf56de19ae40b2a79eee330acb288993eeb910ebe4a521c0c92dd1b0",
       "source": "Format for phenotype masks and merged field images. ome-zarr keeps the images of each field and its masks (labels nucleus, cell, ...) in the fov.ome.zarr of the run, laid out as Make Masks lays out its fields; npz keeps the legacy files. Saved settings from before schema 949 retain npz. Default ome-zarr. Alpha.",
       "translation": "표현형 마스크와 병합된 시야 이미지의 형식입니다. ome-zarr는 각 시야의 이미지와 마스크(레이블 nucleus, cell, ...)를 Make Masks가 시야를 배치하는 방식 그대로 실행의 fov.ome.zarr 에 보관하며, npz는 기존 파일을 유지합니다. 스키마 949 이전에 저장된 설정은 npz를 유지합니다. 기본값 ome-zarr. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "crop_image_format",
-      "source_sha256": "cde505e55b5c096421342625312d883cfffc00d7f26fe7c781c704f00c81ecbf",
-      "source": "The format Measure writes object crops in. 'ome-zarr' keeps each object's bounding box plus crop_margin_px at full bit depth, with every channel, every object class's labels cut to the same box and the object's ID: in crop.ome.zarr when save_png is on, streamed from fov.ome.zarr when it is off. The crop index is the spacr store table crop_index (mirrored to measurements.db table ssCell_Crops for Annotate). Intensities are not stretched. 'png' writes the legacy PNG folders. Default 'ome-zarr'; older saved settings keep their recorded format. Alpha.",
-      "translation": "Measure가 객체 크롭을 기록하는 형식입니다. 'ome-zarr'는 각 객체의 경계 상자와 crop_margin_px를 전체 비트 깊이로 보관하며, 모든 채널, 같은 상자로 잘린 모든 객체 클래스의 레이블, 객체 ID를 포함합니다. save_png가 켜져 있으면 crop.ome.zarr 에, 꺼져 있으면 fov.ome.zarr 에서 스트리밍됩니다. 크롭 색인은 spacr 저장소 표 crop_index입니다(Annotate용으로 measurements.db 표 ssCell_Crops에 미러링됨). 강도는 늘리지 않습니다. 'png'는 기존 PNG 폴더를 기록합니다. 기본값 'ome-zarr'. 이전에 저장된 설정은 기록된 형식을 유지합니다. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "crop_margin_px",
-      "source_sha256": "c6b8f9a765d78e3bd02dee9febb24708d59acc17e46ac2523027b251ed56c8ac",
-      "source": "Pixels kept around each object's bounding box in saved crops, clipped at the image edge. Default 0: the crop is the object's bounding box at its own size. In OPS, a number cuts each ph_crops crop the same way, and ops_crop_size is then not used; empty with ops_crop_size set cuts the fixed ops_crop_size window instead (an opt-in, recorded on each crop row). OPS settings saved before schema 1163 keep empty and their 96-pixel windows. Alpha.",
-      "translation": "저장된 크롭에서 각 객체의 경계 상자 주위에 유지하는 픽셀 수로, 이미지 가장자리에서 잘립니다. 기본값 0: 크롭은 객체 자체 크기의 경계 상자입니다. OPS에서는 숫자를 주면 각 ph_crops 크롭을 같은 방식으로 자르며 ops_crop_size는 사용되지 않습니다. ops_crop_size가 설정된 상태로 비어 있으면 고정된 ops_crop_size 창으로 자릅니다(선택 사항이며 각 크롭 행에 기록됨). 스키마 1163 이전에 저장된 OPS 설정은 비어 있음과 96 픽셀 창을 유지합니다. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -1418,13 +1334,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops.ops_cluster_search_enabled",
-      "source_sha256": "c36ed73723897432deb28ada2a4279e8d3a9f97cd9fee7717397be30ed3a10b2",
-      "source": "Cluster search enabled",
-      "translation": "클러스터 검색 사용"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops.ops_cluster_search_f1_keep",
       "source_sha256": "eea9acad8f040e25af332109b182b3e79a42ba1d8b76fd36d6bfcd1c591d060a",
       "source": "Cluster search f1 keep",
@@ -1506,13 +1415,6 @@
       "source_sha256": "3e9f46ad576e5687dfa7b05b43309e106854e7dba2d8f982977183baa9cd0428",
       "source": "Cluster search whiten epsilon",
       "translation": "클러스터 검색 백색화 엡실론"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops.ops_cluster_search_workers",
-      "source_sha256": "8ffc9c26ef435689b21c5c0b8e9f19cbe45b745a21b8bcf27089b83c1b506a3d",
-      "source": "Cluster search workers",
-      "translation": "클러스터 검색 워커"
     },
     {
       "table": "setting_labels",
@@ -1660,13 +1562,6 @@
       "source_sha256": "da2c226328d0ce9eb5e6e525cf4da74599160733e7570d1ec1254adc92cbe5c0",
       "source": "Err split",
       "translation": "분할 오류"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops.ops_etest_workers",
-      "source_sha256": "ea29904db659e03b969ff60a811206669322b5bc65a7b0fc0bfc8123e204834f",
-      "source": "Etest workers",
-      "translation": "Etest 워커"
     },
     {
       "table": "setting_labels",
@@ -2013,13 +1908,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops.ops_ph_secondary_accept",
-      "source_sha256": "d6b2d5f67e945f8d3508cd45171edd3b74b89c80dbbef45c734ce1d1fa62f716",
-      "source": "Ph secondary accept",
-      "translation": "표현형 두 번째 수락"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops.ops_ph_secondary_min_ncc",
       "source_sha256": "560cb2ec18107b08edc65d9fb0d34b7f8115465ff239138c632a8fd72ee876bb",
       "source": "Ph secondary min ncc",
@@ -2059,13 +1947,6 @@
       "source_sha256": "1db583222ef3d44fd26e369ed7c442580688f5d205b319f4d3b56af7dcb2985b",
       "source": "Ph shared cell split",
       "translation": "표현형 공유 세포 분할"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops.ops_ph_shared_cell_split_cellprob",
-      "source_sha256": "a6d7027909ca6f2f798d27245ca793031e87411502128c10583bfdff466ab484",
-      "source": "Ph shared cell split cellprob",
-      "translation": "표현형 공유 세포 분할 세포 확률"
     },
     {
       "table": "setting_labels",
@@ -2412,13 +2293,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops.ops_sbs_keep_raw",
-      "source_sha256": "3f46bce9ee2b67e67e7cc44fa9aba5cf5086f8d04bd92e381f6e62a65b61c19b",
-      "source": "Sbs keep raw",
-      "translation": "SBS 유지 원시"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops.ops_sbs_store_pixels",
       "source_sha256": "9e7c95c782b06fa46391004fe30a16af0e96b1ce58bb680353ba3e4e8cf85afc",
       "source": "Sbs store pixels",
@@ -2727,13 +2601,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops_cluster_search_enabled",
-      "source_sha256": "ef7357f49e9b0a432fd59bc343ca4e3208367fba3cfc1c5bcafb798d98b2e84e",
-      "source": "Ops cluster search enabled",
-      "translation": "OPS 클러스터 검색 사용"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops_cluster_search_f1_keep",
       "source_sha256": "dc62788116cb55da3f84a86b3bf566fef8de95268367fb310860150d0c11db29",
       "source": "Ops cluster search f1 keep",
@@ -2815,13 +2682,6 @@
       "source_sha256": "6ec6410afe07fbd78e9b85d1c6e32d833bc56dc5e46e8700765e73b77d820a02",
       "source": "Ops cluster search whiten epsilon",
       "translation": "OPS 클러스터 검색 백색화 엡실론"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops_cluster_search_workers",
-      "source_sha256": "68ab5034899995362f431318086ab685189bdcd39c7ff9a694f816140e38ec2b",
-      "source": "Ops cluster search workers",
-      "translation": "OPS 클러스터 검색 워커"
     },
     {
       "table": "setting_labels",
@@ -2969,13 +2829,6 @@
       "source_sha256": "55d5471cb51342ddb70b196e1de24e045dbe7bd534760210edcb67a65e7bb59b",
       "source": "Ops err split",
       "translation": "OPS 오류 분할"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops_etest_workers",
-      "source_sha256": "570141a2d375426102b53ae9018d6d83a7e58cbc9621acdd732920c1350d31b7",
-      "source": "Ops etest workers",
-      "translation": "OPS Etest 워커"
     },
     {
       "table": "setting_labels",
@@ -3322,13 +3175,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops_ph_secondary_accept",
-      "source_sha256": "57777ee73f3516e272faac2e54e0f6efcc019d13f1bb1ff2f43da9f5a0b1d659",
-      "source": "Ops ph secondary accept",
-      "translation": "OPS 표현형 두 번째 수락"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops_ph_secondary_min_ncc",
       "source_sha256": "3c17148693ec21db07f6cf5d55ba34d1525c24e522a580aa1cb1f69c1b07f636",
       "source": "Ops ph secondary min ncc",
@@ -3368,13 +3214,6 @@
       "source_sha256": "5a68834fe7955251ffbb4807729df64bd3ab6444b88823365593086b3c84f469",
       "source": "Ops ph shared cell split",
       "translation": "OPS 표현형 공유 세포 분할"
-    },
-    {
-      "table": "setting_labels",
-      "key": "ops_ph_shared_cell_split_cellprob",
-      "source_sha256": "b10c6d5b2532b130be4495b298d5680146955c754988740b79dc71f819c86644",
-      "source": "Ops ph shared cell split cellprob",
-      "translation": "OPS 표현형 공유 세포 분할 세포 확률"
     },
     {
       "table": "setting_labels",
@@ -3721,13 +3560,6 @@
     },
     {
       "table": "setting_labels",
-      "key": "ops_sbs_keep_raw",
-      "source_sha256": "e836b5d82bcd73e8015ca0ac21e493582e2cc654c30737dbf4746afef2f3d6b4",
-      "source": "Ops sbs keep raw",
-      "translation": "OPS SBS 유지 원시"
-    },
-    {
-      "table": "setting_labels",
       "key": "ops_sbs_store_pixels",
       "source_sha256": "da924213c7a657c5e18ff77771b088e4fb6b55a467012ed6ff9ca2cc2676c805",
       "source": "Ops sbs store pixels",
@@ -4050,13 +3882,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_cluster_search_enabled",
-      "source_sha256": "96dadfcfd9f0a0524b2353a67b1ee2145037040e6a49297b9aed3be402b818d4",
-      "source": "Also run the cluster search after the cluster_sweep phase (the cluster_search phase runs it on its own). It clusters the gene profiles many ways (Louvain, Leiden, Leiden CPM, Infomap, HDBSCAN, Leiden on the PHATE graph, nested SBM), draws many 2-D maps (PHATE, UMAP, densMAP, PaCMAP, TriMap, MDE), scores each on known biology (known pairs, complexes, pathways, compartments) and picks the best clustering and map automatically; hyperparameter_grid.csv lists every set. Default False. Alpha.",
-      "translation": "cluster_sweep 단계 뒤에 클러스터 검색도 실행합니다(cluster_search 단계는 이것만 단독으로 실행합니다). 유전자 프로파일을 여러 방식(Louvain, Leiden, Leiden CPM, Infomap, HDBSCAN, PHATE 그래프 위의 Leiden, 중첩 SBM)으로 클러스터링하고, 2차원 맵(PHATE, UMAP, densMAP, PaCMAP, TriMap, MDE)을 여러 개 그리며, 각각을 알려진 생물학(알려진 쌍, 복합체, 경로, 구획)으로 점수화하여 최선의 클러스터링과 맵을 자동으로 고릅니다. hyperparameter_grid.csv 파일에 모든 집합이 나열됩니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_cluster_search_f1_keep",
       "source_sha256": "44ad75a877cd9e6d0de824a2aecdaa8417d296f1710093294309cb3dcebb3336",
       "source": "Guard: a set whose development F1 is below this share of the default set's cannot be chosen. Default 0.97. Alpha.",
@@ -4113,13 +3938,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_cluster_search_references",
-      "source_sha256": "6b3505a096722f9057b84cc6dc4681d26ad1012eb5b557849c738c678209eca7",
-      "source": "The known-biology references the sets are scored on, by the names of ops_reference (CORUM, KEGG, STRING>=0.7, ...), read from ops_cluster_reference_dir. Half of each is used to choose, the other half is only reported. Default ['CORUM', 'STRING>=0.7', 'KEGG']. Alpha.",
-      "translation": "집합을 점수화하는 알려진 생물학 참조로, ops_reference(CORUM, KEGG, STRING>=0.7, ...)의 이름으로 지정하며 ops_cluster_reference_dir에서 읽습니다. 각 참조의 절반은 선택에 쓰고 나머지 절반은 보고에만 씁니다. 기본값 ['CORUM', 'STRING>=0.7', 'KEGG']. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_cluster_search_resolutions",
       "source_sha256": "0d200b0115272ef5a6e08e9dec399146d487afcd6b9f9bf82a083e4d7e811070",
       "source": "The resolutions tried per method, {method: [values]}. Empty uses the built-in grid (Leiden 0.5 to 16, Leiden CPM 0.005 to 0.2, Louvain 1 to 8, Infomap Markov time 0.5 to 2). Default None. Alpha.",
@@ -4138,13 +3956,6 @@
       "source_sha256": "8956f789b4942b257a938d42cfc3fe73e820cc8ee6a536ac67f8214b5d44cfb3",
       "source": "Added to the control variances when the gene profiles are whitened for the search; 0 is Brieflow. 'auto' tries 0, 0.3, 1, 3 and 10 with 4 component caps and keeps the least regularised one that finds known partners (CORUM, STRING) on the development genes as well as the best does; the choice is saved in chosen.json and whitening_grid.csv. Not the cell-level ops_tvn_whiten_epsilon. Default 'auto' since settings schema 1006 (item 1141b); files stamped before keep 0.0. Alpha.",
       "translation": "검색을 위해 유전자 프로파일을 백색화할 때 대조군 분산에 더하는 값이며, 0은 Brieflow와 같습니다. 'auto'는 4개의 성분 상한과 함께 0, 0.3, 1, 3, 10을 시도하여 개발용 유전자에서 알려진 파트너(CORUM, STRING)를 최선만큼 찾는 가장 정규화가 약한 것을 유지하고, 선택은 chosen.json 파일과 whitening_grid.csv 파일에 저장됩니다. 세포 수준의 ops_tvn_whiten_epsilon이 아닙니다. 설정 스키마 1006(항목 1141b)부터 기본값 'auto'이며, 그 이전에 기록된 파일은 0.0을 유지합니다. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_cluster_search_workers",
-      "source_sha256": "e274ad0204108accc3ff9579f4c884e7a20d1b2453eb5ccd376c937149f46830",
-      "source": "Processes the cluster search runs in parallel, each limited to one BLAS thread. More workers finish sooner and use more memory. Default 4. Alpha.",
-      "translation": "클러스터 검색이 병렬로 실행하는 프로세스 수이며, 각각 BLAS 스레드 하나로 제한됩니다. 워커가 많을수록 빨리 끝나고 메모리를 더 씁니다. 기본값 4. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -4299,13 +4110,6 @@
       "source_sha256": "c3a93b000f21b381c93aae4865f262e5a953a95d9c7da6d281cb68d597d73a1a",
       "source": "Auto-genotyping measures and caps the split-read disagreement (needs tile overlaps; absent on the spacer-prefix path). Default True. Alpha.",
       "translation": "자동 유전자형 판정은 분할 리드 불일치를 측정하고 상한을 둡니다(타일 겹침이 필요하며, 스페이서 접두사 경로에는 없음). 기본값 True. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_etest_workers",
-      "source_sha256": "da707d5bb0fa5f51bc6e1e9ca9841b9a3eb099058a9435347a16a4febf72faec",
-      "source": "Threads that score the genes of the E-test at once. 0 picks the number from the cores and the BLAS threads, at most 4, as before; the scores are the same for any number. Default 0. Alpha.",
-      "translation": "E-test의 유전자를 한꺼번에 점수화하는 스레드의 수입니다. 0이면 코어와 BLAS 스레드에서 이전처럼 최대 4개로 정하며, 점수는 숫자에 관계없이 같습니다. 기본값 0. 알파."
     },
     {
       "table": "setting_tooltips",
@@ -4533,13 +4337,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_ph_register_files",
-      "source_sha256": "8821d73891626d94bbbfa9fad8c627dbf77feb74d9f5d858e1526436ee195dae",
-      "source": "'ncc' registers every phenotype file of a field to the file holding ops_ph_register_target: each other file by its source channel, one transform per file, kept per field when the NCC passes, else the per-well model's. Results are in the table ops_phenotype_registration; a well that fails the registration QC stops the run. 'none' stacks the files of one acquisition as acquired (schema 1164). Default 'ncc'; settings saved before schema 1165 keep 'none'. Item 1212. Alpha.",
-      "translation": "'ncc'는 한 시야의 모든 표현형 파일을 ops_ph_register_target을 담은 파일에 정합합니다. 나머지 파일은 각각의 소스 채널로, 파일당 하나의 변환을 사용하며, NCC를 통과하면 시야별로 유지하고 그렇지 않으면 웰별 모델의 변환을 사용합니다. 결과는 ops_phenotype_registration 표에 기록되며, 정합 QC에 실패한 웰이 있으면 실행이 중단됩니다. 'none'은 한 획득의 파일을 획득된 그대로 쌓습니다(스키마 1164). 기본값 'ncc'. 스키마 1165 이전에 저장된 설정은 'none'을 유지합니다. 항목 1212. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_register_linear",
       "source_sha256": "714a9910b3721a9da71abcdfddd0ba26ee2313fdd5614b0d04888f0203388c15",
       "source": "Where the rotation and scale of a second acquisition come from. 'field': measured inside its fields, from the shifts of the four field corners, pooled over the well. They are applied only when enough fields have them and the halves of the well agree; otherwise the report gives the reason and the corner error left. 'stage': taken from how the shift changes with field position, and not applied when over 5 % of the fields lie more than 3 px from that model. Files of one acquisition always use 'stage'. Default 'field'; settings saved before schema 1181 keep 'stage'. Item 1219. Alpha.",
@@ -4631,20 +4428,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_ph_secondary_accept",
-      "source_sha256": "bf9f5b87055ce6ee078867c994eb91a18a7f863300d41faa643e74093dc87252",
-      "source": "'ncc' keeps a field's own second-acquisition shift when the normalised cross-correlation at that shift reaches ops_ph_secondary_min_ncc; other fields take the shift of a per-well affine model fitted to the kept ones. A pair of two different stains, or a well with too few kept fields or a large model residual, stops the run. 'running_median' is the rule of schema 1163 (ops_ph_secondary_fallback). Default 'ncc'; settings saved before schema 1164 keep 'running_median'. Item 1212. Alpha.",
-      "translation": "'ncc'는 해당 이동에서의 정규화 상호상관이 ops_ph_secondary_min_ncc에 이르면 시야 자체의 두 번째 획득 이동을 유지하며, 그렇지 않은 시야는 유지된 시야에 맞춘 웰별 아핀 모델의 이동을 따릅니다. 서로 다른 두 염색의 쌍이거나, 유지된 시야가 너무 적거나, 모델 잔차가 큰 웰이 있으면 실행이 중단됩니다. 'running_median'은 스키마 1163의 규칙(ops_ph_secondary_fallback)입니다. 기본값 'ncc'. 스키마 1164 이전에 저장된 설정은 'running_median'을 유지합니다. 항목 1212. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_secondary_min_ncc",
-      "source_sha256": "ea33da5ff308e8695c811f25befb1fbd2e4a81a3f32973e79f744aae13f2dbb3",
-      "source": "Smallest normalised cross-correlation, from 0 to 1, of the registration pair at a field's own shift for that shift to be kept under ops_ph_secondary_accept 'ncc'. On Funk plate B correct shifts give 0.96 to 0.99 and wrong ones 0.23 or less. Default 0.8. Also the threshold of one-stain file pairs under ops_ph_register_files 'ncc'. Alpha.",
-      "translation": "ops_ph_secondary_accept 'ncc'에서 시야 자체의 이동이 유지되려면 그 이동에서 정합 쌍이 가져야 하는 정규화 상호상관의 최솟값(0에서 1)입니다. Funk 플레이트 B에서 올바른 이동은 0.96에서 0.99, 잘못된 이동은 0.23 이하였습니다. 기본값 0.8. ops_ph_register_files 'ncc'에서 염색 하나의 파일 쌍에 대한 임계값이기도 합니다. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_secondary_warp",
       "source_sha256": "7ae36e9da147aded237783fdabc01f3eb1c4c02dc93d30ce99d1310cb9bd31d6",
       "source": "How a phenotype file's transform in ops_phenotype_registration is applied when its channels are read. 'affine' resamples the file with the stored translation and linear part (rotation and scale across the field), at ops_ph_secondary_warp_order, after its flat-field correction in its own frame; output pixels that sample outside the file are 0 and lower the per-cell secondary_coverage. 'translation' applies the translation only, rounded to whole pixels, as stamps before schema 1166 do. Stored images are not changed. Default 'affine'. Item 1212. Alpha.",
@@ -4673,38 +4456,10 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_ph_shared_cell_split",
-      "source_sha256": "0382d50cd700e5653e54e66005ce08c85c401298e261df3565180d3587de2ccb",
-      "source": "'watershed' splits a cell holding two or more nuclei of at least ops_ph_shared_cell_split_min_nucleus_px pixels between them (a watershed seeded by those nuclei), so each gets its own cell. 'evidence' keeps a cut only between distinct nuclei: a nucleus-stain valley between them, centroids at least the field median nuclear diameter apart, and a cut crossing no nucleus; otherwise the cell stays whole (binucleate_or_lobed_kept) and the pairing record lists each cut's values. Other cells are not changed. Default 'off'. Alpha.",
-      "translation": "'watershed'는 크기가 ops_ph_shared_cell_split_min_nucleus_px 픽셀 이상인 핵이 둘 이상 들어 있는 세포를 핵들 사이에서 나누어(이 핵들을 시드로 한 watershed) 각 핵이 자기 세포를 갖게 합니다. 'evidence'는 서로 다른 핵 사이에서만 절단을 유지합니다. 즉 둘 사이에 핵 염색 골짜기가 있고, 중심점이 시야 핵 지름 중앙값 이상 떨어져 있으며, 절단선이 어떤 핵도 가로지르지 않는 경우이고, 그렇지 않으면 세포는 그대로 유지되며(binucleate_or_lobed_kept) 짝짓기 기록에 각 절단의 값이 나열됩니다. 다른 세포는 바뀌지 않습니다. 기본값 'off'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_shared_cell_split_cellprob",
-      "source_sha256": "1c69479647ddf5ad99d7d74d0ab8ae7fbe4f9756f2b795618d164dce03479aab",
-      "source": "Also ask the cell model: with ops_ph_shared_cell_split 'evidence', keep the cell model's cell probability map of each field in memory and keep a cut only where that probability dips at least 1 logit below the cell's median along the cut, besides the nucleus-stain tests. Nothing is written to disk. A field paired again from stored masks has no map and uses the nucleus stain only. Only read when ops_ph_shared_cell_split is 'evidence'. Default False. Alpha.",
-      "translation": "세포 모델에도 물어봅니다. ops_ph_shared_cell_split이 'evidence'이면 각 시야에 대한 세포 모델의 세포 확률 맵을 메모리에 두고, 핵 염색 검사 외에 절단선을 따라 그 확률이 세포 중앙값보다 1 로짓 이상 낮아지는 곳에서만 절단을 유지합니다. 디스크에는 아무것도 기록하지 않습니다. 저장된 마스크로 다시 짝지은 시야에는 맵이 없으므로 핵 염색만 사용합니다. ops_ph_shared_cell_split이 'evidence'일 때만 읽습니다. 기본값 False. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_ph_shared_cell_split_min_nucleus_px",
-      "source_sha256": "c01e0b323f767f178d84079392148633cc0f11e65283ff7fc050bcd768a8b687",
-      "source": "Smaller nuclei stay in the cell without a part of their own: the fewest pixels a nucleus needs for ops_ph_shared_cell_split to give it its own cell. Smaller ones are probably fragments and are listed in the pairing record as below_min_nucleus_px. Only read when ops_ph_shared_cell_split is 'watershed' or 'evidence'. Default 200. Alpha.",
-      "translation": "더 작은 핵은 자기 몫 없이 세포에 남습니다. ops_ph_shared_cell_split이 핵에 자기 세포를 주려면 그 핵이 필요로 하는 최소 픽셀 수입니다. 더 작은 것은 조각일 가능성이 높으며 짝짓기 기록에 below_min_nucleus_px로 나열됩니다. ops_ph_shared_cell_split이 'watershed' 또는 'evidence'일 때만 읽습니다. 기본값 200. 알파."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_ph_spanning_merge",
       "source_sha256": "36eaa41b9d89edee175e4471fcba2492bd24eb0947c66c30bc82cc137de38881",
       "source": "How a nucleus that lies in several cells is paired. 'best_parent': each nucleus goes to the cell it overlaps most; no cell is fused. 'merge': the old behaviour of schemas 959 to 975, kept to replay them: it fuses cells, even cells that hold their own nuclei, and erases the nucleus in the others at 90 percent. 'merge_safe': never fuses cells with their own nucleus, merges only pieces without one, and counts the 90 percent over in-cell pixels. Default 'best_parent'. Alpha.",
       "translation": "여러 세포에 걸쳐 있는 핵을 어떻게 짝짓는지 정합니다. 'best_parent': 각 핵은 가장 많이 겹치는 세포에 귀속되며 세포는 융합되지 않습니다. 'merge': 스키마 959부터 975까지의 이전 동작으로, 재생을 위해 유지됩니다. 자체 핵을 가진 세포도 융합하고 다른 세포 안의 핵은 90퍼센트에서 지웁니다. 'merge_safe': 자체 핵을 가진 세포는 융합하지 않고 핵이 없는 조각만 병합하며, 90퍼센트는 세포 안 픽셀 기준으로 계산합니다. 기본값 'best_parent'. 알파."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_pixel_footprint",
-      "source_sha256": "44a7fc96cc395185d3d65c57bab2736a330460b185b880ffa0cca8b07ef11313",
-      "source": "Under ops_pixel_ownership 'read_rule' or 'read_reach', how far beyond a nucleus boundary, in pixels, a fallback pixel may lie and still vote for it; reads keep ops_footprint. Empty uses ops_footprint, as settings files saved before schema 981 do. Not read under 'nearest_nucleus'. Default 5.",
-      "translation": "ops_pixel_ownership 'read_rule' 또는 'read_reach'에서 대체 픽셀이 핵 경계로부터 얼마나 멀리(픽셀) 있어도 그 핵에 투표할 수 있는지 정하며, 리드는 ops_footprint를 유지합니다. 비어 있으면 스키마 981 이전 설정 파일처럼 ops_footprint를 사용합니다. 'nearest_nucleus'에서는 읽지 않습니다. 기본값 5."
     },
     {
       "table": "setting_tooltips",
@@ -5023,27 +4778,6 @@
     },
     {
       "table": "setting_tooltips",
-      "key": "ops_sbs_cellpose_diameter",
-      "source_sha256": "3dfc1c9d7de25113e17a740d42d5f16185f941cff2b35d748c4b62df7b4e56e6",
-      "source": "An expected nucleus diameter for the sequencing nuclei, in pixels of the full-resolution cycle DAPI, used for the stitched wells and the live spot preview. Off by default: on a whole well it adds only 0.2 % objects, mostly bright specks, and 9, 11 and 13 pixels give the same result. A set cellpose_diameter wins. None segments at native scale and resizes nothing. Files saved at schema 973 to 979 keep 11.0. Default None.",
-      "translation": "전체 해상도 사이클 DAPI의 픽셀 단위로 나타낸 시퀀싱 핵의 예상 지름으로, 이어 붙인 웰과 실시간 스팟 미리보기에 사용합니다. 기본적으로 꺼져 있습니다. 웰 전체에서는 객체가 0.2 % 늘 뿐이며 대부분 밝은 반점이고, 9, 11, 13 픽셀은 같은 결과를 줍니다. cellpose_diameter가 설정되어 있으면 그 값이 우선합니다. None이면 원래 스케일에서 분할하고 크기를 바꾸지 않습니다. 스키마 973부터 979까지 저장된 파일은 11.0을 유지합니다. 기본값 None."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_sbs_keep_raw",
-      "source_sha256": "c7427601d02494c4dc6347a4ba9a245720d8e964b65d904879731c7008597633",
-      "source": "Keep the SBS tiles after their planes are stored and checked. Off deletes the tiles of each field after the well is decoded, once the field is stored; a later decode then needs them back. Default True.",
-      "translation": "평면이 저장되고 검사된 뒤에도 SBS 타일을 유지합니다. 끄면 웰이 디코드된 뒤 시야가 저장되는 대로 각 시야의 타일을 삭제하며, 이후 디코드에는 타일을 다시 가져와야 합니다. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "ops_sbs_store_pixels",
-      "source_sha256": "ca59a50093593638a5eb84a22f1649fe0419bf5808910d30723e0cc7f63e7f25",
-      "source": "Write every SBS cycle and channel plane of each field into the SBS image store (sbs/fov.ome.zarr, or images/sbs.ome.zarr in the v2 layout), exactly as the tiles hold it, beside the SBS masks. Default True.",
-      "translation": "각 시야의 모든 SBS 사이클과 채널 평면을 타일이 담고 있는 그대로 SBS 마스크 옆의 SBS 이미지 저장소(sbs/fov.ome.zarr, v2 레이아웃에서는 images/sbs.ome.zarr)에 기록합니다. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
       "key": "ops_stitch_subpixel",
       "source_sha256": "3be691feb75f5299e0dd92c8e24762ac5a9b38cd4e02b7aa5ab9395bf268cc5c",
       "source": "Place the sequencing tiles from each tile pair's overlap, measured to a fraction of a pixel. The shift with the highest correlation of the overlapping pixels, within 2 px of the whole-pixel phase correlation, goes into the solve. On four seams of Funk et al. 2022 well A1 the measured seam residual fell from a median of 1.12 px to 0.05 px. False uses the whole-pixel shift, as settings files stamped before schema 1172 do. Default True. Item 1214.",
@@ -5118,13 +4852,6 @@
       "source_sha256": "122b6efce5ae46c540da8770e9769d3b54860e8330f7a8c5b5de4159fc1d23ec",
       "source": "Whether an object whose size equals a size bound is kept. True keeps an object of exactly the minimum or maximum size, the rule Measure and the Make Masks window use; False drops it (min < size < max), the rule the legacy post-Cellpose size filter and the plot filter used before schema 961. Settings saved before schema 961 retain False to reproduce their masks. Default True.",
       "translation": "크기가 크기 한계와 같은 객체를 유지할지 정합니다. True는 정확히 최소 또는 최대 크기인 객체를 유지하며, Measure와 Make Masks 창이 쓰는 규칙입니다. False는 이를 제외하며(min < size < max), 스키마 961 이전에 이전 Cellpose 후 크기 필터와 플롯 필터가 쓰던 규칙입니다. 스키마 961 이전에 저장된 설정은 마스크를 재현하기 위해 False를 유지합니다. 기본값 True."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "spanning_merge",
-      "source_sha256": "c8dc64f1a9e99b146d00f08c3f3208bf0c2104838476931528d07a5da31d998e",
-      "source": "How a nucleus that lies in several cells is resolved. 'best_parent': it goes to the cell it overlaps most; no cell is fused. 'merge': the old behaviour, kept to replay older runs: it fuses cells, even cells that hold their own nuclei, and erases the nucleus in the others at 90 percent. 'merge_safe' (alpha): never fuses cells with their own nucleus, merges only pieces without one, and counts the 90 percent over in-cell pixels. Settings files before schema 976 keep 'merge'. Default 'best_parent'.",
-      "translation": "여러 세포에 걸쳐 있는 핵을 어떻게 해결하는지 정합니다. 'best_parent': 가장 많이 겹치는 세포에 귀속되며 세포는 융합되지 않습니다. 'merge': 이전 실행을 재생하기 위해 유지되는 이전 동작으로, 자체 핵을 가진 세포도 융합하고 다른 세포 안의 핵은 90퍼센트에서 지웁니다. 'merge_safe'(알파): 자체 핵을 가진 세포는 융합하지 않고 핵이 없는 조각만 병합하며, 90퍼센트는 세포 안 픽셀 기준으로 계산합니다. 스키마 976 이전 설정 파일은 'merge'를 유지합니다. 기본값 'best_parent'."
     },
     {
       "table": "setting_tooltips",
@@ -11754,20 +11481,6 @@
       "source_sha256": "f8a1db92103d26e9e55d94f4b92ba7747d0accdc020f2310ea6467f3b98a692e",
       "source": "Run modules on source folders one after another while you keep adding jobs",
       "translation": "작업을 계속 추가하는 동안 모듈을 소스 폴더에서 하나씩 차례로 실행합니다"
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_nr",
-      "source_sha256": "730093e3800f496007d4b1ccf866d070af0f10cf2fd5178f0e8fad725b7af523",
-      "source": "How many fields are sampled at random into test/merged (v1) or cache/measure_test/fov.ome.zarr (v2) when test_mode is on in the measure-and-crop pipeline, so measurement runs on a small subset. Raise it if a handful of fields is not representative; each extra file costs a full measurement pass. Default 10.",
-      "translation": "measure-and-crop 파이프라인에서 test_mode가 켜져 있을 때 test/merged(v1) 또는 cache/measure_test/fov.ome.zarr(v2)로 무작위 추출하는 시야 수이며, 측정이 작은 부분집합에서 실행됩니다. 소수의 시야가 대표성이 없으면 값을 올리십시오. 파일이 하나 늘 때마다 측정을 한 번 더 전부 실행해야 합니다. 기본값 10."
-    },
-    {
-      "table": "setting_tooltips",
-      "key": "test_mode",
-      "source_sha256": "903b42cac84424a90940f4638dbcfea5d443bc84657dcb3c0159f1ad51bdedeb",
-      "source": "Run the pipeline on a small random subset instead of the whole folder. Mask generation copies test_images (default 10) complete image sets into <src>/test and works there; measure_crop copies test_nr (default 10) merged fields into test/merged (v1) or into cache/measure_test/fov.ome.zarr (v2). Both also force verbose and plot on. Use it to check channel assignment, diameters and thresholds before committing to a full plate. Default False.",
-      "translation": "전체 폴더 대신 작은 무작위 부분집합에서 파이프라인을 실행합니다. Mask Generation은 test_images(기본값 10)개의 완전한 이미지 세트를 <src>/test에 복사하고 그곳에서 작업하며, measure_crop은 test_nr(기본값 10)개의 병합 시야를 test/merged(v1) 또는 cache/measure_test/fov.ome.zarr (v2)에 복사합니다. 둘 다 verbose와 plot도 켭니다. 전체 플레이트를 실행하기 전에 채널 지정, 지름, 임계값을 확인하는 데 사용합니다. 기본값 False."
     },
     {
       "table": "ui",

@@ -268,13 +268,6 @@
       "translation": "저장된 크롭에서 각 객체의 경계 상자 주위에 유지하는 픽셀 수로, 이미지 가장자리에서 잘립니다. 기본값 0: 크롭은 객체 자체 크기의 경계 상자입니다. OPS에서는 ops_crop_size가 비어 있을 때 적용되며, ops_crop_size에 숫자가 있으면 고정 정사각형으로 자르므로 이 값은 0이어야 합니다. 스키마 1163 이전에 저장된 OPS 설정은 비어 있음과 96 픽셀 창을 유지합니다. 알파."
     },
     {
-      "key": "cytoskeleton_channels",
-      "source": "Channels for the cell-only cytoskeleton block in profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. Use image channel indices or names from channel_names. None measures every image channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "40c1156a1774306b3a7e41a44108a4a22c277c350cc0690c38b724d133087629",
-      "table": "setting_tooltips",
-      "translation": "profile_features의 세포 전용 cytoskeleton 측정 블록에 사용할 채널이며, 어떤 프리셋도 이를 선택하지 않습니다. 이 블록은 밝은 능선을 표시하므로 대부분의 스트레스 섬유를 놓치고 20X에서 개별 미세소관을 분해하지 못하며, 따라서 skeleton_length는 필라멘트 길이가 아닙니다. 이미지 채널 인덱스 또는 channel_names의 이름을 사용하세요. cytoskeleton을 선택했을 때 None이면 모든 이미지 채널을 측정하며, 선택하지 않으면 이 설정은 영향을 주지 않습니다. 기본값 None. 알파."
-    },
-    {
       "key": "foci_sigma_px",
       "source": "foci_sigma_um in pixels, for images without a known pixel size. A set value is used instead of the length in micrometres and must be set again for another magnification. Default None. Alpha.",
       "source_sha256": "32b996a702a80ea8c9d4a2fd6f92c3803dd1333bb84356bb376f479aba76bc4b",
@@ -464,25 +457,11 @@
       "translation": "'on'은 각 유전자의 침투도, 즉 그 표현형을 가진 세포의 비율을 추정합니다. 시야별로 교차 적합한 분류기가 모든 세포를 홀드아웃 대조군 세포와 비교해 채점하고, Storey 추정량이 시야 부트스트랩 구간과 함께 비율을 제공하며, 대조군 유사 유전자와 셔플 레이블이 옆에 놓입니다. 'escapers'는 세포가 반응 세포와 영향받지 않은 회피 세포로 나뉘는 유전자도 기록합니다. 대조군과 반응 세포의 혼합이 단봉 이동보다 ops_escaper_dbic 만큼 우수하며, 시뮬레이션된 단봉 유전자는 같은 호출을 하지 않습니다. TVN 프로파일이 필요합니다. 기본값 'off'. 알파."
     },
     {
-      "key": "ops_ph_cytoskeleton_channels",
-      "source": "Image channel indices or names from ops_ph_channels for the cell-only cytoskeleton block in ops_ph_profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. None measures every channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "f42bbdbe122644b31c9ce155f7f112564d41968ad3051cf05419d27eac47378a",
-      "table": "setting_tooltips",
-      "translation": "ops_ph_profile_features의 세포 전용 cytoskeleton 측정 블록에 사용할 ops_ph_channels의 이미지 채널 인덱스 또는 이름이며, 어떤 프리셋도 이를 선택하지 않습니다. 이 블록은 밝은 능선을 표시하므로 대부분의 스트레스 섬유를 놓치고 20X에서 개별 미세소관을 분해하지 못하며, 따라서 skeleton_length는 필라멘트 길이가 아닙니다. cytoskeleton을 선택했을 때 None이면 모든 채널을 측정하며, 선택하지 않으면 이 설정은 영향을 주지 않습니다. 기본값 None. 알파."
-    },
-    {
       "key": "ops_ph_granularity_prefilter",
       "source": "Subsampling of the field for the granularity family, as Measure's profile_granularity_prefilter. 'none' reads single points, as CellProfiler. 'smooth' averages the pixels between the points first. Only read when ops_ph_granularity_subsample is below 1. Default 'none'. Alpha.",
       "source_sha256": "c7b7a8d2468e5114ee92a00a56c33dbc566cd02f30a05c9e3b6f8dda90b18e1c",
       "table": "setting_tooltips",
       "translation": "granularity 계열을 위한 시야의 서브샘플링이며, Measure의 profile_granularity_prefilter와 같습니다. 'none'은 CellProfiler처럼 개별 점을 읽습니다. 'smooth'는 먼저 점 사이의 픽셀을 평균합니다. ops_ph_granularity_subsample이 1보다 작을 때만 읽습니다. 기본값 'none'. 알파."
-    },
-    {
-      "key": "ops_ph_profile_features",
-      "source": "Add the same per-object measurements as Measure to the nucleus, cell and cytoplasm. 'profiling' selects fast profiling families; ops_ph_profile_optional_families adds slow families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (bright ridges in ops_ph_cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty measures exactly as before. Default None. Alpha.",
-      "source_sha256": "855ab84ef2f942c3f7a81c29ed3cd1c2fb344e58f26d89aded06a45b0c8b6ff8",
-      "table": "setting_tooltips",
-      "translation": "Measure와 동일한 객체별 측정을 핵, 세포, 세포질에 추가합니다. 'profiling'은 빠른 프로파일링 계열을 선택하고, ops_ph_profile_optional_families는 느린 계열을 추가합니다. 'all'은 colocalisation_otsu를 비롯한 모든 프로파일링 계열을 포함하지만 측정 블록은 제외합니다. 목록에는 coloc_block(Pearson, Manders 및 중첩), legacy_radial(여섯 개 방사형 구간), cytoskeleton(ops_ph_cytoskeleton_channels의 밝은 능선이며 필라멘트 길이가 아님), foci(밝은 점의 개수, 면적 비율, 대비)도 지정할 수 있습니다. 비워 두면 이전과 정확히 동일하게 측정합니다. 기본값 None. 알파."
     },
     {
       "key": "ops_ph_register_files",
@@ -581,13 +560,6 @@
       "source_sha256": "5618ee6e5464be540901e5046dfa6132c07cd53a81f9742ff2e62d9d6df2996e",
       "table": "setting_tooltips",
       "translation": "compartment 이름을 따르지 않을 때, 분할된 기생충마다 한 행을 담은 measurements/measurements.db 파일의 테이블입니다. 일반적인 병합은 병원체 행을 숙주 세포로 축약하여 여러 기생충의 염색 강도를 한 행으로 합산하므로, 병합을 거치지 않고 직접 읽습니다. measure_crop이 기생충 객체를 비표준 이름으로 기록한 경우에만 설정하십시오. 기본값 None, compartment가 지정하는 테이블."
-    },
-    {
-      "key": "profile_features",
-      "source": "Add per-object measurements to 2-D masks. 'profiling' selects the fast profiling families; profile_optional_families adds slow Gabor, colocalisation and granularity families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists or comma-separated names also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (alpha; bright ridges in cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty adds nothing. Default None.",
-      "source_sha256": "25622086fa35a08bbc0b8ccdc76fbdbd3aac9eaafb29736262dd0e0d2ebbad7c",
-      "table": "setting_tooltips",
-      "translation": "2-D 마스크에 객체별 측정을 추가합니다. 'profiling'은 빠른 프로파일링 계열을 선택하고, profile_optional_families는 느린 Gabor, 공위치 및 입도 계열을 추가합니다. 'all'은 colocalisation_otsu를 비롯한 모든 프로파일링 계열을 포함하지만 측정 블록은 제외합니다. 목록이나 쉼표로 구분한 이름에는 coloc_block(Pearson, Manders 및 중첩), legacy_radial(여섯 개 방사형 구간), cytoskeleton(알파; cytoskeleton_channels의 밝은 능선이며 필라멘트 길이가 아님), foci(밝은 점의 개수, 면적 비율, 대비)도 지정할 수 있습니다. 비워 두면 아무것도 추가하지 않습니다. 기본값은 None입니다."
     },
     {
       "key": "profile_granularity_prefilter",

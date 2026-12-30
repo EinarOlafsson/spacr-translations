@@ -268,13 +268,6 @@
       "translation": "Pixlar som behålls runt varje objekts avgränsande ruta i sparade utsnitt, klippta vid bildkanten. Standard 0: utsnittet är objektets avgränsande ruta i dess egen storlek. I OPS gäller den medan ops_crop_size är tom; ett tal i ops_crop_size skär i stället en fast kvadrat, och då måste denna vara 0. OPS-inställningar sparade före schema 1163 behåller tomt och sina fönster på 96 pixlar. Alfa."
     },
     {
-      "key": "cytoskeleton_channels",
-      "source": "Channels for the cell-only cytoskeleton block in profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. Use image channel indices or names from channel_names. None measures every image channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "40c1156a1774306b3a7e41a44108a4a22c277c350cc0690c38b724d133087629",
-      "table": "setting_tooltips",
-      "translation": "Kanaler för blocket cytoskeleton i profile_features, som endast mäts för celler och som ingen förinställning väljer. Blocket markerar ljusa ryggar: det missar de flesta stressfibrer och löser inte upp enskilda mikrotubuli vid 20X, så skeleton_length är inte en filamentlängd. Använd bildkanalernas index eller namn från channel_names. None mäter varje bildkanal när cytoskeleton är valt; annars har denna inställning ingen effekt. Standard None. Alfa."
-    },
-    {
       "key": "foci_sigma_px",
       "source": "foci_sigma_um in pixels, for images without a known pixel size. A set value is used instead of the length in micrometres and must be set again for another magnification. Default None. Alpha.",
       "source_sha256": "32b996a702a80ea8c9d4a2fd6f92c3803dd1333bb84356bb376f479aba76bc4b",
@@ -464,25 +457,11 @@
       "translation": "'on' skattar varje gens penetrans, andelen av dess celler med dess fenotyp: en klassificerare korsanpassad per bildfält poängsätter varje cell mot undanhållna kontrollceller, Storeys skattare ger andelen, med ett intervall från bildfältsbootstrap, bredvid kontrollpseudogener och blandade etiketter. 'escapers' skriver också ut de gener vars celler delar sig i responders och opåverkade escapers: en blandning av kontroll och responders slår en unimodal förskjutning med ops_escaper_dbic och ingen simulerad unimodal gen ger samma anrop. Kräver TVN-profiler. Standard 'off'. Alfa."
     },
     {
-      "key": "ops_ph_cytoskeleton_channels",
-      "source": "Image channel indices or names from ops_ph_channels for the cell-only cytoskeleton block in ops_ph_profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. None measures every channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "f42bbdbe122644b31c9ce155f7f112564d41968ad3051cf05419d27eac47378a",
-      "table": "setting_tooltips",
-      "translation": "Bildkanalernas index eller namn från ops_ph_channels för blocket cytoskeleton i ops_ph_profile_features, som endast mäts för celler och som ingen förinställning väljer. Blocket markerar ljusa ryggar: det missar de flesta stressfibrer och löser inte upp enskilda mikrotubuli vid 20X, så skeleton_length är inte en filamentlängd. None mäter varje kanal när cytoskeleton är valt; annars har denna inställning ingen effekt. Standard None. Alfa."
-    },
-    {
       "key": "ops_ph_granularity_prefilter",
       "source": "Subsampling of the field for the granularity family, as Measure's profile_granularity_prefilter. 'none' reads single points, as CellProfiler. 'smooth' averages the pixels between the points first. Only read when ops_ph_granularity_subsample is below 1. Default 'none'. Alpha.",
       "source_sha256": "c7b7a8d2468e5114ee92a00a56c33dbc566cd02f30a05c9e3b6f8dda90b18e1c",
       "table": "setting_tooltips",
       "translation": "Delurval av bildfältet för granularitetsfamiljen, som Mäts profile_granularity_prefilter. 'none' läser enstaka punkter, som CellProfiler. 'smooth' medelvärdesbildar först pixlarna mellan punkterna. Läses bara när ops_ph_granularity_subsample är under 1. Standard 'none'. Alfa."
-    },
-    {
-      "key": "ops_ph_profile_features",
-      "source": "Add the same per-object measurements as Measure to the nucleus, cell and cytoplasm. 'profiling' selects fast profiling families; ops_ph_profile_optional_families adds slow families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (bright ridges in ops_ph_cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty measures exactly as before. Default None. Alpha.",
-      "source_sha256": "855ab84ef2f942c3f7a81c29ed3cd1c2fb344e58f26d89aded06a45b0c8b6ff8",
-      "table": "setting_tooltips",
-      "translation": "Lägg till samma mätningar per objekt som i Mät för cellkärnan, cellen och cytoplasman. 'profiling' väljer snabba profileringsfamiljer; ops_ph_profile_optional_families lägger till långsamma familjer. 'all' omfattar alla profileringsfamiljer, inklusive colocalisation_otsu, men utesluter mätningsblock. Listor accepterar även coloc_block (Pearson, Manders och överlappning), legacy_radial (sex radiella intervall), cytoskeleton (ljusa ryggar i ops_ph_cytoskeleton_channels, inte filamentlängd) och foci (antal, ytandel och kontrast hos ljusa punkter). Tomt mäter exakt som tidigare. Standard None. Alfa."
     },
     {
       "key": "ops_ph_register_files",
@@ -581,13 +560,6 @@
       "source_sha256": "5618ee6e5464be540901e5046dfa6132c07cd53a81f9742ff2e62d9d6df2996e",
       "table": "setting_tooltips",
       "translation": "Tabell i measurements/measurements.db med en rad per segmenterad parasit, när den inte är uppkallad efter compartment. Den läses direkt i stället för via den vanliga sammanslagningen, eftersom den sammanslagningen för ihop patogenrader med deras värdcell och skulle summera flera parasiters färgningsintensiteter till en enda rad. Ange den bara om measure_crop skrev parasitobjekten under ett namn som inte är standard. Standard None, tabellen som compartment namnger."
-    },
-    {
-      "key": "profile_features",
-      "source": "Add per-object measurements to 2-D masks. 'profiling' selects the fast profiling families; profile_optional_families adds slow Gabor, colocalisation and granularity families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists or comma-separated names also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (alpha; bright ridges in cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty adds nothing. Default None.",
-      "source_sha256": "25622086fa35a08bbc0b8ccdc76fbdbd3aac9eaafb29736262dd0e0d2ebbad7c",
-      "table": "setting_tooltips",
-      "translation": "Lägg till mätningar per objekt för 2-D-masker. 'profiling' väljer de snabba profileringsfamiljerna; profile_optional_families lägger till långsamma familjer för Gabor, kolokalisering och granularitet. 'all' omfattar alla profileringsfamiljer, inklusive colocalisation_otsu, men utesluter mätningsblock. Listor eller kommaseparerade namn accepterar även coloc_block (Pearson, Manders och överlappning), legacy_radial (sex radiella intervall), cytoskeleton (alfa; ljusa ryggar i cytoskeleton_channels, inte filamentlängd) och foci (antal, ytandel och kontrast hos ljusa punkter). Tomt lägger inte till något. Standard None."
     },
     {
       "key": "profile_granularity_prefilter",

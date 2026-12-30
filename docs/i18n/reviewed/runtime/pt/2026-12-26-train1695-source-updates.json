@@ -268,13 +268,6 @@
       "translation": "Pixels mantidos ao redor da caixa delimitadora de cada objeto nos recortes salvos, cortados na borda da imagem. Padrão: 0: o recorte é a caixa delimitadora do objeto em seu próprio tamanho. No OPS, aplica-se enquanto ops_crop_size estiver vazio; um número em ops_crop_size corta, em vez disso, um quadrado fixo, e este valor deve então ser 0. As configurações do OPS salvas antes do esquema 1163 mantêm vazio e suas janelas de 96 pixels. Alfa."
     },
     {
-      "key": "cytoskeleton_channels",
-      "source": "Channels for the cell-only cytoskeleton block in profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. Use image channel indices or names from channel_names. None measures every image channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "40c1156a1774306b3a7e41a44108a4a22c277c350cc0690c38b724d133087629",
-      "table": "setting_tooltips",
-      "translation": "Canais para o bloco cytoskeleton exclusivo das células em profile_features, que nenhuma predefinição seleciona. O bloco marca cristas brilhantes: não detecta a maioria das fibras de estresse nem resolve microtúbulos individuais em 20X, de modo que skeleton_length não é um comprimento de filamento. Use índices de canais de imagem ou nomes de channel_names. None mede todos os canais de imagem quando cytoskeleton está selecionado; caso contrário, esta definição não tem efeito. Padrão: None. Alfa."
-    },
-    {
       "key": "foci_sigma_px",
       "source": "foci_sigma_um in pixels, for images without a known pixel size. A set value is used instead of the length in micrometres and must be set again for another magnification. Default None. Alpha.",
       "source_sha256": "32b996a702a80ea8c9d4a2fd6f92c3803dd1333bb84356bb376f479aba76bc4b",
@@ -464,25 +457,11 @@
       "translation": "'on' estima a penetrância de cada gene, a fração das suas células com o seu fenótipo: um classificador com ajuste cruzado por campo pontua cada célula contra células de controle retidas, o estimador de Storey dá a fração, com um intervalo por bootstrap de campos, ao lado de pseudogenes de controle e rótulos embaralhados. 'escapers' grava também os genes cujas células se dividem em respondedoras e escapantes não afetadas: uma mistura de controle mais respondedoras supera um deslocamento unimodal por ops_escaper_dbic, e nenhum gene unimodal simulado faz a mesma chamada. Requer perfis TVN. Padrão: 'off'. Alfa."
     },
     {
-      "key": "ops_ph_cytoskeleton_channels",
-      "source": "Image channel indices or names from ops_ph_channels for the cell-only cytoskeleton block in ops_ph_profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. None measures every channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "f42bbdbe122644b31c9ce155f7f112564d41968ad3051cf05419d27eac47378a",
-      "table": "setting_tooltips",
-      "translation": "Índices de canais de imagem ou nomes de ops_ph_channels para o bloco cytoskeleton exclusivo das células em ops_ph_profile_features, que nenhuma predefinição seleciona. O bloco marca cristas brilhantes: não detecta a maioria das fibras de estresse nem resolve microtúbulos individuais em 20X, de modo que skeleton_length não é um comprimento de filamento. None mede todos os canais quando cytoskeleton está selecionado; caso contrário, esta definição não tem efeito. Padrão: None. Alfa."
-    },
-    {
       "key": "ops_ph_granularity_prefilter",
       "source": "Subsampling of the field for the granularity family, as Measure's profile_granularity_prefilter. 'none' reads single points, as CellProfiler. 'smooth' averages the pixels between the points first. Only read when ops_ph_granularity_subsample is below 1. Default 'none'. Alpha.",
       "source_sha256": "c7b7a8d2468e5114ee92a00a56c33dbc566cd02f30a05c9e3b6f8dda90b18e1c",
       "table": "setting_tooltips",
       "translation": "Subamostragem do campo para a família de granularidade, como profile_granularity_prefilter do Measure. 'none' lê pontos isolados, como o CellProfiler. 'smooth' calcula primeiro a média dos pixels entre os pontos. Lido somente quando ops_ph_granularity_subsample é menor que 1. Padrão: 'none'. Alfa."
-    },
-    {
-      "key": "ops_ph_profile_features",
-      "source": "Add the same per-object measurements as Measure to the nucleus, cell and cytoplasm. 'profiling' selects fast profiling families; ops_ph_profile_optional_families adds slow families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (bright ridges in ops_ph_cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty measures exactly as before. Default None. Alpha.",
-      "source_sha256": "855ab84ef2f942c3f7a81c29ed3cd1c2fb344e58f26d89aded06a45b0c8b6ff8",
-      "table": "setting_tooltips",
-      "translation": "Adiciona ao núcleo, à célula e ao citoplasma as mesmas medições por objeto que o Measure. 'profiling' seleciona as famílias rápidas de perfilamento; ops_ph_profile_optional_families adiciona as famílias lentas. 'all' inclui todas as famílias de perfilamento, incluindo colocalisation_otsu, mas exclui os blocos de medições. As listas também aceitam coloc_block (Pearson, Manders e sobreposição), legacy_radial (seis intervalos radiais), cytoskeleton (cristas brilhantes em ops_ph_cytoskeleton_channels, não comprimento de filamento) e foci (contagem, fração de área e contraste de pontos brilhantes). Vazio mede exatamente como antes. Padrão: None. Alfa."
     },
     {
       "key": "ops_ph_register_files",
@@ -581,13 +560,6 @@
       "source_sha256": "5618ee6e5464be540901e5046dfa6132c07cd53a81f9742ff2e62d9d6df2996e",
       "table": "setting_tooltips",
       "translation": "Tabela de measurements/measurements.db que contém uma linha por parasita segmentado, quando não tem o nome de compartment. É lida diretamente, e não pela mesclagem usual, porque essa mesclagem agrupa as linhas de patógeno em sua célula hospedeira e somaria as intensidades de marcação de vários parasitas em uma única linha. Defina-a apenas se measure_crop gravou os objetos de parasita com um nome não padrão. Padrão: None, a tabela que compartment nomeia."
-    },
-    {
-      "key": "profile_features",
-      "source": "Add per-object measurements to 2-D masks. 'profiling' selects the fast profiling families; profile_optional_families adds slow Gabor, colocalisation and granularity families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists or comma-separated names also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (alpha; bright ridges in cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty adds nothing. Default None.",
-      "source_sha256": "25622086fa35a08bbc0b8ccdc76fbdbd3aac9eaafb29736262dd0e0d2ebbad7c",
-      "table": "setting_tooltips",
-      "translation": "Adiciona medições por objeto às máscaras 2-D. 'profiling' seleciona as famílias rápidas de perfilamento; profile_optional_families adiciona as famílias lentas de Gabor, colocalização e granularidade. 'all' inclui todas as famílias de perfilamento, incluindo colocalisation_otsu, mas exclui os blocos de medições. As listas ou os nomes separados por vírgulas também aceitam coloc_block (Pearson, Manders e sobreposição), legacy_radial (seis intervalos radiais), cytoskeleton (alfa; cristas brilhantes em cytoskeleton_channels, não comprimento de filamento) e foci (contagem, fração de área e contraste de pontos brilhantes). Vazio não adiciona nada. Padrão: None."
     },
     {
       "key": "profile_granularity_prefilter",

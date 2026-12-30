@@ -268,13 +268,6 @@
       "translation": "保存的裁剪图中每个对象边界框周围保留的像素数，在图像边缘处截断。默认值 0：裁剪图是对象按其自身大小的边界框。在 OPS 中，它在 ops_crop_size 为空时生效；ops_crop_size 中填数字则改为切出固定方形窗口，此时本设置必须为 0。在 schema 1163 之前保存的 OPS 设置保持留空及其 96 像素窗口。Alpha。"
     },
     {
-      "key": "cytoskeleton_channels",
-      "source": "Channels for the cell-only cytoskeleton block in profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. Use image channel indices or names from channel_names. None measures every image channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "40c1156a1774306b3a7e41a44108a4a22c277c350cc0690c38b724d133087629",
-      "table": "setting_tooltips",
-      "translation": "profile_features 中仅针对细胞的 cytoskeleton 测量块所用的通道，任何预设都不会选择该测量块。该测量块标记明亮的脊线：会漏掉大部分应力纤维，在 20X 下也无法分辨单根微管，因此 skeleton_length 不是纤维长度。使用图像通道索引或 channel_names 中的名称。选择 cytoskeleton 时，None 表示测量所有图像通道；未选择该测量块时，此设置无效。默认值为 None。Alpha。"
-    },
-    {
       "key": "foci_sigma_px",
       "source": "foci_sigma_um in pixels, for images without a known pixel size. A set value is used instead of the length in micrometres and must be set again for another magnification. Default None. Alpha.",
       "source_sha256": "32b996a702a80ea8c9d4a2fd6f92c3803dd1333bb84356bb376f479aba76bc4b",
@@ -464,25 +457,11 @@
       "translation": "'on' 估计每个基因的外显率，即具有其表型的细胞所占比例：按视野交叉拟合的分类器将每个细胞与留出的对照细胞比较评分，Storey 估计量给出该比例，并附带视野 bootstrap 区间，同时给出对照伪基因和打乱标签的结果。'escapers' 还会写出其细胞分为响应者和未受影响的逃逸者的基因：对照加响应者的混合模型比单峰偏移好 ops_escaper_dbic，而模拟的单峰基因都不会做出同样的判定。需要 TVN 谱。默认值 'off'。Alpha。"
     },
     {
-      "key": "ops_ph_cytoskeleton_channels",
-      "source": "Image channel indices or names from ops_ph_channels for the cell-only cytoskeleton block in ops_ph_profile_features, which no preset selects. The block marks bright ridges: it misses most stress fibres and does not resolve single microtubules at 20X, so skeleton_length is not a filament length. None measures every channel when cytoskeleton is selected; otherwise this setting has no effect. Default None. Alpha.",
-      "source_sha256": "f42bbdbe122644b31c9ce155f7f112564d41968ad3051cf05419d27eac47378a",
-      "table": "setting_tooltips",
-      "translation": "ops_ph_profile_features 中仅针对细胞的 cytoskeleton 测量块所用的图像通道索引，或 ops_ph_channels 中的名称，任何预设都不会选择该测量块。该测量块标记明亮的脊线：会漏掉大部分应力纤维，在 20X 下也无法分辨单根微管，因此 skeleton_length 不是纤维长度。选择 cytoskeleton 时，None 表示测量所有通道；未选择该测量块时，此设置无效。默认值为 None。Alpha。"
-    },
-    {
       "key": "ops_ph_granularity_prefilter",
       "source": "Subsampling of the field for the granularity family, as Measure's profile_granularity_prefilter. 'none' reads single points, as CellProfiler. 'smooth' averages the pixels between the points first. Only read when ops_ph_granularity_subsample is below 1. Default 'none'. Alpha.",
       "source_sha256": "c7b7a8d2468e5114ee92a00a56c33dbc566cd02f30a05c9e3b6f8dda90b18e1c",
       "table": "setting_tooltips",
       "translation": "粒度特征族对视野的子采样，同 Measure 的 profile_granularity_prefilter。'none' 像 CellProfiler 一样读取单个点。'smooth' 先对各点之间的像素取平均。仅当 ops_ph_granularity_subsample 小于 1 时才读取。默认值 'none'。Alpha。"
-    },
-    {
-      "key": "ops_ph_profile_features",
-      "source": "Add the same per-object measurements as Measure to the nucleus, cell and cytoplasm. 'profiling' selects fast profiling families; ops_ph_profile_optional_families adds slow families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (bright ridges in ops_ph_cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty measures exactly as before. Default None. Alpha.",
-      "source_sha256": "855ab84ef2f942c3f7a81c29ed3cd1c2fb344e58f26d89aded06a45b0c8b6ff8",
-      "table": "setting_tooltips",
-      "translation": "为细胞核、细胞和细胞质添加与 Measure 相同的逐对象测量。'profiling' 选择快速分析特征族；ops_ph_profile_optional_families 添加较慢的特征族。'all' 包含所有分析特征族，包括 colocalisation_otsu，但不包含测量块。列表还接受 coloc_block（Pearson、Manders 和重叠）、legacy_radial（六个径向分箱）、cytoskeleton（ops_ph_cytoskeleton_channels 中的明亮脊线，不是纤维长度）和 foci（明亮斑点的数量、面积占比和对比度）。留空时测量结果与以前完全一致。默认值为 None。Alpha。"
     },
     {
       "key": "ops_ph_register_files",
@@ -581,13 +560,6 @@
       "source_sha256": "5618ee6e5464be540901e5046dfa6132c07cd53a81f9742ff2e62d9d6df2996e",
       "table": "setting_tooltips",
       "translation": "measurements/measurements.db 中每个分割寄生虫一行的表，在其未以 compartment 命名时使用。它被直接读取，而不是通过常规的合并读取，因为该合并会将病原体行折叠到其宿主细胞上，把多个寄生虫的染色强度加总到一行中。仅当 measure_crop 以非标准名称写入寄生虫对象时才设置。默认值 None，即 compartment 所命名的表。"
-    },
-    {
-      "key": "profile_features",
-      "source": "Add per-object measurements to 2-D masks. 'profiling' selects the fast profiling families; profile_optional_families adds slow Gabor, colocalisation and granularity families. 'all' includes every profiling family, including colocalisation_otsu, but excludes measurement blocks. Lists or comma-separated names also accept coloc_block (Pearson, Manders and overlap), legacy_radial (six radial bins), cytoskeleton (alpha; bright ridges in cytoskeleton_channels, not filament length) and foci (count, area share and contrast of bright spots). Empty adds nothing. Default None.",
-      "source_sha256": "25622086fa35a08bbc0b8ccdc76fbdbd3aac9eaafb29736262dd0e0d2ebbad7c",
-      "table": "setting_tooltips",
-      "translation": "为 2-D 掩膜添加逐对象测量。'profiling' 选择快速分析特征族；profile_optional_families 添加较慢的 Gabor、共定位和粒度特征族。'all' 包含所有分析特征族，包括 colocalisation_otsu，但不包含测量块。列表或以逗号分隔的名称还接受 coloc_block（Pearson、Manders 和重叠）、legacy_radial（六个径向分箱）、cytoskeleton（alpha；cytoskeleton_channels 中的明亮脊线，不是纤维长度）和 foci（明亮斑点的数量、面积占比和对比度）。留空不添加任何测量。默认值为 None。"
     },
     {
       "key": "profile_granularity_prefilter",
